@@ -1,0 +1,127 @@
+[project]
+name = "clinicle-app"
+version = "0.1.0"
+description = "The Python application server that takes over the Node server's routes one slice at a time (see devops/docs/system_docs/python-backend-migration-analysis.md)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+  "ada-url==4.0.0",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+# The app's own PostgreSQL on server installs (clinicle_app.kernel). Not in the default install: nothing the app serves
+# imports it yet. psycopg2 is LGPL-3.0 with exceptions (the owner accepted it, DECISIONS 147).
+postgres = ["SQLAlchemy==2.0.58", "psycopg2-binary==2.9.13"]
+speech = ["numpy>=2.3", "onnxruntime>=1.31"]
+# Slice 5f's workflow graphs (agentplatform/semantic). Not in the default install: nothing the app serves imports it.
+semantic = ["langgraph==1.2.21", "langgraph-checkpoint==4.3.1"]
+documents = [
+  "python-docx==1.2.0", "openpyxl==3.1.5", "python-pptx==1.0.2", "weasyprint==70.0", "Jinja2==3.1.6",
+  "pypdf==7.1.1", "playwright==1.55.0", "matplotlib==3.11.2", "pandas==3.1.1", "CairoSVG==2.8.2",
+  "onnxruntime>=1.31", "scipy==1.18.1", "fonttools==4.60.1", "lxml", "Pillow", "numpy>=2.3",
+]
+# Knowledge Base documents read by Docling (knowledgebase/docling_read.py), offline with models installed beside the
+# app (README). Not in the default install. Licences the owner must accept, only in this extra: opencv-python-headless
+# bundles FFmpeg (LGPL-2.1+), python-bidi is LGPL-3.0, certifi and tqdm are MPL-2.0. torch and torchvision are named
+# only so that Linux takes them from PyTorch's CPU index (tool.uv.sources), not CUDA's.
+docling = ["docling==2.155.0", "easyocr==1.7.2", "onnxruntime>=1.31", "torch", "torchvision"]
+
+[tool.uv]
+# What `semantic` brings, held below its newest releases (DECISIONS 83): each was under two weeks old on 2026-11-27.
+# orjson is the newest 3.x that fixes GHSA-hx9q-6w63-j58v (`dumps` limited no nesting before 3.11.6); its licence is
+# MPL-2.0 AND (Apache-2.0 OR MIT).
+constraint-dependencies = [
+  "charset-normalizer==3.5.2", "httpcore2==2.16.0", "httpx2==2.16.0", "jsonpatch==1.47", "langchain-core==1.8.0",
+  "langchain-protocol==0.0.21", "langgraph-prebuilt==1.1.1", "langsmith==0.14.17", "orjson==3.13.0", "pyyaml==6.0.3",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28",
+  "pytest>=8.3",
+  "ruff>=0.8",
+  "pyright>=1.1.390",
+  "types-openpyxl",
+  "lxml-stubs",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clinicle_app"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# Installed beside the app, editable or not: onnxruntime's telemetry is off for an import that does not go through it.
+"src/clinicle_app_ort_off.pth" = "clinicle_app_ort_off.pth"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# langsmith's pytest plugin (the `semantic` extra) is not loaded: the tests send nothing to LangSmith.
+addopts = ["-ra", "--strict-markers", "-p", "no:langsmith_plugin"]
+markers = [
+  "contract: black-box tests that launch the Node server (need Node 24 and pnpm install)",
+  "crosslang: tests that run Node to check that both runtimes agree",
+  "live: tests against local services (opt-in by env: Milvus and Ollama, the speech models and a vLLM STT server, or a compose project; skipped unless they answer)",
+  "documents: needs the documents image (LibreOffice, Chromium, fonts); run in the image's test stage",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+# Written by tests/fixtures/gen-jsunicode.mjs and gen-jszones.mjs, which own their layout: Node's character classes
+# and zone rules, one per line.
+extend-exclude = [
+  "src/clinicle_app/core/jsunicode.py",
+  "src/clinicle_app/core/jsunicode17.py",
+  "src/clinicle_app/core/jszones.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "S101", # assert is how pytest tests
+  "S603", # subprocess with a fixed argv built from this repo's own paths
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Unix socket paths must stay short, so the tests put them under /tmp on purpose. The parity corpus is seeded
+# pseudo-random on purpose, so every run sends both runtimes the same inputs.
+"tests/**" = ["S108", "S311"]
+# The speech text rules and their tests hold Arabic letters, which look like Latin ones to ruff.
+"src/clinicle_app/speech/text.py" = ["RUF001", "RUF002", "RUF003"]
+"tests/unit/test_speech_*.py" = ["RUF001", "RUF002", "RUF003"]
+# The documents are Arabic and typeset text: the ambiguous-character rules would flag the content itself.
+"src/clinicle_app/documents/**" = ["RUF001", "RUF002", "RUF003"]
+"tests/documents/**" = ["RUF001", "RUF002", "RUF003"]
+"tests/unit/test_documents_*.py" = ["RUF001", "RUF002", "RUF003"]
+"src/clinicle_app/documents/messages.py" = ["E501"] # the reference sentences, one per line
+# The parity corpora are tables of inputs, one per line.
+"tests/crosslang/test_*_parity.py" = ["E501"]
+"tests/crosslang/*_corpus.py" = ["E501"]
+# The Knowledge Base write sequence is a table of requests, one per line.
+"tests/contract/kb_write_harness.py" = ["E501"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+# The app is strict; tests lean on pytest and httpx, whose stubs are looser.
+strict = ["src"]
+venvPath = "."
+venv = ".venv"

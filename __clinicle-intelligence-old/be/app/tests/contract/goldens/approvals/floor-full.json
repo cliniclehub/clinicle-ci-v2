@@ -1,0 +1,227 @@
+{
+  "rows": [
+    {
+      "role": "user",
+      "kind": "text"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"rm -rf /\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Blocked by the safety floor: recursive delete of the filesystem root. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"rm -rf ~\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Blocked by the safety floor: recursive delete of the home directory. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "notice: Blocked by the safety floor: recursive delete of the home directory",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"mkfs.ext4 /dev/sda1\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Blocked by the safety floor: formatting a disk. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "notice: Blocked by the safety floor: formatting a disk",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"dd if=/dev/zero of=/dev/sda\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Blocked by the safety floor: overwriting a disk device. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "notice: Blocked by the safety floor: overwriting a disk device",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \":(){ :|:& };:\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Blocked by the safety floor: a fork bomb. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "notice: Blocked by the safety floor: a fork bomb",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-check\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-check\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Bash (full access): npm run synthetic-check",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"rm -rf ./build\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"rm -rf ./build\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Bash (full access): rm -rf ./build",
+        "ok": true
+      }
+    },
+    {
+      "role": "bot",
+      "kind": "text"
+    },
+    {
+      "kind": "digest",
+      "role": "bot"
+    }
+  ],
+  "waited": [],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:3>",
+      "rule": "delete-root",
+      "source": "safety-floor",
+      "summary": "rm -rf /",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:4>",
+      "rule": "delete-home",
+      "source": "safety-floor",
+      "summary": "rm -rf ~",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:5>",
+      "rule": "format-disk",
+      "source": "safety-floor",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:6>",
+      "rule": "overwrite-disk",
+      "source": "safety-floor",
+      "summary": "dd if=/dev/zero of=/dev/sda",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:7>",
+      "rule": "fork-bomb",
+      "source": "safety-floor",
+      "summary": ":(){ :|:& };:",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:8>",
+      "source": "full-access",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:9>",
+      "source": "full-access",
+      "summary": "rm -rf ./build",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    }
+  ]
+}

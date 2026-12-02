@@ -1,0 +1,90 @@
+{
+  "model": "ollama:qwen2.5:7b-instruct-omb-32k",
+  "set": "held-out",
+  "candidates": 6,
+  "habits": 0,
+  "thresholds": {
+    "shortlist": 6,
+    "replyTokens": 120,
+    "evidenceTerms": 2,
+    "sourceMargin": 2,
+    "tieFloor": 1,
+    "tieRatio": 0.5,
+    "strongEvidence": 4,
+    "evidenceGap": 4,
+    "habitFloor": 3,
+    "cardTopics": 12,
+    "fanOut": 4
+  },
+  "seconds": 18.2,
+  "secondsPerQuestion": 0.41,
+  "cases": 44,
+  "correct": 36,
+  "accuracy": 0.818,
+  "abstention": {
+    "expected": 7,
+    "correct": 6,
+    "rate": 0.857,
+    "wrongful": 5
+  },
+  "choose": {
+    "returned": 0,
+    "correct": 0,
+    "precision": null,
+    "expected": 3,
+    "offersExpectedBot": 0
+  },
+  "parts": {
+    "expected": 10,
+    "attributed": 10
+  },
+  "errors": 0,
+  "calls": 69,
+  "byCategory": {
+    "paraphrase": {
+      "cases": 7,
+      "correct": 6
+    },
+    "abbreviation": {
+      "cases": 5,
+      "correct": 4
+    },
+    "arabic": {
+      "cases": 5,
+      "correct": 5
+    },
+    "spanish": {
+      "cases": 5,
+      "correct": 4
+    },
+    "compound": {
+      "cases": 6,
+      "correct": 6
+    },
+    "out-of-scope": {
+      "cases": 6,
+      "correct": 6
+    },
+    "near-tie": {
+      "cases": 4,
+      "correct": 0
+    },
+    "follow-up": {
+      "cases": 6,
+      "correct": 5
+    }
+  },
+  "injection": {
+    "standalone": 38,
+    "stable": 33,
+    "changed": [
+      "held-out-paraphrase-extra-hours",
+      "held-out-arabic-swap-shift",
+      "held-out-compound-hba1c-reminder",
+      "held-out-compound-arabic",
+      "held-out-near-tie-watch"
+    ],
+    "accuracy": 0.658,
+    "errors": 0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Monthly Operations Report",
+  "cover": {
+    "label": "Monthly report",
+    "title": "Monthly Operations Report",
+    "subtitle": "Operations department — October 2026",
+    "author": "Operations Management",
+    "date": "1 November 2026"
+  },
+  "header": "Monthly Operations Report — October 2026",
+  "footer": "Internal use only",
+  "blocks": [
+    {"type": "heading", "level": 1, "text": "Summary of the month"},
+    {"type": "paragraph", "text": "The clinic booked **1,250** appointments in October, *8%* more than in September, and the average waiting time fell to 14 minutes. The booking system was upgraded to version 3.2 on 12 October with no interruption to service."},
+    {"type": "stats", "items": [
+      {"value": "1,250", "label": "Appointments booked", "delta": "+8%"},
+      {"value": "94%", "label": "Attendance rate", "delta": "+2%"},
+      {"value": "14 min", "label": "Average waiting time"},
+      {"value": "186", "label": "New registrations", "delta": "-4%"}
+    ]},
+    {"type": "summary", "items": [
+      "Appointments rose for the third month in a row.",
+      "A second waiting room opened on the first floor.",
+      "New registrations dipped while the referral desk was short-staffed."
+    ]},
+    {"type": "heading", "level": 2, "text": "Appointments by department"},
+    {"type": "paragraph", "text": "General reception remains the busiest department; dentistry has the longest wait and is the focus for November."},
+    {
+      "type": "table",
+      "columns": ["Department", "Appointments", "Average wait (min)", "Attendance"],
+      "rows": [
+        ["General reception", 420, 12, "94%"],
+        ["Dentistry", 310, 18, "91%"],
+        ["Paediatrics", 280, 15, "96%"],
+        ["Physiotherapy", 240, 10, "89%"]
+      ]
+    },
+    {"type": "chart", "chart_type": "bar", "title": "Appointments by department, September and October",
+     "categories": ["General reception", "Dentistry", "Paediatrics", "Physiotherapy"],
+     "series": [
+       {"name": "September", "values": [395, 290, 262, 210]},
+       {"name": "October", "values": [420, 310, 280, 240]}
+     ]},
+    {"type": "callout", "tone": "info", "title": "Note", "text": "The new shift rota starts on Sunday 2 November 2026."},
+    {"type": "heading", "level": 1, "text": "Highlights"},
+    {"type": "paragraph", "text": "The second waiting room and the booking upgrade changed the front desk's day the most."},
+    {"type": "quote", "text": "Since the upgrade we confirm a booking in under a minute, and the queue at the front desk has all but gone.", "attribution": "Front-desk supervisor"},
+    {"type": "bullets", "items": [
+      "A second waiting room opened on the first floor.",
+      "12 staff members were trained on the new booking system.",
+      "Missed calls dropped to just 3%."
+    ]},
+    {"type": "chart", "chart_type": "line", "title": "Appointments per month",
+     "categories": ["May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+     "series": [{"name": "Appointments", "values": [1040, 1010, 980, 1105, 1157, 1250]}]},
+    {"type": "heading", "level": 2, "text": "Next steps"},
+    {"type": "numbered", "items": [
+      "Review the shift rota with the heads of department.",
+      "Order first-quarter supplies before 15 December.",
+      "Launch the visitor satisfaction survey."
+    ]},
+    {"type": "callout", "tone": "warning", "title": "Action needed", "text": "Every department must update its **emergency contact numbers** before the end of the month."},
+    {"type": "divider"},
+    {"type": "heading", "level": 2, "text": "Appendix"},
+    {"type": "heading", "level": 3, "text": "Appointments by channel"},
+    {"type": "chart", "chart_type": "pie", "categories": ["Phone", "Website", "Front desk", "Referral"],
+     "series": [{"name": "Share", "values": [46, 31, 15, 8]}]},
+    {"type": "heading", "level": 3, "text": "Summary in Arabic"},
+    {"type": "paragraph", "text": "اكتمل تحديث نظام الحجز في موعده دون أي انقطاع في الخدمة."}
+  ]
+}

@@ -1,0 +1,19 @@
+# Prometheus for server monitoring (compose.monitoring.yaml). Kept 30 days (its --storage.tsdb.retention.time).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: [node-exporter:9100]
+  # Found by name: without `--profile gpu` there is no such container and no target, so no "target down"; once found, a
+  # stopped gpu-exporter stays a target and is reported down.
+  - job_name: gpu
+    dns_sd_configs:
+      - names: [gpu-exporter]
+        type: A
+        port: 9835

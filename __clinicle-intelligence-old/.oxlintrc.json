@@ -1,0 +1,21 @@
+{
+  "ignorePatterns": [
+    ".agent/**",
+    ".agents/**",
+    ".claude/**",
+    ".codex/**",
+    ".continue/**",
+    ".cursor/**",
+    ".gemini/**",
+    ".opencode/**",
+    ".pi/**",
+    ".roo/**",
+    ".windsurf/**",
+    "dist/**",
+    "dist-electron/**",
+    "dist-native/**",
+    "dist-server/**",
+    "release/**",
+    "devops/third_party/**"
+  ]
+}

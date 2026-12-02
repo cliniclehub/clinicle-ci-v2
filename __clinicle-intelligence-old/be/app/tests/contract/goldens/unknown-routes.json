@@ -1,0 +1,35 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/no-such-route"
+    },
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "error": "no route: GET /api/no-such-route"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/api/no-such-route"
+    },
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "error": "no route: POST /api/no-such-route"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/python/health"
+    },
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "error": "no route: GET /api/python/health"
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "role": "user",
+      "kind": "text"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Bash (full access): npm run synthetic-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-lo",
+        "ok": true
+      }
+    },
+    {
+      "role": "bot",
+      "kind": "text"
+    },
+    {
+      "kind": "digest",
+      "role": "bot"
+    }
+  ],
+  "waited": [],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:3>",
+      "source": "full-access",
+      "summary": "npm run synthetic-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    }
+  ]
+}

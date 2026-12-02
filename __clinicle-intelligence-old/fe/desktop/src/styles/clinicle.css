@@ -1,0 +1,116 @@
+/* ── Clinicle: type and glass ───────────────────────────────────────────────
+   The Clinicle skin's colour tokens sit with the other skins in styles.css,
+   where the skin tests and pnpm check:contrast read them. This file holds
+   what only Clinicle wears: the brand faces, glass menus, a gradient hairline
+   on glass pop-ups, sky shadows and a glow on a focused button. Every rule is
+   keyed on :root[data-skin="clinicle"], so it outranks the shared rules it
+   refines and leaves every other skin untouched. Nothing here moves, so
+   reduced motion only drops the glow's fade.
+   ───────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Variable.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/fonts/InterTight-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root[data-skin="clinicle"] {
+  --clinicle-sky: #2e9fdc;
+  --clinicle-mint: #5edec8;
+  --clinicle-glow: 0 0 0 4px rgb(46 159 220 / 0.22), 0 0 16px 2px rgb(46 159 220 / 0.28);
+  --menu-shadow: 0 16px 36px -12px rgb(46 159 220 / 0.26), 0 2px 8px rgb(11 53 80 / 0.06);
+}
+
+/* Display headings in Nunito; a skin nested below keeps its own face through --font-display. */
+:root[data-skin="clinicle"] :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+:root[data-skin="clinicle"] :is(h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* The thread under a faint sky light from the top corner. */
+:root[data-skin="clinicle"] main.bg-app {
+  background-image: radial-gradient(120% 70% at 100% 0%, rgb(126 206 245 / 0.16), transparent 60%);
+}
+
+/* Menus and popovers: frosted white over the page. */
+:root[data-skin="clinicle"] :is(.menu-surface, .popover-surface) {
+  background-color: color-mix(in srgb, var(--color-menu) 86%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+:root[data-skin="clinicle"] .popover-surface {
+  box-shadow: var(--menu-shadow);
+}
+
+/* Glass pop-ups: a sky shadow and a hairline that runs from deep sky to mint. */
+:root[data-skin="clinicle"] .glass-surface {
+  border-color: color-mix(in srgb, var(--clinicle-sky) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 80%, transparent),
+    0 24px 56px -24px rgb(46 159 220 / 0.32),
+    0 2px 8px rgb(11 53 80 / 0.06);
+}
+:root[data-skin="clinicle"] .glass-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--clinicle-sky) 55%, transparent), color-mix(in srgb, var(--clinicle-mint) 40%, transparent) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* A focused button glows in deep sky around the focus ring. */
+:root[data-skin="clinicle"] :is(.ui-button, .ui-icon-button):focus-visible {
+  box-shadow: var(--clinicle-glow);
+  transition: box-shadow 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="clinicle"] :is(.ui-button, .ui-icon-button):focus-visible {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-skin="clinicle"] :is(.menu-surface, .popover-surface) {
+    background-color: var(--color-menu);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+:root[data-skin="clinicle"][data-software-rendering] :is(.menu-surface, .popover-surface) {
+  background-color: var(--color-menu);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (forced-colors: active) {
+  :root[data-skin="clinicle"] .glass-surface::after {
+    display: none;
+  }
+  :root[data-skin="clinicle"] :is(.ui-button, .ui-icon-button):focus-visible {
+    box-shadow: none;
+  }
+}

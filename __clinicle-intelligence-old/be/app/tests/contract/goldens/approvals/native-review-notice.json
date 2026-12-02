@@ -1,0 +1,257 @@
+{
+  "first": {
+    "rows": [
+      {
+        "role": "user",
+        "kind": "text"
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-one\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "name": "Approve for me: Claude's automatic reviewer is not available for claude-sonnet-5, so this bot asks before each action. Choose a model it supports, or Full access, to stop the prompts.",
+          "ok": true
+        }
+      },
+      {
+        "card": {
+          "allowSession": true,
+          "answered": "deny",
+          "answeredBy": {
+            "kind": "loopback"
+          },
+          "commandAllowlist": {
+            "command": "npm run synthetic-one",
+            "cwd": "<data>/task-workspaces/<bot>/<thread>",
+            "providerInstanceId": "claude"
+          },
+          "dismissed": false,
+          "held": "The provider requires your approval for this action.",
+          "heldCode": "approval.held.native",
+          "options": [
+            "Allow",
+            "Deny"
+          ],
+          "requestId": "<id:3>",
+          "requestType": "permission",
+          "subtitle": "npm run synthetic-one",
+          "title": "Approval needed",
+          "tool": "Bash"
+        },
+        "kind": "options",
+        "role": "bot"
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-two\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "card": {
+          "allowSession": true,
+          "answered": "deny",
+          "answeredBy": {
+            "kind": "loopback"
+          },
+          "commandAllowlist": {
+            "command": "npm run synthetic-two",
+            "cwd": "<data>/task-workspaces/<bot>/<thread>",
+            "providerInstanceId": "claude"
+          },
+          "dismissed": false,
+          "held": "The provider requires your approval for this action.",
+          "heldCode": "approval.held.native",
+          "options": [
+            "Allow",
+            "Deny"
+          ],
+          "requestId": "<id:4>",
+          "requestType": "permission",
+          "subtitle": "npm run synthetic-two",
+          "title": "Approval needed",
+          "tool": "Bash"
+        },
+        "kind": "options",
+        "role": "bot"
+      },
+      {
+        "role": "bot",
+        "kind": "text"
+      },
+      {
+        "kind": "digest",
+        "role": "bot"
+      }
+    ],
+    "waited": [
+      {
+        "card": "Approval needed",
+        "activity": {
+          "bot": "waiting-on-you",
+          "conversation": "waiting-on-you"
+        }
+      },
+      {
+        "card": "Approval needed",
+        "activity": {
+          "bot": "waiting-on-you",
+          "conversation": "waiting-on-you"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "card-shown",
+        "requestId": "<id:3>",
+        "source": "native-approval",
+        "summary": "npm run synthetic-one",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "actor": {
+          "kind": "loopback"
+        },
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "user-denied",
+        "requestId": "<id:3>",
+        "source": "user",
+        "summary": "npm run synthetic-one",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "card-shown",
+        "requestId": "<id:4>",
+        "source": "native-approval",
+        "summary": "npm run synthetic-two",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "actor": {
+          "kind": "loopback"
+        },
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "user-denied",
+        "requestId": "<id:4>",
+        "source": "user",
+        "summary": "npm run synthetic-two",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      }
+    ]
+  },
+  "again": {
+    "rows": [
+      {
+        "role": "user",
+        "kind": "text"
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-three\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "card": {
+          "allowSession": true,
+          "answered": "deny",
+          "answeredBy": {
+            "kind": "loopback"
+          },
+          "commandAllowlist": {
+            "command": "npm run synthetic-three",
+            "cwd": "<data>/task-workspaces/<bot>/<thread>",
+            "providerInstanceId": "claude"
+          },
+          "dismissed": false,
+          "held": "The provider requires your approval for this action.",
+          "heldCode": "approval.held.native",
+          "options": [
+            "Allow",
+            "Deny"
+          ],
+          "requestId": "<id:3>",
+          "requestType": "permission",
+          "subtitle": "npm run synthetic-three",
+          "title": "Approval needed",
+          "tool": "Bash"
+        },
+        "kind": "options",
+        "role": "bot"
+      },
+      {
+        "role": "bot",
+        "kind": "text"
+      },
+      {
+        "kind": "digest",
+        "role": "bot"
+      }
+    ],
+    "waited": [
+      {
+        "card": "Approval needed",
+        "activity": {
+          "bot": "waiting-on-you",
+          "conversation": "waiting-on-you"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "card-shown",
+        "requestId": "<id:3>",
+        "source": "native-approval",
+        "summary": "npm run synthetic-three",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "actor": {
+          "kind": "loopback"
+        },
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "user-denied",
+        "requestId": "<id:3>",
+        "source": "user",
+        "summary": "npm run synthetic-three",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      }
+    ]
+  }
+}

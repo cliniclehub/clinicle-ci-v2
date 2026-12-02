@@ -1,0 +1,32 @@
+{
+  "title": "Quarterly Review Q3 2026",
+  "slides": [
+    {"type": "title", "title": "Quarterly Review", "subtitle": "Clinic operations — Q3 2026", "notes": "Welcome everyone; the review takes about twenty minutes."},
+    {"type": "bullets", "title": "Highlights of the quarter", "bullets": [
+      "3,640 appointments booked, 6% more than in Q2",
+      "Average waiting time down from 17 to 14 minutes",
+      "Second waiting room opened on the first floor",
+      "Booking system upgraded to version 3.2 with no downtime"
+    ]},
+    {"type": "section", "title": "Operations", "subtitle": "Appointments, waiting times and staffing"},
+    {"type": "chart", "title": "Appointments per month", "chart_type": "bar", "categories": ["July", "August", "September"], "series": [
+      {"name": "2025", "values": [1080, 1010, 1150]},
+      {"name": "2026", "values": [1190, 1140, 1310]}
+    ]},
+    {"type": "table", "title": "Departments at a glance", "columns": ["Department", "Appointments", "Average wait (min)", "Attendance"], "rows": [
+      ["General reception", 1240, 12, "94%"],
+      ["Dentistry", 930, 18, "91%"],
+      ["Paediatrics", 820, 15, "96%"],
+      ["Physiotherapy", 650, 10, "89%"]
+    ]},
+    {"type": "two_column", "title": "What went well, what to improve", "left_title": "Went well", "left": [
+      "Shorter queues at reception",
+      "Fewer missed calls (3%)"
+    ], "right_title": "To improve", "right": [
+      "Dentistry waiting time",
+      "Leave requests on paper"
+    ]},
+    {"type": "image", "title": "Training hours by department", "path": "training-hours.png", "caption": "Hours of staff training in Q3"},
+    {"type": "closing", "title": "Thank you", "subtitle": "Questions and next steps"}
+  ]
+}

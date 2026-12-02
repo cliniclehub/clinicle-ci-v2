@@ -1,0 +1,426 @@
+{
+  "kinds": [
+    "antigravityAgent",
+    "cerebras",
+    "claudeAgent",
+    "clineAgent",
+    "codex",
+    "commandCodeAgent",
+    "copilotAgent",
+    "cursorAgent",
+    "customAcp",
+    "deepseekAgent",
+    "droidAgent",
+    "geminiAgent",
+    "greenference",
+    "grok",
+    "grokAgent",
+    "groq",
+    "hermesAgent",
+    "kimiAgent",
+    "kiroAgent",
+    "meta",
+    "minimax",
+    "mistral",
+    "modelgo",
+    "museCode",
+    "ompAgent",
+    "openai-compat",
+    "opencodeGo",
+    "piAgent",
+    "qwenAgent"
+  ],
+  "levelTable": {
+    "default ask, ceiling ask": "ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask",
+    "default ask, ceiling edits": "ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask",
+    "default ask, ceiling auto": "ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask",
+    "default ask, ceiling full": "ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto full/full ask/ask ask/ask full/full full/full ask/ask ask/ask full/full full/full ask/ask ask/ask full/full custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask",
+    "default ask, ceiling custom": "custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask",
+    "default full, ceiling ask": "ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask",
+    "default full, ceiling edits": "edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits ask/ask ask/ask ask/ask ask/ask",
+    "default full, ceiling auto": "auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask",
+    "default full, ceiling full": "full/full ask/ask ask/ask full/full auto/auto ask/ask ask/ask auto/auto full/full ask/ask ask/ask full/full ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits edits/edits ask/ask ask/ask edits/edits auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto auto/auto ask/ask ask/ask auto/auto full/full ask/ask ask/ask full/full full/full ask/ask ask/ask full/full full/full ask/ask ask/ask full/full custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask auto/auto ask/ask ask/ask auto/auto ask/ask ask/ask ask/ask ask/ask",
+    "default full, ceiling custom": "custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask ask/ask custom/auto ask/ask ask/ask custom/auto ask/ask ask/ask ask/ask ask/ask"
+  },
+  "engines": {
+    "antigravityAgent": {
+      "supports": "ask edits auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "cerebras": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "claudeAgent": {
+      "supports": "ask edits auto full",
+      "nativeReview": true,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "clineAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "codex": {
+      "supports": "ask auto full custom",
+      "nativeReview": true,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11110111111111111111111111111"
+      ]
+    },
+    "commandCodeAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "copilotAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "cursorAgent": {
+      "supports": "ask auto full",
+      "nativeReview": true,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "customAcp": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "deepseekAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "droidAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "geminiAgent": {
+      "supports": "ask edits auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "greenference": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "grok": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "grokAgent": {
+      "supports": "ask edits auto full",
+      "nativeReview": true,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "groq": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "hermesAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "kimiAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "kiroAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "meta": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "minimax": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "mistral": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "modelgo": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "museCode": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "ompAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "openai-compat": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "opencodeGo": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "piAgent": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "qwenAgent": {
+      "supports": "ask edits auto full",
+      "nativeReview": true,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    },
+    "-": {
+      "supports": "ask auto full",
+      "nativeReview": false,
+      "switchNeedsAsk": [
+        "00000000000000000000000000000",
+        "01011111111011011111111111110",
+        "00000000000000000000000000000",
+        "00000000000000000000000000000",
+        "11111111111111111111111111111"
+      ]
+    }
+  },
+  "within": [
+    "11110",
+    "01110",
+    "00110",
+    "00010",
+    "00001"
+  ],
+  "delegated": {
+    "antigravityAgent": "-,-,-,-,-;-,-,-,-,-|edits,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "cerebras": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "claudeAgent": "-,-,-,-,-;-,-,-,-,-|edits,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "clineAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "codex": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "commandCodeAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "copilotAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "cursorAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "customAcp": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "deepseekAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "droidAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "geminiAgent": "-,-,-,-,-;-,-,-,-,-|edits,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "greenference": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "grok": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "grokAgent": "-,-,-,-,-;-,-,-,-,-|edits,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "groq": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "hermesAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "kimiAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "kiroAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "meta": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "minimax": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "mistral": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "modelgo": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "museCode": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "ompAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "openai-compat": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "opencodeGo": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "piAgent": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "qwenAgent": "-,-,-,-,-;-,-,-,-,-|edits,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-",
+    "-": "-,-,-,-,-;-,-,-,-,-|-,-,-,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-|full,full,full,-,-;-,-,-,-,-|auto,auto,-,-,-;-,-,-,-,-"
+  },
+  "live": [
+    "ask on running",
+    "full on running peer",
+    "full on running",
+    "full",
+    "ask",
+    "edits",
+    "auto",
+    "ask"
+  ]
+}

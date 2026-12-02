@@ -1,0 +1,1221 @@
+{
+  "version": 1,
+  "subjects": {
+    "owner": {
+      "id": "u_owner",
+      "email": "owner@clinic.example",
+      "status": "active",
+      "appRole": "owner",
+      "ownerAuthority": true,
+      "heads": [],
+      "departments": [],
+      "clinicRoles": []
+    },
+    "admin": {
+      "id": "u_admin",
+      "email": "admin@clinic.example",
+      "status": "active",
+      "appRole": "admin",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [],
+      "clinicRoles": []
+    },
+    "admin2": {
+      "id": "u_admin2",
+      "email": "admin2@clinic.example",
+      "status": "active",
+      "appRole": "admin",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [],
+      "clinicRoles": []
+    },
+    "ownerlessAdmin": {
+      "id": "u_admin",
+      "email": "admin@clinic.example",
+      "status": "active",
+      "appRole": "admin",
+      "ownerAuthority": true,
+      "heads": [],
+      "departments": [],
+      "clinicRoles": []
+    },
+    "head": {
+      "id": "u_head",
+      "email": "head@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [
+        "Ops"
+      ],
+      "departments": [
+        "Ops"
+      ],
+      "clinicRoles": []
+    },
+    "nurse": {
+      "id": "u_nurse",
+      "email": "nurse@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Ops"
+      ],
+      "clinicRoles": []
+    },
+    "clerk": {
+      "id": "u_clerk",
+      "email": "clerk@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Finance"
+      ],
+      "clinicRoles": []
+    },
+    "reception": {
+      "id": "u_reception",
+      "email": "reception@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Reception"
+      ],
+      "clinicRoles": [
+        "r_exportersxxxxxxx"
+      ]
+    },
+    "unticked": {
+      "id": "u_unticked",
+      "email": "unticked@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Ops"
+      ],
+      "clinicRoles": []
+    },
+    "toolUser": {
+      "id": "u_tooluser",
+      "email": "tooluser@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Ops"
+      ],
+      "clinicRoles": []
+    },
+    "sneaky": {
+      "id": "u_sneaky",
+      "email": "sneaky@clinic.example",
+      "status": "active",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Ops"
+      ],
+      "clinicRoles": []
+    },
+    "support": {
+      "id": "u_support",
+      "email": "support@clinicle.example",
+      "status": "active",
+      "appRole": "platform",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [],
+      "clinicRoles": []
+    },
+    "leaver": {
+      "id": "u_leaver",
+      "email": "leaver@clinic.example",
+      "status": "disabled",
+      "appRole": "staff",
+      "ownerAuthority": false,
+      "heads": [],
+      "departments": [
+        "Ops"
+      ],
+      "clinicRoles": []
+    },
+    "unproven": null
+  },
+  "grants": {
+    "role:admin": [
+      {
+        "key": "activity.export",
+        "scope": "all",
+        "effect": "deny"
+      },
+      {
+        "key": "settings-ai.edit",
+        "scope": "all",
+        "effect": "deny"
+      }
+    ],
+    "role:staff": [
+      {
+        "key": "webhooks.view",
+        "scope": "all",
+        "effect": "deny"
+      },
+      {
+        "key": "clinic-data.export",
+        "scope": "all",
+        "effect": "deny"
+      }
+    ],
+    "role:r_exportersxxxxxxx": [
+      {
+        "key": "clinic-data.export",
+        "scope": "all",
+        "effect": "allow"
+      },
+      {
+        "key": "bots.use",
+        "scope": "all",
+        "item": {
+          "kind": "bot",
+          "id": "finance-bot"
+        },
+        "effect": "allow"
+      }
+    ],
+    "person:u_admin2": [
+      {
+        "key": "activity.export",
+        "scope": "all",
+        "effect": "allow"
+      },
+      {
+        "key": "settings-ai.edit",
+        "scope": "all",
+        "effect": "allow"
+      },
+      {
+        "key": "owner-backups.view",
+        "scope": "all",
+        "effect": "allow"
+      }
+    ],
+    "person:u_unticked": [
+      {
+        "key": "documents.create",
+        "scope": "all",
+        "effect": "deny"
+      },
+      {
+        "key": "bots.use",
+        "scope": "all",
+        "item": {
+          "kind": "bot",
+          "id": "ops-bot"
+        },
+        "effect": "deny"
+      },
+      {
+        "key": "clinic-data.use",
+        "scope": "all",
+        "item": {
+          "kind": "mapping-set",
+          "id": "ms-1"
+        },
+        "effect": "deny"
+      }
+    ],
+    "person:u_tooluser": [
+      {
+        "key": "clinic-data.use",
+        "scope": "all",
+        "item": {
+          "kind": "api-tool",
+          "id": "t_lookup"
+        },
+        "effect": "allow"
+      },
+      {
+        "key": "webhooks.view",
+        "scope": "in",
+        "effect": "allow"
+      }
+    ],
+    "person:u_sneaky": [
+      {
+        "key": "settings-ai.edit",
+        "scope": "all",
+        "effect": "allow"
+      }
+    ]
+  },
+  "items": {
+    "bots": {
+      "ops-bot": {
+        "department": "Ops",
+        "chiefOrOwn": false,
+        "visibleTo": [
+          "owner",
+          "admin",
+          "admin2",
+          "ownerlessAdmin",
+          "head",
+          "nurse",
+          "unticked",
+          "toolUser",
+          "sneaky"
+        ]
+      },
+      "ops-chief": {
+        "department": "Ops",
+        "chiefOrOwn": true,
+        "visibleTo": [
+          "owner",
+          "admin",
+          "admin2",
+          "ownerlessAdmin",
+          "head",
+          "nurse",
+          "unticked",
+          "toolUser",
+          "sneaky"
+        ]
+      },
+      "ops-own": {
+        "department": "Ops",
+        "chiefOrOwn": true,
+        "visibleTo": [
+          "head"
+        ]
+      },
+      "general-bot": {
+        "department": "",
+        "chiefOrOwn": false,
+        "visibleTo": [
+          "owner",
+          "admin",
+          "admin2",
+          "ownerlessAdmin",
+          "head",
+          "nurse",
+          "unticked",
+          "toolUser",
+          "sneaky",
+          "clerk",
+          "reception",
+          "unproven"
+        ]
+      },
+      "finance-bot": {
+        "department": "Finance",
+        "chiefOrOwn": false,
+        "visibleTo": [
+          "owner",
+          "admin",
+          "admin2",
+          "ownerlessAdmin",
+          "clerk",
+          "reception"
+        ]
+      }
+    },
+    "routines": {
+      "rt-nurse": {
+        "author": "u_nurse",
+        "bot": "ops-bot"
+      },
+      "rt-old": {
+        "bot": "general-bot"
+      },
+      "rt-finance": {
+        "author": "u_clerk",
+        "bot": "finance-bot"
+      }
+    },
+    "rooms": {
+      "room-ops": {
+        "bots": [
+          "ops-bot",
+          "general-bot"
+        ]
+      },
+      "room-finance": {
+        "bots": [
+          "finance-bot",
+          "general-bot"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "subject": "nurse",
+      "key": "no.such",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "unknown_permission"
+      }
+    },
+    {
+      "subject": "support",
+      "key": "no.such",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "unknown_permission"
+      }
+    },
+    {
+      "subject": "support",
+      "key": "bots.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "nobody"
+      }
+    },
+    {
+      "subject": "leaver",
+      "key": "bots.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "nobody"
+      }
+    },
+    {
+      "subject": "owner",
+      "key": "owner-backups.view",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "owner",
+      "key": "access.edit",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "owner",
+      "key": "bots.view",
+      "item": {
+        "kind": "bot",
+        "id": "ops-own"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "ownerlessAdmin",
+      "key": "owner-ownership.edit",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "ownerlessAdmin",
+      "key": "activity.export",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "owner-backups.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "owner_only"
+      }
+    },
+    {
+      "subject": "admin2",
+      "key": "owner-backups.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "owner_only"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "system.unlisted",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "system.unlisted",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "system.unlisted",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "bots.view",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "bots.view",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "access.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "activity.export",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "admin2",
+      "key": "activity.export",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "settings-ai.edit",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "admin2",
+      "key": "settings-ai.edit",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "sneaky",
+      "key": "settings-ai.edit",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "webhooks.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "webhooks.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "toolUser",
+      "key": "webhooks.view",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "departments.edit",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "departments.approve",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "departments.edit",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "reception",
+      "key": "clinic-data.export",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "clinic-data.export",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "documents.create",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unticked",
+      "key": "documents.create",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "removed"
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "documents.create",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "clinic-data.view",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "routines.create",
+      "item": null,
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "people.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "webhooks.view",
+      "item": null,
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "bots.view",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "bots.view",
+      "item": {
+        "kind": "bot",
+        "id": "finance-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_shared"
+      }
+    },
+    {
+      "subject": "clerk",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "finance-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "reception",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "finance-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "reception",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_shared"
+      }
+    },
+    {
+      "subject": "unticked",
+      "key": "bots.view",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unticked",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "removed"
+      }
+    },
+    {
+      "subject": "unticked",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "general-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "general-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "bots.use",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_shared"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "general-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "ops-chief"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "ops-own"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "finance-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "bots.edit",
+      "item": {
+        "kind": "bot",
+        "id": "finance-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "knowledge.use",
+      "item": {
+        "kind": "bot",
+        "id": "ops-bot"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "rooms.view",
+      "item": {
+        "kind": "room",
+        "id": "room-ops"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "rooms.view",
+      "item": {
+        "kind": "room",
+        "id": "room-finance"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "reception",
+      "key": "rooms.view",
+      "item": {
+        "kind": "room",
+        "id": "room-finance"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "clerk",
+      "key": "rooms.view",
+      "item": {
+        "kind": "room",
+        "id": "room-finance"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "rooms.view",
+      "item": {
+        "kind": "room",
+        "id": "room-finance"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unproven",
+      "key": "rooms.view",
+      "item": {
+        "kind": "room",
+        "id": "room-ops"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "routines.edit",
+      "item": {
+        "kind": "routine",
+        "id": "rt-nurse"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "clerk",
+      "key": "routines.edit",
+      "item": {
+        "kind": "routine",
+        "id": "rt-nurse"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_yours"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "routines.edit",
+      "item": {
+        "kind": "routine",
+        "id": "rt-nurse"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "routines.delete",
+      "item": {
+        "kind": "routine",
+        "id": "rt-finance"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "routines.view",
+      "item": {
+        "kind": "routine",
+        "id": "rt-finance"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_yours"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "routines.view",
+      "item": {
+        "kind": "routine",
+        "id": "rt-old"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "routines.edit",
+      "item": {
+        "kind": "routine",
+        "id": "rt-old"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_yours"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "routines.use",
+      "item": {
+        "kind": "routine",
+        "id": "rt-finance"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_yours"
+      }
+    },
+    {
+      "subject": "toolUser",
+      "key": "clinic-data.use",
+      "item": {
+        "kind": "api-tool",
+        "id": "t_lookup"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "clinic-data.use",
+      "item": {
+        "kind": "api-tool",
+        "id": "t_lookup"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "clinic-data.use",
+      "item": {
+        "kind": "api-tool",
+        "id": "t_lookup"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "clinic-data.use",
+      "item": {
+        "kind": "mapping-set",
+        "id": "ms-1"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "unticked",
+      "key": "clinic-data.use",
+      "item": {
+        "kind": "mapping-set",
+        "id": "ms-1"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "removed"
+      }
+    },
+    {
+      "subject": "nurse",
+      "key": "knowledge.use",
+      "item": {
+        "kind": "knowledge-space",
+        "id": "ks-1"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_granted"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "knowledge.use",
+      "item": {
+        "kind": "knowledge-space",
+        "id": "ks-1"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "departments.edit",
+      "item": {
+        "kind": "department",
+        "id": "Ops"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "departments.edit",
+      "item": {
+        "kind": "department",
+        "id": "Finance"
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "departments.edit",
+      "item": {
+        "kind": "department",
+        "id": "Finance"
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "people.create",
+      "item": {
+        "kind": "person",
+        "id": "u_new",
+        "departments": [
+          "Ops"
+        ]
+      },
+      "expected": {
+        "allowed": true
+      }
+    },
+    {
+      "subject": "head",
+      "key": "people.create",
+      "item": {
+        "kind": "person",
+        "id": "u_new",
+        "departments": [
+          "Ops",
+          "Finance"
+        ]
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "head",
+      "key": "people.create",
+      "item": {
+        "kind": "person",
+        "id": "u_new",
+        "departments": []
+      },
+      "expected": {
+        "allowed": false,
+        "reason": "not_in_your_departments"
+      }
+    },
+    {
+      "subject": "admin",
+      "key": "people.create",
+      "item": {
+        "kind": "person",
+        "id": "u_new",
+        "departments": [
+          "Finance"
+        ]
+      },
+      "expected": {
+        "allowed": true
+      }
+    }
+  ]
+}

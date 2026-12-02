@@ -1,0 +1,1203 @@
+{
+ "schema": 1,
+ "updated": "2026-11-29",
+ "base": "b74efbc6",
+ "merged": [
+  "sql-guard #19",
+  "4d1 #22",
+  "6a #23",
+  "coexistence #24",
+  "7a #26",
+  "4c1 #27",
+  "5b #28",
+  "redos-node #29",
+  "5a #30",
+  "records #31",
+  "sec-prepared-cache #35",
+  "redos-port #36",
+  "5c #37",
+  "sec-vector-job #39",
+  "7c #40",
+  "perf #41",
+  "5d #42",
+  "sec-platform-held #43",
+  "5e #44",
+  "5e2 #45",
+  "4c2 #46",
+  "report-cache-test #47",
+  "sec-split-held #48",
+  "6b #49",
+  "7b #50",
+  "7d #51",
+  "4b2b #52",
+  "5f #53",
+  "7e #54",
+  "7f #55",
+  "4d2 (with the final records)",
+  "held-stored-data #73",
+  "py-node #74",
+  "py-feature #75",
+  "py-backup #76",
+  "py-image #77",
+  "py-docker-tests #78",
+  "py-guide #79",
+  "py-audit-test #80",
+  "py-icu #81 #82 (record #83)",
+  "fix-all-batch1 #84",
+  "fix-all-batch2 #85"
+ ],
+ "out_of_scope": {
+  "5h": "SQL passwords stay in Node (DECISIONS 31)",
+  "7g": "routines.json moves in Slice 10 (DECISIONS 31)"
+ },
+ "policy": {
+  "max_active_agents": 9,
+  "implementation": "sonnet, medium effort",
+  "verification": "separate agent; opus high effort only when security is true",
+  "fix_rounds": "fresh sonnet agent with the findings and probes",
+  "testing": [
+   "L1 targeted while editing",
+   "L2 slice suites once per slice",
+   "L3 full gates once per merge train"
+  ]
+ },
+ "tasks": [
+  {
+   "id": "sec-prepared-cache",
+   "status": "merged",
+   "source": [
+    "be/ai/server/knowledge-base/answer.ts",
+    "be/ai/shared/redact.ts",
+    "be/ai/server/vault-store.ts",
+    "be/ai/server/secret-vault.ts",
+    "be/ai/server/email/service.ts"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Node-only PR on main: a file prepared before a value was held is prepared again (ff644a0a plus heldSecretsKey/heldKey from d0fe0631)",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "04bbc1c2",
+    "b18eef4e",
+    "2487c93b",
+    "335d3029",
+    "cc962a09"
+   ],
+   "findings": "merged (#35)"
+  },
+  {
+   "id": "sec-vector-job",
+   "status": "merged",
+   "source": [
+    "be/ai/server/knowledge-base/"
+   ],
+   "target": null,
+   "depends_on": [
+    "sec-prepared-cache"
+   ],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "The vector job never sends or stores a value held while it runs",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "f8ffb442",
+    "587a80dd",
+    "d21cc991"
+   ],
+   "findings": "merged (#39); low R-1 is BLOCKERS 37",
+   "check": "merged (#39)"
+  },
+  {
+   "id": "sec-split-held",
+   "status": "merged",
+   "source": [
+    "be/ai/server/knowledge-base/"
+   ],
+   "target": null,
+   "depends_on": [
+    "sec-vector-job"
+   ],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "A held value the chunker cut across passages is never sent, stored or shown",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "1c089f50",
+    "437cff11",
+    "7eb6343f",
+    "4d8d81cf",
+    "7c9e21bc"
+   ],
+   "findings": "reviewed ready; lows: escaped-bar and CRLF/whitespace gaps, pre-existing (BLOCKERS M-1); merged (#48)",
+   "check": "merged (#48)"
+  },
+  {
+   "id": "sec-platform-held",
+   "status": "merged",
+   "source": [
+    "be/ai/server/agent-platform/"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Held values never reach the agent platform's embedding or chat model, or Milvus",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "4bcbbddc",
+    "4b46eb2b"
+   ],
+   "findings": "reviewed ready; merged (#43)",
+   "check": "merged (#43)"
+  },
+  {
+   "id": "4b2b",
+   "status": "merged",
+   "source": [
+    "be/ai/server/knowledge-base/answer.ts",
+    "be/ai/server/routes/knowledge-ask-bridge.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/knowledgebase/"
+   ],
+   "depends_on": [
+    "sec-prepared-cache"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Review F1-F6 fixes verified with the reviewer's probes",
+   "agent": null,
+   "commits": [
+    "1d7064ff",
+    "ff644a0a",
+    "19f6f377",
+    "c89dec9a",
+    "fd8f066d",
+    "4d12ad30",
+    "f74054c9",
+    "8801f674",
+    "3ca20112",
+    "9b9fd073"
+   ],
+   "worktree": "agent-a4151972d9b4a8dfd",
+   "security": true,
+   "check": "merged (#52)",
+   "findings": "reviewed ready at 3ca20112 (low: the held-reply distrust rule is kept and fails closed); train 4's 121f8e11 merged in",
+   "branch": "migration/slice-4b2b-ask"
+  },
+  {
+   "id": "4c2",
+   "status": "merged",
+   "source": [
+    "be/ai/server/knowledge-base/store.ts",
+    "be/ai/server/python-app/"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/knowledgebase/write_api.py"
+   ],
+   "depends_on": [
+    "main"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Byte-identical writes; one writer; rollback by flag",
+   "agent": null,
+   "commits": [
+    "a18dd645",
+    "e9abce68",
+    "b5c638b7",
+    "9d6161cb",
+    "0585685e",
+    "1006bf9f",
+    "487906d1",
+    "72f5f435",
+    "f38d8a4c",
+    "62614535",
+    "c51ee9a5",
+    "7a0546d9"
+   ],
+   "worktree": "agent-ab30c787c342e526a",
+   "security": true,
+   "user_check": "answered: limit large-PDF memory; backups exclude python-app/ (DECISIONS 41); renumber its DECISIONS 39-43 to 43-47",
+   "probes": "scratchpad/review-4c2-probes",
+   "findings": "reviewed ready, 2 low: ARCHITECTURE.md line 58 should cite DECISIONS 30, 43 and 44; the cap counts raw bytes",
+   "check": "merged (#46)"
+  },
+  {
+   "id": "report-cache-test",
+   "status": "merged",
+   "source": [
+    "be/app/tests/unit/test_report_caches.py"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "unit"
+   ],
+   "acceptance": "The retained-patient-row check passes beside a dict holding a numpy array and still fails on a retained row",
+   "agent": null,
+   "security": false,
+   "commits": [
+    "f372be31"
+   ],
+   "check": "merged (#47)"
+  },
+  {
+   "id": "perf",
+   "status": "merged",
+   "source": [
+    "routes served by Python"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/"
+   ],
+   "depends_on": [],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Byte identity kept; review F1-F6 fixed; Q12 before/after table",
+   "agent": null,
+   "commits": [
+    "46a494d9",
+    "0ab2cd80",
+    "aa7ecea3",
+    "de146c0f",
+    "a264e306",
+    "cd7e0bf8"
+   ],
+   "user_check": "answered: 29 of 52 accepted for now (DECISIONS 41); correctness findings still fixed",
+   "findings": "verified ready (low findings only); merged (#41)",
+   "check": "merged (#41)"
+  },
+  {
+   "id": "5c",
+   "status": "merged",
+   "source": [
+    "be/ai/server/agent-platform/grants-shadow.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/"
+   ],
+   "depends_on": [
+    "5b"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "0 parity differences; review findings 1-7 closed",
+   "agent": null,
+   "security": true,
+   "user_check": "answered: ICU via ctypes and no store reads accepted (DECISIONS 41)",
+   "commits": [
+    "eddfd6fb",
+    "190a8476",
+    "af71f7fe",
+    "e2550704",
+    "272f1362",
+    "7d8df251"
+   ],
+   "worktree": "agent-abd2489669718cd39",
+   "check": "merged (#37)",
+   "commits_integrated": "acee6126"
+  },
+  {
+   "id": "6b",
+   "status": "merged",
+   "source": [
+    "be/ai/server/data-protection/policy-shadow.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/dataprotection/"
+   ],
+   "depends_on": [
+    "5b"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "No URL path or query crosses; findings 1-5 closed",
+   "agent": null,
+   "security": true,
+   "user_check": "answered: merge switched off; PHI review before anything is enabled (DECISIONS 41)",
+   "commits": [
+    "e4c2ef36",
+    "9158c7af",
+    "636a3c6f",
+    "59852a2f",
+    "76cdcd7c",
+    "0a36eb9c",
+    "15202f32",
+    "33b87cbc",
+    "8846d66a",
+    "19cb5bb6"
+   ],
+   "worktree": "agent-a64f20b6896034c9d",
+   "check": "merged (#49)",
+   "commits_integrated": "4b0dc578",
+   "findings": "reviewed ready (third round); residual: under a policy with no pinned origin a lower-cased host still crosses; merged switched off; PHI review by the user before anything is enabled",
+   "branch": "migration/slice-6b-policy"
+  },
+  {
+   "id": "7b",
+   "status": "merged",
+   "source": [
+    "be/ai/server/automation-admit-shadow.ts",
+    "be/ai/server/webhooks.ts",
+    "be/ai/server/app-triggers.ts",
+    "be/ai/server/waits.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/automation/"
+   ],
+   "depends_on": [
+    "5b"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Managers behave the same with the shadow on or off",
+   "agent": null,
+   "commits": [
+    "09ad1ed4",
+    "631b5ce9",
+    "d405e42c",
+    "2f54f104",
+    "b798b8df",
+    "f4faf027",
+    "fb6f8f1f",
+    "2d1feb3a"
+   ],
+   "security": true,
+   "user_check": "answered: merge switched off; PHI review before anything is enabled (DECISIONS 41)",
+   "probes": "scratchpad/review-7b-probes",
+   "findings": "reviewed ready (third round; contains 6b); merged switched off; PHI review by the user before anything is enabled",
+   "worktree": "scratchpad/fix-7b",
+   "check": "merged (#50)",
+   "branch": "migration/slice-7b-admit-shadow"
+  },
+  {
+   "id": "7c",
+   "status": "merged",
+   "source": [
+    "be/ai/server/routines.ts",
+    "be/ai/server/python-app/groups.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/automation/"
+   ],
+   "depends_on": [
+    "main"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Same answers per reader; flags off unchanged",
+   "agent": null,
+   "commits": [
+    "da45e00e",
+    "5a453152",
+    "b16d3d53",
+    "21e3bcd5"
+   ],
+   "security": true,
+   "user_check": "answered: may merge behind its flag (DECISIONS 41)",
+   "fix_model": "sonnet medium",
+   "findings": "reviewed ready (one low documentation note); merged (#40)",
+   "probes": "scratchpad/review-7c-probes",
+   "worktree": "scratchpad/fix-7c",
+   "check": "merged (#40)"
+  },
+  {
+   "id": "5e",
+   "status": "merged",
+   "source": [
+    "be/ai/server/agent-platform/",
+    "be/ai/server/python-app/platform-writer.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/write_routes.py"
+   ],
+   "depends_on": [
+    "main"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "TS mode identical; nothing reachable; no credential crosses",
+   "agent": null,
+   "commits": [
+    "30dbbb1e",
+    "0bd5de2e",
+    "79c9a2ce",
+    "746fb219",
+    "f2c5676d",
+    "962fc3d2",
+    "099e2839",
+    "c9fe4ceb",
+    "67b39b26",
+    "8c0d8ab4",
+    "f235dd9a"
+   ],
+   "security": true,
+   "fix_model": "opus high (security design)",
+   "findings": "reviewed ready at 8c0d8ab4 (lows; DECISIONS 50-54); before 5g: rebinding by the Settings -> Databases name mapping; integrated onto train 2 at f235dd9a (14 conflicted files, 4 tests' premise changed, a host handler renamed); merged (#44)",
+   "probes": "scratchpad/review-5e-probes",
+   "user_check": "5g items: bind existing Vault entries; back up agent-platform-node.json?",
+   "check": "merged (#44)"
+  },
+  {
+   "id": "redos-port",
+   "status": "merged",
+   "source": [
+    "be/ai/server/data-protection/deidentify.ts",
+    "be/ai/shared/redact.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/dataprotection/deidentify.py",
+    "be/app/src/clinicle_app/core/redact.py"
+   ],
+   "depends_on": [],
+   "required_tests": [
+    "differential against Node",
+    "timing bounds",
+    "unit",
+    "ruff/pyright"
+   ],
+   "acceptance": "Byte-identical to Node; linear to 2 MiB",
+   "agent": null,
+   "commits": [
+    "52a5a066",
+    "f2e1941b"
+   ],
+   "check": "merged (#36)"
+  },
+  {
+   "id": "5e2",
+   "status": "merged",
+   "source": [
+    "be/ai/server/internal MCP route"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/"
+   ],
+   "depends_on": [
+    "5e"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Internal MCP forward hook (spec step e, not built in 5e)",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "dc74a63e",
+    "0daed81d"
+   ],
+   "check": "merged (#45)",
+   "findings": "reviewed ready, 3 low: D62 in-flight window; forgetRun instead of a dead entry; do not forward a start Node refuses"
+  },
+  {
+   "id": "5d",
+   "status": "merged",
+   "source": [
+    "be/ai/server/routes/agent-platform*.ts",
+    "be/ai/server/access-map.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/"
+   ],
+   "depends_on": [
+    "5c"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Read groups, GET only, Node sole writer",
+   "agent": null,
+   "security": true,
+   "user_check": "PHI review before serving (Q13)",
+   "commits": [
+    "0d0c8795",
+    "5642ab5b"
+   ],
+   "check": "merged (#42)",
+   "findings": "reviewed ready (2 low); merged (#42)"
+  },
+  {
+   "id": "5f",
+   "status": "merged",
+   "source": [
+    "be/ai/server/agent-platform/ graphs and semantic layer"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/"
+   ],
+   "depends_on": [
+    "5e",
+    "5e2"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Own checkpoint tables; not served",
+   "agent": null,
+   "user_check": "back in scope with the 48-hour window (DECISIONS 69); lead approved langgraph==1.2.21 and langgraph-checkpoint==4.3.1 on conditions (no telemetry, release ages, licences, safe serialiser); the approval's conditions are met; open (DECISIONS 83): orjson 3.11.5 has advisory GHSA-hx9q-6w63-j58v, the fix needs the licence MPL-2.0 AND (Apache-2.0 OR MIT)",
+   "findings": "reviewed ready at 101145de (the untested held-secret paths fixed); merge train 5's 9b9fd073 merged in; its DECISIONS row 90 renumbered to 94 (7f owns 90-93); BLOCKERS row 5f: validatePlan's refusal repeats the model's plan text unmasked (TS behaviour, ported)",
+   "commits": [
+    "43b98b74",
+    "600bd383",
+    "d2cb790d",
+    "8776688f",
+    "c02c3cbd",
+    "2eb95d6f",
+    "101145de",
+    "b58df342"
+   ],
+   "branch": "migration/slice-5f-semantic",
+   "check": "merged (#53)"
+  },
+  {
+   "id": "5g",
+   "status": "deferred",
+   "source": [
+    "be/ai/server/agent-platform/ writes"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/"
+   ],
+   "depends_on": [
+    "5d",
+    "5f"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Python only writer; runs drained; no format bump; secrets stay in Node",
+   "agent": null,
+   "security": true,
+   "user_check": "deferred (DECISIONS 66, 69); when it starts, the owner decides Vault owners and backups (DECISIONS 41); paused by the owner on 2026-11-28 (DECISIONS 119); since: A2 (orjson) and A13 part 3 (and part 2, with C20) are built in fix-all batch 1, A13 parts 1 and 2 wait for this step (DECISIONS 123)"
+  },
+  {
+   "id": "4d2",
+   "status": "merged",
+   "branch": "migration/slice-4d2",
+   "source": [
+    "be/ai/server/knowledge-base/embeddings.ts",
+    "be/ai/server/routes/knowledge-ask-bridge.ts",
+    "be/ai/server/python-app/vectors.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/knowledgebase/"
+   ],
+   "depends_on": [
+    "4b2b",
+    "4c2"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Off when a Milvus token is set, or while the server's fetch takes its proxy from the environment",
+   "agent": null,
+   "security": true,
+   "user_check": "answered 2026-11-27 (\"No, build it\"; DECISIONS 95): built, two writers of knowledge_* accepted, OMB_PYTHON_VECTORS off by default, no Milvus token to the app. Before the switch is turned on (CONTINUE.md A18 to A22): the owner must accept the millisecond window between Node's check and the app's send (DECISIONS 97); the TypeScript ranking gap for a value cut across passages; the cost; a library whose held check passes 10 ms stays with Node; confirm DECISIONS 97 and 98 and that Node's lock does not wait for the app's ranking",
+   "commits": [
+    "567e6721",
+    "5600ab3d",
+    "bf5c010e",
+    "cca2edee",
+    "247f11f6",
+    "b9ee1176"
+   ],
+   "findings": "reviewed ready at bf5c010e (3 low); two fixed since: the switch stays off while the server's fetch takes its proxy from the environment (cca2edee), a docstring (247f11f6); the third, the milliseconds between Node's check and the app's send or store, is open until the owner accepts it (CONTINUE.md A18, C28); bot-box/env.test.ts failed on bf5c010e (OMB_PYTHON_VECTORS unlisted), fixed as server-only (b9ee1176); none of the three commits re-reviewed when this was written; never run against a real Milvus or Ollama (stubs only), nor on Linux when written (its Python unit tests ran on Linux 2026-11-28)",
+   "check": "merged with the final records"
+  },
+  {
+   "id": "5i",
+   "status": "deferred",
+   "source": [
+    "be/ai/server/agent-platform/ glossary and catalog vectors"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/agentplatform/"
+   ],
+   "depends_on": [
+    "5f",
+    "4d2"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Follows the 4d spec",
+   "agent": null,
+   "user_check": "deferred (DECISIONS 66, 69)"
+  },
+  {
+   "id": "7d",
+   "status": "merged",
+   "source": [
+    "be/ai/server/waits.ts",
+    "be/ai/server/routes/waits.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/automation/"
+   ],
+   "depends_on": [
+    "7b",
+    "7c"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Python owns waits.json; ending order kept",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "8060c93e",
+    "a90aeff6",
+    "9ab5710a"
+   ],
+   "findings": "reviewed ready, 4 low: the held-secret guard misses odd URL encodings and split words; reply fields unchecked (both fixed on 7e); a test gap; a follow-up is lost if the app never returns",
+   "user_check": "DECISIONS 64: while the app owns the waits, a new wait holding a held secret is refused",
+   "check": "merged (#51)",
+   "branch": "migration/slice-7d-waits"
+  },
+  {
+   "id": "7e",
+   "status": "merged",
+   "source": [
+    "be/ai/server/webhooks.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/automation/"
+   ],
+   "depends_on": [
+    "7d"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Python owns webhooks.json; port 8800 and webhook keys stay in Node (DECISIONS 31 over the spec text)",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "d1486f49",
+    "aa531c29",
+    "a24259d0",
+    "674cde8b",
+    "254b8e53",
+    "bf714775"
+   ],
+   "branch": "migration/slice-7e",
+   "findings": "reviewed ready at 674cde8b (2 low, open: the due list is checked against the records in the app's own reply, reword; the server's own changes go ahead of waiting deliveries); the first review's 2 medium and 3 low fixed in a24259d0 with 7d's two code lows; merged (#54)",
+   "check": "merged (#54)",
+   "user_check": "back in scope with the 48-hour window (DECISIONS 69); PHI review before enabling (previews that may be clinic data cross to the app); the app holds each webhook's secret hash and seal, never the key; a new definition or delivery id holding a held secret or a webhook secret is refused only while the group is on, which differs from TypeScript (DECISIONS 74, 75)"
+  },
+  {
+   "id": "7f",
+   "status": "merged",
+   "source": [
+    "be/ai/server/app-triggers.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/automation/"
+   ],
+   "depends_on": [
+    "7e"
+   ],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Broker poll and token stay in Node",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "35250821",
+    "90ebfb3c",
+    "533215230",
+    "48fd1733",
+    "3ff172a7",
+    "d1fc26ac",
+    "1857f014"
+   ],
+   "branch": "migration/slice-7f",
+   "check": "merged (#55)",
+   "user_check": "PHI review before enabling (previews cross to the app); a new definition holding a held secret or nested past 64 is refused only while the group is on (DECISIONS 92); damaged app-triggers.json plus sync removes every service copy (BLOCKERS, found in main)",
+   "findings": "reviewed ready at 2186f6d6 (4 low, open); what it took in since (7e with its secret rule 90ebfb3c, an app-events failure keeping only a file's error code 3ff172a7, the parity driver waiting by time 48fd1733) was checked with the merges of train 7 by someone other than its author: ready (PR #54, #55); merged (#55); open before enabling: a pause during a batch leaves its run queued, which needs a fix and a decision (BLOCKERS)"
+  },
+  {
+   "id": "shadow-followups",
+   "status": "merged",
+   "source": [
+    "be/ai/server/agent-platform/grants-shadow.ts"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/"
+   ],
+   "depends_on": [
+    "5c",
+    "6b"
+   ],
+   "required_tests": [
+    "targeted vitest",
+    "pytest"
+   ],
+   "acceptance": "Budget refusals get their own skip reason; libc-at-import test checks CDLL",
+   "agent": null,
+   "check": "merged (#84)",
+   "findings": "done in fix-all batch 1: a 'budget' skip reason, and the import-time test counts ctypes library opens (sandbox.py is not covered)"
+  },
+  {
+   "id": "8",
+   "status": "queued",
+   "source": [],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Switched over and merged in the order 8, 9, 10; off by default; Docker and Linux first until the owner decides desktop, npm and Windows (DECISIONS 113)",
+   "agent": null,
+   "security": true,
+   "user_check": "un-paused by the owner on 2026-11-30 (DECISIONS 144), not started; was paused on 2026-11-28 (DECISIONS 119). Order and defaults of DECISIONS 113 hold"
+  },
+  {
+   "id": "9",
+   "status": "paused",
+   "source": [],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Switched over and merged in the order 8, 9, 10; off by default; Docker and Linux first until the owner decides desktop, npm and Windows (DECISIONS 113)",
+   "agent": null,
+   "user_check": "paused by the owner on 2026-11-28 (DECISIONS 119); before the pause: may be built overlapped with 8 and 10 (DECISIONS 113)"
+  },
+  {
+   "id": "10",
+   "status": "paused",
+   "source": [],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "unit",
+    "crosslang parity",
+    "contract",
+    "targeted vitest",
+    "ruff/pyright/tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Switched over and merged in the order 8, 9, 10; off by default; Docker and Linux first until the owner decides desktop, npm and Windows (DECISIONS 113)",
+   "agent": null,
+   "user_check": "paused by the owner on 2026-11-28 (DECISIONS 119); before the pause: may be built overlapped with 8 and 9; routines.json moves here (DECISIONS 31, 113)"
+  },
+  {
+   "id": "held-stored-data",
+   "status": "merged",
+   "source": [
+    "be/ai/server/held-stored.ts",
+    "be/ai/server/knowledge-base/vector-store.ts",
+    "be/ai/server/agent-platform/",
+    "be/ai/shared/redact.ts"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Stored search data the purge finds holding a value held since is deleted and built again with it hidden (best effort: DECISIONS 107 lists the kept cases known, at least; other cut or rewritten forms may also be kept); a held value's first 6 or more characters at a cut are hidden at the places DECISIONS 108 lists, and an action webhook cut so is refused",
+   "agent": null,
+   "security": true,
+   "branch": "feat/held-stored-data",
+   "findings": "reviewed ready at 8908f66f (2 low, both also on main and named in DECISIONS 108); the second merge train (12a58e69) merged in, with fixes where the two meet: a webhook title or details cut at a held value's first part is refused (F4), and the purge also reads Knowledge Base and glossary document passages for a held value in another layout; that merge is not yet reviewed; an independent review then found more cases the purge keeps, now listed in DECISIONS 107 as known cases, not a complete list Since: merged (#73); G1 and G2 accepted by the lead on the owner's delegation (DECISIONS 123).",
+   "user_check": "G1 and G2 on the owner page (CONTINUE A24): the known cases left, at least; G1 asks to accept a best-effort purge; F4 is built here",
+   "check": "merged (#73)"
+  },
+  {
+   "id": "py-node",
+   "status": "merged",
+   "branch": "migration/py-ready-node",
+   "source": [
+    "be/ai/server/python-app/",
+    "be/ai/server/request-auth.ts",
+    "be/ai/server/admin-audit-plan.ts"
+   ],
+   "target": null,
+   "depends_on": [
+    "held-stored-data"
+   ],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "A feature group is forwarded only when named, refuses a request holding a held secret with nothing sent, and opens staff's routes only while a feature is on (DECISIONS 114)",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "c9597657",
+    "52316ba0",
+    "61d6c9ea"
+   ],
+   "findings": "reviewed ready at c9597657 (5 low). Fixed since (61d6c9ea): a key split into its value, the Accept header, staff 403 with no feature on. Recorded, not fixed: a value split between path, query and body; a very deeply nested body answers 500, as on main. 52316ba0 and 61d6c9ea not re-reviewed when this was written. Since: mostly fixed in fix-all batch 1 (CONTINUE C31)",
+   "check": "merged (#74)"
+  },
+  {
+   "id": "py-feature",
+   "status": "merged",
+   "branch": "migration/py-ready-feature",
+   "source": [
+    "be/app/src/clinicle_app/app.py",
+    "be/app/src/clinicle_app/sidecar.py"
+   ],
+   "target": [
+    "be/app/src/clinicle_app/features/"
+   ],
+   "depends_on": [
+    "py-node"
+   ],
+   "required_tests": [
+    "unit",
+    "ruff/pyright",
+    "independent review"
+   ],
+   "acceptance": "Each person reaches only their own notes; a feature that is off has no route and no database (DECISIONS 115)",
+   "agent": null,
+   "security": true,
+   "user_check": "H1 (a disabled person's feature data) and H2 (notes as the starter), CONTINUE A25",
+   "commits": [
+    "a1539402",
+    "f730803c",
+    "b0920383"
+   ],
+   "findings": "reviewed ready at a1539402 (1 low: the checkpoint after a delete held other writes). Fixed since (b0920383). f730803c and b0920383 not re-reviewed when this was written",
+   "check": "merged (#75)"
+  },
+  {
+   "id": "py-backup",
+   "status": "merged",
+   "branch": "migration/py-ready-backup",
+   "source": [
+    "be/ai/server/workspace-backup.ts"
+   ],
+   "target": null,
+   "depends_on": [
+    "py-feature"
+   ],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "Every features/*.db is backed up through SQLite's online backup, never copied live, and restored whole (DECISIONS 116)",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "71cdef30",
+    "c7a1141b",
+    "731ca2f0"
+   ],
+   "findings": "reviewed ready at 71cdef30 (1 low: the error did not name the database). Fixed since (731ca2f0). c7a1141b and 731ca2f0 not re-reviewed when this was written",
+   "check": "merged (#76)"
+  },
+  {
+   "id": "py-image",
+   "status": "merged",
+   "branch": "migration/py-ready-image",
+   "source": [
+    "devops/deploy/",
+    ".github/workflows/docker.yml",
+    ".dockerignore",
+    ".env.example"
+   ],
+   "target": null,
+   "depends_on": [
+    "py-backup"
+   ],
+   "required_tests": [
+    "targeted vitest",
+    "tsc/oxlint",
+    "independent review"
+   ],
+   "acceptance": "The server image ships the app with nothing turned on; the cloud-home image is unchanged (DECISIONS 117)",
+   "agent": null,
+   "security": true,
+   "user_check": "H3 answered 2026-11-28: yes, for one run, done",
+   "commits": [
+    "4402a674",
+    "7769a650",
+    "07053a87"
+   ],
+   "findings": "reviewed ready at 4402a674 (1 low: a test missed the ENV NAME value form). Fixed since (07053a87). 7769a650 and 07053a87 not re-reviewed when this was written. No Docker image was built or run when written. 2026-11-28: built for arm64 and the script's smoke passed (DECISIONS 118); amd64 and the CI step not tried",
+   "check": "merged (#77)"
+  },
+  {
+   "id": "py-docker-tests",
+   "status": "merged",
+   "branch": "migration/py-ready-docker-tests",
+   "source": [
+    "be/app/tests/contract/test_feature_notes_contract.py",
+    "devops/deploy/python-test/Dockerfile",
+    "devops/scripts/agent-app/python-tests-in-docker.sh"
+   ],
+   "target": null,
+   "depends_on": [
+    "py-image"
+   ],
+   "required_tests": [
+    "contract",
+    "ruff/pyright/tsc/oxlint",
+    "Linux run in Docker",
+    "independent review"
+   ],
+   "acceptance": "The notes contract passes and the Python tests run on Linux in containers that touch no other container (DECISIONS 118)",
+   "agent": null,
+   "security": true,
+   "user_check": "H3 answered 2026-11-28: yes, for one run, done",
+   "commits": [
+    "7d19e725"
+   ],
+   "findings": "not reviewed when this was written. The contract test passed on macOS. The Dockerfile and script were not run with Docker when written. First Linux run 2026-11-28 on 5837f6f5, arm64: both images built, smoke passed, a pytest subset 2341 passed, 6 failed, 36 skipped (py-icu, py-audit-test); the rest of the contract and cross-language tests not run",
+   "check": "merged (#78)"
+  },
+  {
+   "id": "py-guide",
+   "status": "merged",
+   "branch": "migration/py-ready-guide",
+   "source": [
+    "be/app/FEATURES.md",
+    "be/app/README.md",
+    "docs/migration/"
+   ],
+   "target": null,
+   "depends_on": [
+    "py-docker-tests"
+   ],
+   "required_tests": [
+    "CI documentation step",
+    "links",
+    "independent review"
+   ],
+   "acceptance": "A developer can add a feature by following be/app/FEATURES.md",
+   "agent": null,
+   "commits": [],
+   "findings": "not reviewed when this was written. The steps were followed once on macOS with a throwaway second feature, not committed; the guide's server image steps were not tried",
+   "check": "merged (#79)"
+  },
+  {
+   "id": "py-icu",
+   "status": "merged",
+   "branch": "fix/node-icu-images",
+   "source": [
+    "be/app/src/clinicle_app/core/",
+    "be/app/tests/fixtures/",
+    "devops/deploy/Dockerfile",
+    "devops/deploy/python-test/Dockerfile"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "crosslang parity",
+    "Linux run in Docker",
+    "independent review"
+   ],
+   "acceptance": "The images' Node and the app's Unicode and zone tables agree, and the app opens that Node's collation in the server image (CONTINUE C32)",
+   "agent": null,
+   "findings": "built on fix/node-tables-per-unicode and, on top of it, fix/node-icu-images (DECISIONS 120, 121). Second Linux run 2026-11-28 (arm64): the table and collation parity tests passed and the server image logged zone rules and collation as matching. amd64 not built; GitHub CI not run. Two other test problems it found are open (CONTINUE C34, C35) Since: merged; C34 and C35 fixed in fix-all batch 1 and passed on Linux.",
+   "check": "merged (#81, #82)"
+  },
+  {
+   "id": "py-audit-test",
+   "status": "merged",
+   "branch": "fix/audit-rotation-test",
+   "source": [
+    "be/app/tests/unit/test_audit_chain.py"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "unit on macOS and Linux",
+    "independent review"
+   ],
+   "acceptance": "The rotation test passes on Linux and macOS and still shows one warning for a log that cannot be written, with nothing weakened (CONTINUE C33)",
+   "agent": null,
+   "findings": "fixed in the test only: ROTATE_AT is put back before the step that turns the log into a folder; no assertion or product code changed. The Linux failure was reproduced on macOS and the file's 38 tests pass there. The rotation test passed in the second Linux run (2026-11-28, arm64); not reviewed when this was written",
+   "check": "merged (#80)"
+  },
+  {
+   "id": "fix-all-batch1",
+   "status": "merged",
+   "branch": "fix/all-batch1",
+   "source": [
+    "docs/migration/BLOCKERS.md",
+    "docs/migration/CONTINUE.md"
+   ],
+   "target": null,
+   "depends_on": [],
+   "required_tests": [
+    "targeted vitest and pytest",
+    "full gates",
+    "Linux run in Docker",
+    "independent review"
+   ],
+   "acceptance": "Open bugs of five areas fixed (documents on macOS, forwarding and shadows, automations, agent platform and SQL, tests and Linux), some in part; nothing turned on",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "5a49aec1",
+    "48099ecf",
+    "1cf62ea5"
+   ],
+   "check": "merged (#84, main 41fb5cdd)",
+   "findings": "gates on 5a49aec1: vitest (without the end-to-end files) 38413 passed, 0 failed, 116 skipped; pytest 3191 passed, 0 failed, 516 skipped; packaged ok. Linux on 5a49aec1: 2595 passed, 1 failed (a test race, also on main, inferred for Linux from the same failure reproduced on the Mac; fixed in 48099ecf and 1cf62ea5, only those three test files rerun, 3 pyright errors left and fixed in batch 2), 14 skipped"
+  },
+  {
+   "id": "fix-all-batch2",
+   "status": "merged",
+   "branch": "fix/all-batch2",
+   "source": [
+    "docs/migration/BLOCKERS.md",
+    "docs/migration/CONTINUE.md"
+   ],
+   "target": null,
+   "depends_on": [
+    "fix-all-batch1"
+   ],
+   "required_tests": [
+    "targeted vitest and pytest",
+    "full gates",
+    "Linux run in Docker",
+    "independent review",
+    "end-to-end files"
+   ],
+   "acceptance": "Knowledge Base, audit log, sign-in and request framing, key files and passwords, the Team Cloud export and the end-to-end failures fixed, some in part; nothing turned on",
+   "agent": null,
+   "security": true,
+   "commits": [
+    "121c4418",
+    "9ed89377",
+    "fe67fccf"
+   ],
+   "check": "merged (#85, main b74efbc6)",
+   "findings": "gates on 121c4418: vitest (without the end-to-end files) 38706 passed, 1 failed, 116 skipped, 3 todo; pytest 3319 passed, 0 failed, 516 skipped; packaged ok; the failure (a test file missing from the locale-tests list) fixed in fe67fccf. Linux on 121c4418, a subset: 2701 passed, 1 failed (no audit corpus case caught one planted bug on Linux), 14 skipped, both smokes passed; fixed in 9ed89377, after which only the audit parity and round-trip files were rerun (62 passed on Linux and on macOS). The full suites were not rerun after either fix. End-to-end on fe67fccf (macOS, fake engines, Docker made unreachable, clinicle-milvus stopped for the run): 354 files, 341 passed, 13 skipped, 0 failed; tests 1748 passed, 120 skipped. The tree of b74efbc6 equals fe67fccf. Independent review of 1d5ddf9f..121c4418: ready, nothing new in product behaviour; one medium in test tooling open. Open items and the Team Cloud export blocker: BLOCKERS.md, 'Open items after the fix-all batches'"
+  }
+ ],
+ "note": "State of main with 4d2 and these records (2026-11-27): pull requests 35 to 55 are merged (main 48f9e3d7), then 4d2 (migration/slice-4d2, b9ee1176), built and independently reviewed. 5g and 5i are deferred, 5h and 7g out of scope, 8-10 are paused: the owner dropped their stable-release wait on 2026-11-27 (DECISIONS 113), then paused them and 5g on 2026-11-28 (DECISIONS 119). The Python app, every route group, every shadow and OMB_PYTHON_VECTORS are off by default. Open questions, pre-enable items and security items: CONTINUE.md. Added 2026-11-28: the setup for new Python features (tasks py-node to py-guide, DECISIONS 114 to 118), built, not merged when written, off by default. First Linux run 2026-11-28 (DECISIONS 118): both images built on arm64, the server image's smoke passed, a pytest subset 2341 passed, 6 failed, 36 skipped; py-icu and py-audit-test followed. Second Linux run 2026-11-28 on arm64, with their fixes: both images built, a pytest subset 2424 passed, 1 failed, 5 errors, 10 skipped; the first run's 6 failures passed; open: CONTINUE C34 and C35. Since (2026-11-29): feat/held-stored-data and the new-feature setup are merged (#73 to #83). The lead decided the open questions on the owner's delegation (DECISIONS 122 to 125); fix-all batch 1 is merged (#84, main 41fb5cdd), batch 2 is merged (#85, main b74efbc6). C34 and C35 are fixed. 5g and 8 to 10 stay paused; no deploy, no production, CI does not run, every Python route is off. Open items are listed once, in BLOCKERS.md and CONTINUE.md."
+}

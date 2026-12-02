@@ -1,0 +1,31 @@
+{
+  "exchanges": [
+    {
+      "request": "GET /api/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "vary": null
+      },
+      "body": "{\"cards\":[{\"id\":\"still-on\",\"kind\":\"product\",\"label\":{\"en\":\"New\",\"fr\":\"Nouveau\"},\"title\":\"Title\",\"body\":\"Body.\",\"primary\":{\"label\":\"Open\",\"action\":{\"open_url\":\"https://example.com/\"}},\"ends\":\"2099-01-01T00:00:00Z\"},{\"id\":\"odd-text\",\"kind\":\"product\",\"title\":\"😀 été \\ud800\",\"body\":\"Line one.\\nLine two.\",\"primary\":{\"label\":\"Open\",\"action\":{\"open_url\":\"https://example.com/\"}},\"ends\":\"2099-01-01T00:00:00.5+01:00\",\"audience\":{\"1\":2,\"2\":1,\"later\":{\"x\":[0.1,1e+21]}},\"image\":{\"mark\":\"claude\"}}]}"
+    },
+    {
+      "request": "GET /api/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "vary": null
+      },
+      "body": "{\"cards\":[{\"id\":\"still-on\",\"kind\":\"product\",\"label\":{\"en\":\"New\",\"fr\":\"Nouveau\"},\"title\":\"Title\",\"body\":\"Body.\",\"primary\":{\"label\":\"Open\",\"action\":{\"open_url\":\"https://example.com/\"}},\"ends\":\"2099-01-01T00:00:00Z\"},{\"id\":\"odd-text\",\"kind\":\"product\",\"title\":\"😀 été \\ud800\",\"body\":\"Line one.\\nLine two.\",\"primary\":{\"label\":\"Open\",\"action\":{\"open_url\":\"https://example.com/\"}},\"ends\":\"2099-01-01T00:00:00.5+01:00\",\"audience\":{\"1\":2,\"2\":1,\"later\":{\"x\":[0.1,1e+21]}},\"image\":{\"mark\":\"claude\"}}]}"
+    }
+  ],
+  "connects": [
+    "CONNECT raw.githubusercontent.com:443 HTTP/1.1"
+  ]
+}

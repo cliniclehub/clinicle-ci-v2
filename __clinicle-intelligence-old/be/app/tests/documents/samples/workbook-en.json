@@ -1,0 +1,44 @@
+{
+  "title": "Clinic Budget 2027",
+  "language": "en",
+  "sheets": [
+    {
+      "name": "Budget",
+      "columns": [
+        {"header": "Department", "type": "text", "width": 22},
+        {"header": "Item", "type": "text", "width": 28},
+        {"header": "Planned", "type": "currency"},
+        {"header": "Actual", "type": "currency"},
+        {"header": "Variance", "type": "currency"},
+        {"header": "Used", "type": "percent"}
+      ],
+      "rows": [
+        ["General reception", "Front desk supplies", 18000, 16500, "=D2-C2", "=D2/C2"],
+        ["Dentistry", "Equipment maintenance", 42000, 44800, "=D3-C3", "=D3/C3"],
+        ["Paediatrics", "Toys and waiting area", 9500, 8700, "=D4-C4", "=D4/C4"],
+        ["Physiotherapy", "Exercise equipment", 27000, 25350, "=D5-C5", "=D5/C5"],
+        ["Administration", "Staff training", 15000, 12600, "=D6-C6", "=D6/C6"]
+      ],
+      "totals_row": true,
+      "chart": {"type": "bar", "title": "Planned and actual spending", "x_col": "Department", "y_cols": ["Planned", "Actual"]}
+    },
+    {
+      "name": "Training schedule",
+      "columns": [
+        {"header": "Date", "type": "date"},
+        {"header": "Session", "type": "text", "width": 34},
+        {"header": "Trainer", "type": "text", "width": 22},
+        {"header": "Hours", "type": "number"},
+        {"header": "Seats", "type": "number"}
+      ],
+      "rows": [
+        ["2027-01-10", "Using the booking system", "Reception supervisor", 2, 12],
+        ["2027-01-24", "Visitor service and communication", "External trainer", 3, 20],
+        ["2027-02-07", "Safety and emergency evacuation", "Safety officer", 2, 25],
+        ["2027-02-21", "Excel basics for reports", "IT team", 2, 10],
+        ["2027-03-14", "Data protection and passwords", "IT team", 1.5, 30]
+      ],
+      "totals_row": true
+    }
+  ]
+}

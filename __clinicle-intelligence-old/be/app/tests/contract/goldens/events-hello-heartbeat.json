@@ -1,0 +1,24 @@
+{
+  "contentType": "text/event-stream",
+  "accelBuffering": "no",
+  "firstFrameIsHello": true,
+  "hello": {
+    "id": null,
+    "comments": [],
+    "data": {
+      "kind": "hello",
+      "cursor": "<stream>:0",
+      "resumed": false
+    }
+  },
+  "ping": {
+    "id": null,
+    "comments": [],
+    "data": {
+      "kind": "ping"
+    }
+  },
+  "commentBeforePing": [
+    "keepalive"
+  ]
+}

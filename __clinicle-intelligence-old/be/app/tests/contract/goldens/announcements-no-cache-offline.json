@@ -1,0 +1,31 @@
+{
+  "exchanges": [
+    {
+      "request": "GET /api/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "vary": null
+      },
+      "body": "{\"cards\":[]}"
+    },
+    {
+      "request": "GET /api/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "vary": null
+      },
+      "body": "{\"cards\":[]}"
+    }
+  ],
+  "connects": [
+    "CONNECT raw.githubusercontent.com:443 HTTP/1.1"
+  ]
+}

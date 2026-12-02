@@ -1,0 +1,11 @@
+# Grafana's one data source: Loki, for searching the containers' logs (Explore).
+apiVersion: 1
+
+datasources:
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    isDefault: true
+    editable: false

@@ -1,0 +1,4 @@
+# Milvus is reachable only from inside the compose network (or 127.0.0.1 in development): no published port, no login.
+common:
+  security:
+    authorizationEnabled: false

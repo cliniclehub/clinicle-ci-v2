@@ -1,0 +1,795 @@
+{
+  "kinds": [
+    "antigravityAgent",
+    "cerebras",
+    "claudeAgent",
+    "clineAgent",
+    "codex",
+    "commandCodeAgent",
+    "copilotAgent",
+    "cursorAgent",
+    "customAcp",
+    "deepseekAgent",
+    "droidAgent",
+    "geminiAgent",
+    "greenference",
+    "grok",
+    "grokAgent",
+    "groq",
+    "hermesAgent",
+    "kimiAgent",
+    "kiroAgent",
+    "meta",
+    "minimax",
+    "mistral",
+    "modelgo",
+    "museCode",
+    "ompAgent",
+    "openai-compat",
+    "opencodeGo",
+    "piAgent",
+    "qwenAgent"
+  ],
+  "verdicts": {
+    "ask AskUserQuestion": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "ask ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "ask mcp__ogb__ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "ask ASK_USER": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "ask WebSearch": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask web_search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask web-search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask search_web": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__brave__web_search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask WebFetch": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__composio__GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "ask GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "ask COMPOSIO_PROXY_EXECUTE": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "ask GMAIL_CREATE_EMAIL_DRAFT": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__tracker__get_issue": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__tracker__delete_issue": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__computer__click": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__agents__x_search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask Bash": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask shell": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask Edit": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask Write": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask Read": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask mcp__a__": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "ask ": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits AskUserQuestion": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "edits ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "edits mcp__ogb__ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "edits ASK_USER": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "edits WebSearch": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits web_search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits web-search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits search_web": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__brave__web_search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits WebFetch": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__composio__GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "edits GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "edits COMPOSIO_PROXY_EXECUTE": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "edits GMAIL_CREATE_EMAIL_DRAFT": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__tracker__get_issue": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__tracker__delete_issue": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__computer__click": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__agents__x_search": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits Bash": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits shell": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits Edit": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits Write": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits Read": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits mcp__a__": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "edits ": "no-grant no-grant explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto AskUserQuestion": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "auto ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "auto mcp__ogb__ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "auto ASK_USER": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "auto WebSearch": "+web-search +web-search explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto web_search": "+web-search +web-search explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto web-search": "+web-search +web-search explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto search_web": "+web-search +web-search explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__brave__web_search": "+web-search +web-search explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto WebFetch": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__composio__GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "auto GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "auto COMPOSIO_PROXY_EXECUTE": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "auto GMAIL_CREATE_EMAIL_DRAFT": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__tracker__get_issue": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__tracker__delete_issue": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__computer__click": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__agents__x_search": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto Bash": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto shell": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto Edit": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto Write": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto Read": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto mcp__a__": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "auto ": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "full AskUserQuestion": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "full ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "full mcp__ogb__ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "full ASK_USER": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "full WebSearch": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full web_search": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full web-search": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full search_web": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__brave__web_search": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full WebFetch": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__composio__GMAIL_SEND_EMAIL": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full GMAIL_SEND_EMAIL": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full COMPOSIO_PROXY_EXECUTE": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full GMAIL_CREATE_EMAIL_DRAFT": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__tracker__get_issue": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__tracker__delete_issue": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__computer__click": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__agents__x_search": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full Bash": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full shell": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full Edit": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full Write": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full Read": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full mcp__a__": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "full ": "+full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access +full-access",
+    "custom AskUserQuestion": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "custom ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "custom mcp__ogb__ask_user": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "custom ASK_USER": "no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant no-grant",
+    "custom WebSearch": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom web_search": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom web-search": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom search_web": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__brave__web_search": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom WebFetch": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__composio__GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "custom GMAIL_SEND_EMAIL": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "custom COMPOSIO_PROXY_EXECUTE": "outbound-guard outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block outbound-guard explicit-approval-block",
+    "custom GMAIL_CREATE_EMAIL_DRAFT": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__tracker__get_issue": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__tracker__delete_issue": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__computer__click": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__agents__x_search": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom Bash": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom shell": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom Edit": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom Write": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom Read": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom mcp__a__": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block",
+    "custom ": "native-approval native-approval explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block +own-files explicit-approval-block +command-allowlist explicit-approval-block +tool-allowlist explicit-approval-block +command-allowlist explicit-approval-block"
+  },
+  "chips": {
+    "command-allowlist": "approved <tool> (saved command)",
+    "tool-allowlist": "approved <tool> (always allowed)",
+    "own-files": "approved <tool> (its own files)",
+    "web-search": "approved <tool> (web search)",
+    "full-access": "approved <tool> (full access)"
+  },
+  "held": [
+    [
+      "full-access",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "full-access",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "command-allowlist",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "command-allowlist",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "tool-allowlist",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "tool-allowlist",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "web-search",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "web-search",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "own-files",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "own-files",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "native-approval",
+      true,
+      "approval.held.native",
+      "The provider requires your approval for this action."
+    ],
+    [
+      "native-approval",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "explicit-approval-block",
+      true,
+      "approval.held.sandbox",
+      "This loosens the AI's own safety limits, so only Full access can approve it automatically."
+    ],
+    [
+      "explicit-approval-block",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "outbound-guard",
+      true,
+      "approval.held.outbound",
+      "This sends something on your behalf, so it asks you first."
+    ],
+    [
+      "outbound-guard",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "safety-floor",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "safety-floor",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "no-grant",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "no-grant",
+      false,
+      "-",
+      "-"
+    ],
+    [
+      "-",
+      true,
+      "-",
+      "-"
+    ],
+    [
+      "-",
+      false,
+      "-",
+      "-"
+    ]
+  ],
+  "undelivered": [
+    [
+      "rejected",
+      "full-access",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "command-allowlist",
+      {
+        "name": "The provider rejected this action despite the saved command permission.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "tool-allowlist",
+      {
+        "name": "The provider rejected this action despite the saved tool permission.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "web-search",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "own-files",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "native-approval",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "explicit-approval-block",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "outbound-guard",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "safety-floor",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "rejected",
+      "no-grant",
+      {
+        "name": "The provider rejected this action despite Full access.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "full-access",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "command-allowlist",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "tool-allowlist",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "web-search",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "own-files",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "native-approval",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "explicit-approval-block",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "outbound-guard",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "safety-floor",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ],
+    [
+      "failed",
+      "no-grant",
+      {
+        "name": "error: could not deliver approval to the provider; retry the task after reconnecting.",
+        "ok": false
+      }
+    ]
+  ],
+  "delivered": [
+    "46a14af0d4114bee",
+    "c2dc13fddfb7034d",
+    "f60c64893ec9c757",
+    "7ec8f4f0a8e67ae1",
+    "a3bf4a6caa47bf94",
+    "a08ee4d0b0fca512",
+    "a142405eb99c387a",
+    "d046da57375f0a8e",
+    "2391f996eb4409c3",
+    "9e8478baa757946c",
+    "b26d0e84948d18c2",
+    "ee72c1d4e72aeec0",
+    "d3524bd9820584ec",
+    "0c2dd2504e3f8637",
+    "144aa82c9337d068",
+    "b31c97f6c8c50e3b",
+    "75c476cc960b1fba",
+    "0ff73d4088746f36",
+    "ecfe69feca5958e9",
+    "615fcffd76b834ac"
+  ],
+  "tools": [
+    {
+      "tool": "AskUserQuestion",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "ask_user",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__ogb__ask_user",
+      "outbound": false,
+      "mcp": {
+        "server": "ogb",
+        "tool": "ask_user"
+      },
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "ASK_USER",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "WebSearch",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "web_search",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "web-search",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "search_web",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__brave__web_search",
+      "outbound": false,
+      "mcp": {
+        "server": "brave",
+        "tool": "web_search"
+      },
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "WebFetch",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__composio__GMAIL_SEND_EMAIL",
+      "outbound": true,
+      "mcp": {
+        "server": "composio",
+        "tool": "GMAIL_SEND_EMAIL"
+      },
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "GMAIL_SEND_EMAIL",
+      "outbound": true,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "COMPOSIO_PROXY_EXECUTE",
+      "outbound": true,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "GMAIL_CREATE_EMAIL_DRAFT",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__tracker__get_issue",
+      "outbound": false,
+      "mcp": {
+        "server": "tracker",
+        "tool": "get_issue"
+      },
+      "keys": [
+        "provider-tool:claude:tracker:get_issue:ebcd9ad22b3cf332",
+        "provider-tool:claude:tracker:get_issue:ab6e05fa4057d3f9",
+        null
+      ]
+    },
+    {
+      "tool": "mcp__tracker__delete_issue",
+      "outbound": false,
+      "mcp": {
+        "server": "tracker",
+        "tool": "delete_issue"
+      },
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__computer__click",
+      "outbound": false,
+      "mcp": {
+        "server": "computer",
+        "tool": "click"
+      },
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__agents__x_search",
+      "outbound": false,
+      "mcp": {
+        "server": "agents",
+        "tool": "x_search"
+      },
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "Bash",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "shell",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "Edit",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "Write",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "Read",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "mcp__a__",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "tool": "",
+      "outbound": false,
+      "mcp": null,
+      "keys": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "cards": [
+    "625926ef5483855e",
+    "1eed938646ab4ba9",
+    "435e2a9365d1da52",
+    "435e2a9365d1da52",
+    "c0e62de9729abf92",
+    "c0e62de9729abf92",
+    "c956b0952309d01a",
+    "c956b0952309d01a",
+    "7b960acff2d5bf11",
+    "7b960acff2d5bf11",
+    "847839317bb0d1b2",
+    "847839317bb0d1b2",
+    "d1c9c64d5032cc5a",
+    "d1c9c64d5032cc5a",
+    "8ac0d22b8f704c65",
+    "8ac0d22b8f704c65",
+    "86311b4429cddb88",
+    "86311b4429cddb88",
+    "d08a9d07ccc6897e",
+    "d08a9d07ccc6897e"
+  ]
+}

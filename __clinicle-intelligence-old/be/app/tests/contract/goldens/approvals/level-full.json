@@ -1,0 +1,307 @@
+{
+  "rows": [
+    {
+      "role": "user",
+      "kind": "text"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-check\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-check\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Bash (full access): npm run synthetic-check",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-sandbox\",\n    \"dangerouslyDisableSandbox\": true\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-sandbox\",\n        \"dangerouslyDisableSandbox\": true\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Bash (full access): npm run synthetic-sandbox",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Edit\",\n  \"input\": {\n    \"file_path\": \"/synthetic/notes.txt\",\n    \"old_string\": \"a\",\n    \"new_string\": \"b\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"file_path\": \"/synthetic/notes.txt\",\n        \"old_string\": \"a\",\n        \"new_string\": \"b\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Edit (full access): {\"file_path\":\"/synthetic/notes.txt\",\"old_string\":\"a\",\"new_string\":\"b\"}",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"WebSearch\",\n  \"input\": {\n    \"query\": \"synthetic query\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"query\": \"synthetic query\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved WebSearch (full access): {\"query\":\"synthetic query\"}",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"mcp__composio__GMAIL_SEND_EMAIL\",\n  \"input\": {\n    \"recipient_email\": \"ada@example.test\",\n    \"subject\": \"Synthetic\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"recipient_email\": \"ada@example.test\",\n        \"subject\": \"Synthetic\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved mcp__composio__GMAIL_SEND_EMAIL (full access): {\"recipient_email\":\"ada@example.test\",\"subject\":\"Synthetic\"}",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"mcp__tracker__get_issue\",\n  \"input\": {\n    \"id\": \"SYN-1\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"id\": \"SYN-1\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved mcp__tracker__get_issue (full access): {\"id\":\"SYN-1\"}",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"AskUserQuestion\",\n  \"input\": {\n    \"questions\": [\n      {\n        \"question\": \"Which ward?\",\n        \"header\": \"Ward\",\n        \"options\": [\n          {\n            \"label\": \"A\"\n          },\n          {\n            \"label\": \"B\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"questions\": [\n          {\n            \"question\": \"[additional data omitted]\",\n            \"header\": \"[additional data omitted]\",\n            \"options\": \"[additional data omitted]\"\n          }\n        ],\n        \"answers\": {\n          \"Which ward?\": \"A synthetic answer.\"\n        }\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "answered": "answer",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "answeredText": "A synthetic answer.",
+        "dismissed": false,
+        "options": [
+          "A",
+          "B"
+        ],
+        "questionRequest": {
+          "questions": [
+            {
+              "header": "Ward",
+              "options": [
+                {
+                  "label": "A"
+                },
+                {
+                  "label": "B"
+                }
+              ],
+              "question": "Which ward?"
+            }
+          ],
+          "version": 1
+        },
+        "requestId": "<id:3>",
+        "requestType": "question",
+        "subtitle": "Which ward?",
+        "title": "Your bot has a question"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"question\": \"Which day suits?\",\n  \"choices\": [\n    \"Monday\",\n    \"Tuesday\"\n  ]\n}",
+        "name": "ask_user",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": \"A synthetic answer.\"\n  }\n]",
+        "spoken": "running ask_user"
+      }
+    },
+    {
+      "card": {
+        "answered": "answer",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "answeredText": "A synthetic answer.",
+        "dismissed": false,
+        "options": [
+          "Monday",
+          "Tuesday"
+        ],
+        "requestId": "<id:4>",
+        "requestType": "question",
+        "subtitle": "Which day suits?",
+        "title": "Your bot has a question"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "role": "bot",
+      "kind": "text"
+    },
+    {
+      "kind": "digest",
+      "role": "bot"
+    }
+  ],
+  "waited": [
+    {
+      "card": "Your bot has a question",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Your bot has a question",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:5>",
+      "source": "full-access",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:6>",
+      "source": "full-access",
+      "summary": "npm run synthetic-sandbox",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:7>",
+      "source": "full-access",
+      "summary": "{\"file_path\":\"/synthetic/notes.txt\",\"old_string\":\"a\",\"new_string\":\"b\"}",
+      "threadId": "<thread>",
+      "tool": "Edit"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:8>",
+      "source": "full-access",
+      "summary": "{\"query\":\"synthetic query\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:9>",
+      "source": "full-access",
+      "summary": "{\"recipient_email\":\"ada@example.test\",\"subject\":\"Synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "mcp__composio__GMAIL_SEND_EMAIL"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-approved",
+      "requestId": "<id:10>",
+      "source": "full-access",
+      "summary": "{\"id\":\"SYN-1\"}",
+      "threadId": "<thread>",
+      "tool": "mcp__tracker__get_issue"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:3>",
+      "source": "question",
+      "summary": "Which ward?",
+      "threadId": "<thread>",
+      "tool": "AskUserQuestion"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:4>",
+      "source": "question",
+      "summary": "Which day suits?",
+      "threadId": "<thread>",
+      "tool": "ask_user"
+    }
+  ]
+}

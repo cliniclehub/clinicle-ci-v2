@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "role": "user",
+      "kind": "text"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-check\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:3>",
+        "requestType": "permission",
+        "subtitle": "npm run synthetic-check",
+        "title": "Approval needed",
+        "tool": "Bash"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"WebSearch\",\n  \"input\": {\n    \"query\": \"synthetic query\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:4>",
+        "requestType": "permission",
+        "subtitle": "{\"query\":\"synthetic query\"}",
+        "title": "Approval needed",
+        "tool": "WebSearch"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "role": "bot",
+      "kind": "text"
+    },
+    {
+      "kind": "digest",
+      "role": "bot"
+    }
+  ],
+  "waited": [
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:3>",
+      "source": "no-grant",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash",
+      "unattended": true
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:3>",
+      "source": "user",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:4>",
+      "source": "no-grant",
+      "summary": "{\"query\":\"synthetic query\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch",
+      "unattended": true
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:4>",
+      "source": "user",
+      "summary": "{\"query\":\"synthetic query\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    }
+  ]
+}

@@ -1,30 +1,41 @@
+node_modules
+**/node_modules
+dist
+dist-server
+dist-electron
+release
 .git
 .github
 .claude
-.claude-flow
-.agents
-.serena
-.swarm
-.base-ast
-*/worktrees
-.DS_Store
-.idea
-.vscode
-venv*
-.venv
-__pycache__/
-*.pyc
-config.json
-config.yaml
-plugins.json
-QR.png
-nohup.out
-tmp
+*.dmg
+*.zip
 *.log
-logs/
-user_datas.pkl
-ruvector.db
-"Faheem Overview.pdf"
-docs
-diagrams
-tests
+.omb-scratch
+.env
+**/.env
+**/.env.*
+be/app/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+# What a checkout keeps beside the code and no image needs: update.sh's working folder (a copy of .env among it),
+# downloaded speech models, and keys.
+**/.update
+**/stt-model
+**/.dev.vars*
+**/*.p12
+**/*.jks
+**/*.keystore
+.worktrees
+graphify-out
+# A copy of a server's data made in the checkout (devops/docs/agent-app/deploy-vps.md, "Back up").
+**/openmausbot-backup.*
+
+# Vendor signing tools and development signing fixtures are not customer build inputs.
+be/ai/enterprise/scripts
+be/ai/enterprise/server/license-fixture.test-helper.ts
+be/ai/server/licensing/*.test.ts
+# The vendor's licence generator.
+devops/licensing
+clinicle-license-studio
+**/clinicle-license-studio

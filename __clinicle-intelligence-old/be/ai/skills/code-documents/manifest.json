@@ -1,0 +1,26 @@
+{
+  "id": "code-documents",
+  "name": "Files made with code",
+  "version": "1.0.0",
+  "description": "Make Word, Excel, PowerPoint and PDF files that create_file cannot (pivots, conditional formatting, merging PDFs, editing an uploaded file) with run_python.",
+  "defaultEnabled": true,
+  "triggerTerms": [
+    "pivot table",
+    "conditional formatting",
+    "merge pdf",
+    "merge the pdf",
+    "merge these pdf",
+    "combine pdf",
+    "combine the pdf",
+    "split pdf",
+    "split the pdf",
+    "watermark*",
+    "run_python",
+    "جدول محوري",
+    "تنسيق شرطي",
+    "دمج ملفات"
+  ],
+  "requiredCapabilities": [
+    "documentsSandbox"
+  ]
+}

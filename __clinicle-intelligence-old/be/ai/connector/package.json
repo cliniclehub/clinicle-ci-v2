@@ -1,0 +1,10 @@
+{
+  "name": "mausbot-connector",
+  "private": true,
+  "type": "module",
+  "description": "Runs a Clinicle Intelligence Cloud home on a server of its owner's, under Clinicle Intelligence's control, over one outbound connection.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  }
+}

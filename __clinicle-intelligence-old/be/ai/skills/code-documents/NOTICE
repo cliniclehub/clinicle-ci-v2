@@ -1,0 +1,39 @@
+code-documents skill
+
+This skill is a modified version of four skills from github.com/anthropics/skills at commit
+e4bb5d960d87126ff3b3a8af1a104b7db67560ba (2026-11-16): skills/docx, skills/xlsx, skills/pptx and skills/pdf,
+Copyright Anthropic, PBC, licensed under the Apache License, Version 2.0 (LICENSE.txt, copied unchanged from
+skills/docx/LICENSE.txt; the four skills carry the same file).
+
+Changes (2026-11-24):
+- The four skills were merged into one skill, `SKILL.md`, with one reference file per format. Each changed file
+  starts with a comment saying it was changed.
+- `SKILL.md` is new: when to use code instead of create_file, the sandbox's libraries and limits, the /work/out
+  folder, how files are checked after a run, the theme colours and fonts of clinicle_docs.themes, and an
+  "Arabic / right-to-left" section with the clinicle_docs.rtl helpers and a complete Arabic Word example.
+- `reference/docx.md` (from skills/docx/SKILL.md): document creation rewritten from the Node docx library to
+  python-docx, keeping the original's traps where they apply (page size, lists, headings, cell shading, rules,
+  no line breaks in text); the sections on unpacking and editing XML, tracked changes and comments were removed;
+  an example letter was added.
+- `reference/xlsx.md` (from skills/xlsx/SKILL.md): the output rules, formula choice, openpyxl traps and financial
+  model conventions are kept (their colours replaced by the theme's); recalc.py and markitdown were replaced by the automatic check after each run;
+  fonts follow the theme; conditional formatting, data validation and an example workbook were added.
+- `reference/pptx.md` (from skills/pptx/SKILL.md): deck creation rewritten from the Node pptxgenjs library to
+  python-pptx; the content, design, typography and "avoid" guidance was shortened and its palettes replaced by the
+  theme colours; template editing, the helper scripts and the visual QA steps (done by the automatic check) were
+  removed; an example deck was added.
+- `reference/pdf.md` (from skills/pdf/SKILL.md, REFERENCE.md and FORMS.md): PDF creation moved from reportlab to
+  WeasyPrint (which shapes Arabic); pypdf operations are kept; pdfplumber, reportlab, pypdfium2, qpdf, pdftk,
+  OCR, the JavaScript libraries and form filling were removed because the sandbox does not have them; examples
+  were added.
+- All scripts (scripts/, office helpers and schemas) were left out: the sandbox runs only the code the assistant
+  writes, without network access or package installs.
+- Product names were removed from the instructions.
+
+Changes (2026-11-26, Clinicle Intelligence repository):
+- The four reference files were merged into `SKILL.md`, shortened, because the skill loader reads only that file;
+  their rules, traps and examples are kept under "Word", "Excel", "PowerPoint" and "PDF".
+- The helpers are imported from `clinicle_app.documents` (`themes`, `rtl`) instead of `clinicle_docs`; scratch files
+  go in `/work/tmp`; the limits are not stated, because each installation sets them; the references to
+  `read_skill_file` and `get_file_spec` were replaced by the tool results and the earlier call's code.
+

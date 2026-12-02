@@ -1,0 +1,7 @@
+# The context is the repo root; the image needs only the Python project.
+*
+!be/app/pyproject.toml
+!be/app/uv.lock
+!be/app/README.md
+!be/app/src
+**/__pycache__

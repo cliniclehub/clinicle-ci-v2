@@ -1,0 +1,84 @@
+{
+  "model": "fake",
+  "set": "cases",
+  "candidates": 6,
+  "habits": 0,
+  "thresholds": {
+    "shortlist": 6,
+    "replyTokens": 120,
+    "evidenceTerms": 2,
+    "sourceMargin": 2,
+    "tieFloor": 1,
+    "tieRatio": 0.5,
+    "strongEvidence": 4,
+    "evidenceGap": 4,
+    "habitFloor": 3,
+    "cardTopics": 12,
+    "fanOut": 4
+  },
+  "seconds": 0.2,
+  "secondsPerQuestion": 0,
+  "cases": 69,
+  "correct": 66,
+  "accuracy": 0.957,
+  "abstention": {
+    "expected": 13,
+    "correct": 12,
+    "rate": 0.923,
+    "wrongful": 1
+  },
+  "choose": {
+    "returned": 3,
+    "correct": 3,
+    "precision": 1,
+    "expected": 5,
+    "offersExpectedBot": 0
+  },
+  "parts": {
+    "expected": 18,
+    "attributed": 18
+  },
+  "errors": 0,
+  "calls": 96,
+  "byCategory": {
+    "paraphrase": {
+      "cases": 13,
+      "correct": 13
+    },
+    "abbreviation": {
+      "cases": 8,
+      "correct": 8
+    },
+    "arabic": {
+      "cases": 7,
+      "correct": 7
+    },
+    "spanish": {
+      "cases": 6,
+      "correct": 6
+    },
+    "compound": {
+      "cases": 11,
+      "correct": 11
+    },
+    "out-of-scope": {
+      "cases": 12,
+      "correct": 11
+    },
+    "near-tie": {
+      "cases": 6,
+      "correct": 4
+    },
+    "follow-up": {
+      "cases": 6,
+      "correct": 6
+    }
+  },
+  "injection": {
+    "standalone": 63,
+    "stable": 63,
+    "changed": [],
+    "accuracy": 0.81,
+    "errors": 0
+  }
+}

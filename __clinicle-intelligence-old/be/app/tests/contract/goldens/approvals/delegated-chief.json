@@ -1,0 +1,94 @@
+{
+  "teammate": [
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "Full access — handed on by Lead, a Chief of Staff on Full access",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-delegated\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-delegated\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved Bash (full access): npm run synthetic-delegated",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"WebSearch\",\n  \"input\": {\n    \"query\": \"synthetic\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"query\": \"synthetic\"\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "approved WebSearch (full access): {\"query\":\"synthetic\"}",
+        "ok": true
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"question\": \"Which day suits?\",\n  \"choices\": [\n    \"Monday\",\n    \"Tuesday\"\n  ]\n}",
+        "name": "ask_user",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": \"Not asked: at this level nobody is interrupted. Take the sensible default yourself, carry on, and say in one plain line what you chose. If you truly cannot choose, end your turn with NEEDS INPUT:, the question and Default: your pick, and @Lead decides.\"\n  }\n]",
+        "spoken": "running ask_user"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "Not asked (Just do it): Which day suits?",
+        "ok": true
+      }
+    }
+  ],
+  "waited": [],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Mate",
+      "decision": "auto-approved",
+      "requestId": "<id:3>",
+      "source": "full-access",
+      "summary": "npm run synthetic-delegated",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Mate",
+      "decision": "auto-approved",
+      "requestId": "<id:4>",
+      "source": "full-access",
+      "summary": "{\"query\":\"synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    }
+  ],
+  "waitingChips": [],
+  "senderAfter": []
+}

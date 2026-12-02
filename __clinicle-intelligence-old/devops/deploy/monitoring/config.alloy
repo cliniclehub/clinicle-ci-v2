@@ -1,0 +1,38 @@
+// Alloy for server monitoring (compose.monitoring.yaml): the logs of this Compose project's containers, and no other
+// container's, sent to Loki with the service and container names as labels. Without OMB_COMPOSE_PROJECT nothing matches.
+discovery.docker "project" {
+	host = "unix:///var/run/docker.sock"
+
+	filter {
+		name   = "label"
+		values = ["com.docker.compose.project=" + sys.env("OMB_COMPOSE_PROJECT")]
+	}
+}
+
+discovery.relabel "project" {
+	targets = []
+
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		target_label  = "service"
+	}
+
+	rule {
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/(.*)"
+		target_label  = "container"
+	}
+}
+
+loki.source.docker "project" {
+	host          = "unix:///var/run/docker.sock"
+	targets       = discovery.docker.project.targets
+	relabel_rules = discovery.relabel.project.rules
+	forward_to    = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}

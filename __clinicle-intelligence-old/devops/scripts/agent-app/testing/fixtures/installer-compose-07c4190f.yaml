@@ -1,0 +1,116 @@
+# Written by MausBot's installer (deploy/install.sh), and written again each time it runs: put your own settings in
+# .env beside this file, which the installer keeps. The server only listens on loopback inside its container, and on
+# two Unix sockets in the `edge` volume, which Caddy, in its own container, reaches it through. A request on a socket is
+# always a remote one to the server. Caddy does not share the server's network: a server that restarted on its own came
+# back in a new one, and left Caddy refusing HTTPS in the old one.
+name: openmausbot
+services:
+  omb:
+    image: ${OMB_IMAGE:?run the installer again}
+    restart: unless-stopped
+    init: true
+    shm_size: 512m
+    volumes:
+      - ./data:/data
+      - edge:/run/openmausbot
+      # The Update server button (update-runner.sh, root's folder): the server leaves a request in the first, reads the
+      # outcome in the second.
+      - /var/lib/openmausbot-update/request:/run/omb-update/request
+      - /var/lib/openmausbot-update/status:/run/omb-update/status:ro
+    environment:
+      OMB_PORT: "8799"
+      # The vector database the Knowledge Base and the data search rank by meaning with (the milvus service below).
+      OMB_MILVUS_URL: http://milvus:19530
+      OMB_WEBHOOK_PORT: "8800"
+      OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
+      OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      OMB_WEBHOOK_PUBLIC_URL: https://${DOMAIN}
+      OMB_PUBLIC_URL: https://${DOMAIN}
+      OMB_SERVER_NAME: ${OMB_SERVER_NAME:-${DOMAIN}}
+      # Passed only when .env sets them: an empty one would still be set, and Settings' own lists are used when not.
+      OMB_SIGNIN_EMAILS:
+      OMB_SIGNIN_MEMBER_EMAILS:
+      OMB_SIGNIN_SMTP_URL:
+      OMB_SIGNIN_SMTP_FROM:
+      # Sign in with Google or Microsoft (devops/docs/agent-app/self-hosting.md, "Google and Microsoft"): only
+      # addresses on the lists above, and a provider stays off until every one of its values is set.
+      OMB_SIGNIN_GOOGLE_CLIENT_ID:
+      OMB_SIGNIN_GOOGLE_CLIENT_SECRET:
+      OMB_SIGNIN_MICROSOFT_CLIENT_ID:
+      OMB_SIGNIN_MICROSOFT_CLIENT_SECRET:
+      OMB_SIGNIN_MICROSOFT_TENANT:
+      # Which engines may receive patient data (devops/docs/agent-app/data-protection.md): another absolute path for
+      # the administrator's policy, mounted read-only, used only while /etc/clinicle-intelligence/data-protection.json
+      # does not exist in the container.
+      OMB_DATA_PROTECTION_POLICY:
+      # The Ollama embedding model Knowledge Bases rank passages with, when not the default.
+      OMB_KNOWLEDGE_EMBEDDING_MODEL:
+      # "1": phones pair by QR through MausBot Relay. Sign in once: docker compose exec omb openmausbot login --relay
+      OMB_PHONE_RELAY:
+      # New features written in Python: OMB_PYTHON_APP "1" and their names (feature-notes, comma-separated) in .env.
+      # This image supports only feature-* groups. Off when unset.
+      OMB_PYTHON_APP:
+      OMB_PYTHON_ROUTES:
+    depends_on:
+      milvus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # The vector database of the Knowledge Base and the data search. Nobody has to set it up: the server creates its
+  # collections itself. One container (Milvus standalone with its own embedded etcd, storing on this server's disk),
+  # reachable only from the other containers: no published port, no login (milvus/user.yaml). Its data is the folder
+  # milvus/data beside this file, like the server's own in data.
+  milvus:
+    image: ${MILVUS_IMAGE:-milvusdb/milvus:v2.5.4}
+    command: ["milvus", "run", "standalone"]
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      # Quoted: the installer is checked to be plain POSIX sh by its text, and a bare word here reads as a bash keyword.
+      COMMON_STORAGETYPE: "local"
+    volumes:
+      - ./milvus/data:/var/lib/milvus
+      - ./milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+      - ./milvus/user.yaml:/milvus/configs/user.yaml:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9091/healthz"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    # Started with the server, not after it is healthy: Caddy reaches it over the socket
+    # whenever it answers, so `up` never waits on the server's health.
+    depends_on:
+      omb:
+        condition: service_started
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - edge:/run/openmausbot
+      - ./caddy/data:/data
+      - ./caddy/config:/config
+
+volumes:
+  # The two sockets: in memory, made afresh by the server at each start. Not under /data, which every bot's sandbox
+  # sees; the sandbox has its own /run.
+  edge:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: mode=1777,size=1m

@@ -1,0 +1,52 @@
+{
+  "title": "Monthly Operations Report",
+  "cover": {
+    "title": "Monthly Operations Report",
+    "subtitle": "Operations department — October 2026",
+    "author": "Operations Management",
+    "date": "1 November 2026"
+  },
+  "header": "Monthly Operations Report — October 2026",
+  "footer": "Internal use only",
+  "blocks": [
+    {"type": "heading", "level": 1, "text": "Summary of the month"},
+    {"type": "paragraph", "text": "The clinic booked **1,250** appointments in October, *8%* more than in September, and the average waiting time fell to 14 minutes."},
+    {"type": "paragraph", "text": "The booking system was upgraded to version 3.2 on 12 October with no interruption to service."},
+    {"type": "callout", "tone": "info", "text": "The new shift rota starts on Sunday 2 November 2026."},
+    {"type": "heading", "level": 2, "text": "Appointments by department"},
+    {
+      "type": "table",
+      "columns": ["Department", "Appointments", "Average wait (min)", "Attendance"],
+      "rows": [
+        ["General reception", 420, 12, "94%"],
+        ["Dentistry", 310, 18, "91%"],
+        ["Paediatrics", 280, 15, "96%"],
+        ["Physiotherapy", 240, 10, "89%"]
+      ],
+      "align": ["start", "end", "end", "end"]
+    },
+    {"type": "image", "path": "appointments.png", "caption": "Appointments in each week of October", "width_cm": 14},
+    {"type": "heading", "level": 2, "text": "Highlights"},
+    {"type": "bullets", "items": [
+      "A second waiting room opened on the first floor.",
+      "12 staff members were trained on the new booking system.",
+      "Missed calls dropped to just 3%."
+    ]},
+    {"type": "heading", "level": 2, "text": "Next steps"},
+    {"type": "numbered", "items": [
+      "Review the shift rota with the heads of department.",
+      "Order first-quarter supplies before 15 December.",
+      "Launch the visitor satisfaction survey."
+    ]},
+    {"type": "callout", "tone": "warning", "text": "Every department must update its **emergency contact numbers** before the end of the month."},
+    {"type": "page_break"},
+    {"type": "heading", "level": 2, "text": "Appendix"},
+    {"type": "heading", "level": 3, "text": "Summary in Arabic"},
+    {"type": "paragraph", "text": "اكتمل تحديث نظام الحجز في موعده دون أي انقطاع في الخدمة."},
+    {"type": "heading", "level": 3, "text": "November priorities"},
+    {"type": "numbered", "items": [
+      "Bring the dentistry waiting time down to 15 minutes.",
+      "Use one leave request form in every department."
+    ]}
+  ]
+}

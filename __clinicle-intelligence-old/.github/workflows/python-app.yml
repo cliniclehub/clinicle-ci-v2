@@ -1,0 +1,240 @@
+name: Python app
+
+# The Python application server (be/app) and the server's side of it (be/ai/server/python-app): lint, strict types,
+# unit tests, the Node-vs-Python cross-checks, and the black-box contract suite against the real Node server with
+# the fake engine. Slice 0 of devops/docs/system_docs/python-backend-migration-analysis.md. It talks to no production
+# service and needs no secret.
+on:
+  pull_request:
+    paths:
+      - be/app/**
+      - be/ai/server/python-app/**
+      - be/ai/server/testing/fake-python-app.mjs
+      - be/ai/server/index.ts
+      - be/ai/server/request-auth.ts
+      - be/ai/server/routes/table.ts
+      # Slice 1: the parity tests run these against the Python port.
+      - be/ai/server/announcements/**
+      - be/ai/server/routes/announcements.ts
+      - be/ai/shared/announcements.ts
+      - be/ai/announcements/**
+      # Slice 2a: the records code the parity tests compare with.
+      - be/ai/server/decision-log.ts
+      - be/ai/server/admin-activity.ts
+      - be/ai/server/host/private-records.ts
+      - be/ai/server/redact.ts
+      - be/ai/shared/redact.ts
+      - be/ai/server/usage-ledger.ts
+      - be/ai/server/routes/status.ts
+      # Slice 2b: the usage code the parity tests compare with, and what the host socket reads for it.
+      - be/ai/server/routes/usage.ts
+      - be/ai/server/prices.ts
+      - be/ai/server/spend.ts
+      - be/ai/server/usage-attribution.ts
+      - be/ai/server/bot-visibility.ts
+      - be/ai/server/enterprise.ts
+      # Slice 2c: the trace code the parity tests compare with, and V8's sort, which core/jssort.py ports.
+      - be/ai/server/usage-trace/**
+      - be/ai/shared/usage-trace.ts
+      - be/ai/shared/tool-surface.ts
+      - be/ai/shared/own-apps.ts
+      # Slice 3a: the libraries checked in shadow, and the seam that shows them to the shadow.
+      - be/ai/server/data-protection/deidentify.ts
+      - be/ai/server/data-protection/deidentify-matrix.ts
+      - be/ai/server/shadow-hook.ts
+      # Slice 3b: the router checked in shadow, and what its scoring and prompts are built on. Slice 3c: the Knowledge
+      # Base's chunking (store.ts, tables.ts, pdf.ts) and ranking (answer.ts, language.ts), and the Data Room's search.
+      - be/ai/server/chief-router/**
+      - be/ai/server/knowledge-base/**
+      - be/ai/server/data-room/sync.ts
+      - be/ai/server/data-room/extract.ts
+      - be/ai/server/testing/pdf-fixture.ts
+      - be/ai/server/cjk-search.ts
+      # Slice 6a: the outbound audit writer the parity tests run beside the port, and the guard that builds its records.
+      - be/ai/server/data-protection/audit.ts
+      - be/ai/server/data-protection/guard.ts
+      - be/ai/server/data-protection/destination.ts
+      - be/ai/server/data-protection/policy.ts
+      # A recording's hops, which the policy parity tests build through the guard.
+      - be/ai/server/tts/fish.ts
+      # The agent platform the analytics and grants parity tests compare with.
+      - be/ai/server/agent-platform/**
+      - be/ai/shared/agent-platform.ts
+      - be/ai/shared/access-map.ts
+      # Slice 10a: sources the prompt, approval and routine goldens record, and the fake engines they run.
+      - be/ai/server/system-prompt.ts
+      - be/ai/server/drivers/prompt-split.ts
+      - be/ai/server/drivers/agents-bridge.ts
+      - be/ai/server/drivers/builtIn.ts
+      - be/ai/server/drivers/claude.ts
+      - be/ai/server/drivers/acp/core.ts
+      - be/ai/server/permission-proxy.ts
+      - be/ai/server/auto-approve.ts
+      - be/ai/server/safety-floor*.ts
+      - be/ai/server/read-and-draft.ts
+      - be/ai/server/room-turn-level.ts
+      - be/ai/server/request-card.ts
+      - be/ai/server/provider-tool-allow.ts
+      - be/ai/server/host/question-routing.ts
+      - be/ai/server/host/delegated-level.ts
+      - be/ai/server/host/live-approval.ts
+      - be/ai/server/routine*.ts
+      - be/ai/server/skill-library.ts
+      - be/ai/server/peer-roster.ts
+      - be/ai/server/bot-folder.ts
+      - be/ai/server/reply-habits.ts
+      - be/ai/server/lent-computers.ts
+      - be/ai/server/config.ts
+      - be/ai/server/testing/fake-claude-cli.ts
+      - be/ai/server/testing/fake-acp-cli.ts
+      - be/ai/shared/approval-mode.ts
+      - be/ai/shared/outbound.ts
+      - be/ai/shared/reply-style.ts
+      - be/ai/shared/logins.ts
+      - be/ai/shared/vault.ts
+      - be/ai/skills/**
+      - devops/deploy/Dockerfile
+      - devops/deploy/python-test/Dockerfile
+      - devops/deploy/build-icu.sh
+      - .github/workflows/python-app.yml
+  push:
+    branches: [main]
+    paths:
+      - be/app/**
+      - be/ai/server/python-app/**
+      - be/ai/server/announcements/**
+      - be/ai/shared/announcements.ts
+      - be/ai/announcements/**
+      - be/ai/server/decision-log.ts
+      - be/ai/server/admin-activity.ts
+      - be/ai/server/host/private-records.ts
+      - be/ai/server/redact.ts
+      - be/ai/shared/redact.ts
+      - be/ai/server/usage-ledger.ts
+      - be/ai/server/routes/usage.ts
+      - be/ai/server/prices.ts
+      - be/ai/server/spend.ts
+      - be/ai/server/usage-attribution.ts
+      - be/ai/server/bot-visibility.ts
+      - be/ai/server/usage-trace/**
+      - be/ai/shared/usage-trace.ts
+      - be/ai/shared/tool-surface.ts
+      - be/ai/shared/own-apps.ts
+      - be/ai/server/data-protection/deidentify.ts
+      - be/ai/server/data-protection/deidentify-matrix.ts
+      - be/ai/server/shadow-hook.ts
+      - be/ai/server/chief-router/**
+      - be/ai/server/knowledge-base/**
+      - be/ai/server/data-room/sync.ts
+      - be/ai/server/data-room/extract.ts
+      - be/ai/server/testing/pdf-fixture.ts
+      - be/ai/server/cjk-search.ts
+      - be/ai/server/data-protection/audit.ts
+      - be/ai/server/data-protection/guard.ts
+      - be/ai/server/data-protection/destination.ts
+      - be/ai/server/data-protection/policy.ts
+      - be/ai/server/tts/fish.ts
+      - be/ai/server/agent-platform/**
+      - be/ai/shared/agent-platform.ts
+      - be/ai/shared/access-map.ts
+      # Slice 10a: sources the prompt, approval and routine goldens record, and the fake engines they run.
+      - be/ai/server/index.ts
+      - be/ai/server/system-prompt.ts
+      - be/ai/server/drivers/prompt-split.ts
+      - be/ai/server/drivers/agents-bridge.ts
+      - be/ai/server/drivers/builtIn.ts
+      - be/ai/server/drivers/claude.ts
+      - be/ai/server/drivers/acp/core.ts
+      - be/ai/server/permission-proxy.ts
+      - be/ai/server/auto-approve.ts
+      - be/ai/server/safety-floor*.ts
+      - be/ai/server/read-and-draft.ts
+      - be/ai/server/room-turn-level.ts
+      - be/ai/server/request-card.ts
+      - be/ai/server/provider-tool-allow.ts
+      - be/ai/server/host/question-routing.ts
+      - be/ai/server/host/delegated-level.ts
+      - be/ai/server/host/live-approval.ts
+      - be/ai/server/routine*.ts
+      - be/ai/server/skill-library.ts
+      - be/ai/server/peer-roster.ts
+      - be/ai/server/bot-folder.ts
+      - be/ai/server/reply-habits.ts
+      - be/ai/server/lent-computers.ts
+      - be/ai/server/config.ts
+      - be/ai/server/testing/fake-claude-cli.ts
+      - be/ai/server/testing/fake-acp-cli.ts
+      - be/ai/shared/approval-mode.ts
+      - be/ai/shared/outbound.ts
+      - be/ai/shared/reply-style.ts
+      - be/ai/shared/logins.ts
+      - be/ai/shared/vault.ts
+      - be/ai/skills/**
+      - devops/deploy/Dockerfile
+      - devops/deploy/python-test/Dockerfile
+      - devops/deploy/build-icu.sh
+      - .github/workflows/python-app.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-app:
+    name: Python app on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    # The whole pytest suite runs serially, and test_semantic_replay.py alone takes 16 to 27 minutes of it.
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        # The app serves a Unix socket: macOS and Linux only (be/app/README.md).
+        os: [ubuntu-24.04, macos-latest]
+    env:
+      UV_VERSION: "0.13.7"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          # The images' Node (devops/deploy/Dockerfile): its Unicode and ICU are one of the app's table sets.
+          node-version: "24.22.3"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # That Node keeps its ICU inside its binary; the app's collation loads the ICU library of the same version.
+      - name: Build ICU for the app's collation (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sh devops/deploy/build-icu.sh "$RUNNER_TEMP/icu"
+          sudo cp -a "$RUNNER_TEMP"/icu/ship/. /usr/local/lib/
+          sudo ldconfig
+      # Homebrew deprecated this formula on 2026-10-30 and disables it on 2027-10-30: then this needs another source.
+      - name: Install ICU for the app's collation (macOS)
+        if: runner.os == 'macOS'
+        run: brew install icu4c@78
+      - name: Install uv ${{ env.UV_VERSION }}
+        run: pipx install "uv==${UV_VERSION}"
+      - name: Sync the locked environment
+        working-directory: be/app
+        run: uv sync --locked --all-extras
+      - name: Lint and format
+        working-directory: be/app
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Types (pyright, strict for the app)
+        working-directory: be/app
+        run: uv run pyright
+      - name: Python tests (unit, cross-language, contract)
+        working-directory: be/app
+        run: |
+          export OMB_CONTRACT_NODE="$(command -v node)"
+          uv run pytest -ra
+      - name: The server's side (python-app, env classification, the TypeScript feed it ports)
+        run: pnpm exec vitest run --config fe/desktop/vite.config.ts --root . be/ai/server/python-app be/ai/server/bot-box/env.test.ts be/ai/server/announcements

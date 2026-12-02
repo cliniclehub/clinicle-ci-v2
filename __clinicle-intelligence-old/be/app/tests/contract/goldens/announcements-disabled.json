@@ -1,0 +1,29 @@
+{
+  "exchanges": [
+    {
+      "request": "GET /api/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "vary": null
+      },
+      "body": "{\"cards\":[],\"disabled\":true}"
+    },
+    {
+      "request": "GET /api/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "vary": null
+      },
+      "body": "{\"cards\":[],\"disabled\":true}"
+    }
+  ],
+  "connects": []
+}

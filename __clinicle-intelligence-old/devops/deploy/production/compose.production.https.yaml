@@ -1,0 +1,8 @@
+# The same for the HTTPS stack (../docker-compose.yml), which has the server only: no documents or speech services.
+#   docker compose -p <existing project> -f docker-compose.yml -f production/compose.production.https.yaml \
+#     --env-file .env --env-file images.env up -d --no-build
+services:
+  omb:
+    image: ${CLINICLE_IMAGE:?set it with --env-file images.env}
+    build: !reset null
+    pull_policy: never

@@ -1,0 +1,54 @@
+{
+  "title": "Staff Training Plan",
+  "cover": {
+    "label": "Training plan",
+    "title": "Staff Training Plan",
+    "subtitle": "First quarter 2027",
+    "author": "Human Resources",
+    "date": "1 December 2026"
+  },
+  "header": "Staff Training Plan — Q1 2027",
+  "footer": "Human Resources",
+  "blocks": [
+    {"type": "heading", "level": 1, "text": "Training in the first quarter"},
+    {"type": "paragraph", "text": "This plan lists the training sessions scheduled for the first quarter of 2027. Each session lasts **two hours** unless stated otherwise."},
+    {"type": "stats", "items": [
+      {"value": "5", "label": "Courses scheduled"},
+      {"value": "10.5 h", "label": "Training per person", "delta": "+3 h"},
+      {"value": "48", "label": "Staff registered", "delta": "+12%"}
+    ]},
+    {"type": "callout", "tone": "info", "title": "Registration", "text": "Registration is open until 20 December 2026 through the internal sign-up form."},
+    {"type": "heading", "level": 2, "text": "Scheduled courses"},
+    {
+      "type": "table",
+      "columns": ["Date", "Course", "Trainer", "Hours", "Room"],
+      "rows": [
+        ["2027-01-10", "Using the booking system", "Reception supervisor", 2, "A1"],
+        ["2027-01-24", "Visitor service and communication", "External trainer", 3, "A2"],
+        ["2027-02-07", "Emergency safety and evacuation", "Safety officer", 2, "B1"],
+        ["2027-02-21", "Excel basics for reports", "IT team", 2, "Lab"],
+        ["2027-03-14", "Data protection and passwords", "IT team", 1.5, "A1"]
+      ],
+      "align": ["start", "start", "start", "end", "center"]
+    },
+    {"type": "chart", "chart_type": "bar", "title": "Planned training hours per month",
+     "categories": ["January", "February", "March"],
+     "series": [{"name": "Hours", "values": [5, 4, 1.5]}]},
+    {"type": "summary", "title": "What participants need to do", "items": [
+      "Arrive ten minutes before the session starts.",
+      "Bring a laptop to the Excel session.",
+      "Fill in the evaluation form after each session."
+    ]},
+    {"type": "heading", "level": 2, "text": "How to register"},
+    {"type": "numbered", "items": [
+      "Choose the sessions with your line manager.",
+      "Fill in the internal registration form.",
+      "Wait for the confirmation message from Human Resources."
+    ]},
+    {"type": "quote", "text": "Last year's safety session was the one staff talked about for weeks; we have made it longer.", "attribution": "Safety officer"},
+    {"type": "callout", "tone": "warning", "title": "Mandatory", "text": "The **safety and evacuation** session is mandatory for all staff."},
+    {"type": "divider"},
+    {"type": "heading", "level": 3, "text": "Note in Arabic"},
+    {"type": "paragraph", "text": "تُعقد الدورات باللغتين العربية والإنجليزية، وتُشارك العروض بعد كل دورة."}
+  ]
+}

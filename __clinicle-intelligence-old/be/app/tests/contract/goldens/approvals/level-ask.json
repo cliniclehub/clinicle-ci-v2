@@ -1,0 +1,514 @@
+{
+  "rows": [
+    {
+      "role": "user",
+      "kind": "text"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-check\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "commandAllowlist": {
+          "command": "npm run synthetic-check",
+          "cwd": "<data>/task-workspaces/<bot>/<thread>",
+          "providerInstanceId": "claude"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:3>",
+        "requestType": "permission",
+        "subtitle": "npm run synthetic-check",
+        "title": "Approval needed",
+        "tool": "Bash"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-sandbox\",\n    \"dangerouslyDisableSandbox\": true\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "held": "This loosens the AI's own safety limits, so only Full access can approve it automatically.",
+        "heldCode": "approval.held.sandbox",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:4>",
+        "requestType": "permission",
+        "subtitle": "npm run synthetic-sandbox",
+        "title": "Approval needed",
+        "tool": "Bash"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Edit\",\n  \"input\": {\n    \"file_path\": \"/synthetic/notes.txt\",\n    \"old_string\": \"a\",\n    \"new_string\": \"b\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:5>",
+        "requestType": "permission",
+        "subtitle": "{\"file_path\":\"/synthetic/notes.txt\",\"old_string\":\"a\",\"new_string\":\"b\"}",
+        "title": "Approval needed",
+        "tool": "Edit"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"WebSearch\",\n  \"input\": {\n    \"query\": \"synthetic query\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:6>",
+        "requestType": "permission",
+        "subtitle": "{\"query\":\"synthetic query\"}",
+        "title": "Approval needed",
+        "tool": "WebSearch"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"mcp__composio__GMAIL_SEND_EMAIL\",\n  \"input\": {\n    \"recipient_email\": \"ada@example.test\",\n    \"subject\": \"Synthetic\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "held": "This sends something on your behalf, so it asks you first.",
+        "heldCode": "approval.held.outbound",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:7>",
+        "requestType": "permission",
+        "subtitle": "{\"recipient_email\":\"ada@example.test\",\"subject\":\"Synthetic\"}",
+        "title": "Approval needed",
+        "tool": "mcp__composio__GMAIL_SEND_EMAIL"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"mcp__tracker__get_issue\",\n  \"input\": {\n    \"id\": \"SYN-1\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowKey": "provider-tool:claude:tracker:get_issue:e49b00bf48cb4d25",
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:8>",
+        "requestType": "permission",
+        "subtitle": "{\"id\":\"SYN-1\"}",
+        "title": "Approval needed",
+        "tool": "mcp__tracker__get_issue"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"AskUserQuestion\",\n  \"input\": {\n    \"questions\": [\n      {\n        \"question\": \"Which ward?\",\n        \"header\": \"Ward\",\n        \"options\": [\n          {\n            \"label\": \"A\"\n          },\n          {\n            \"label\": \"B\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"questions\": [\n          {\n            \"question\": \"[additional data omitted]\",\n            \"header\": \"[additional data omitted]\",\n            \"options\": \"[additional data omitted]\"\n          }\n        ],\n        \"answers\": {\n          \"Which ward?\": \"A synthetic answer.\"\n        }\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "answered": "answer",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "answeredText": "A synthetic answer.",
+        "dismissed": false,
+        "options": [
+          "A",
+          "B"
+        ],
+        "questionRequest": {
+          "questions": [
+            {
+              "header": "Ward",
+              "options": [
+                {
+                  "label": "A"
+                },
+                {
+                  "label": "B"
+                }
+              ],
+              "question": "Which ward?"
+            }
+          ],
+          "version": 1
+        },
+        "requestId": "<id:9>",
+        "requestType": "question",
+        "subtitle": "Which ward?",
+        "title": "Your bot has a question"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"question\": \"Which day suits?\",\n  \"choices\": [\n    \"Monday\",\n    \"Tuesday\"\n  ]\n}",
+        "name": "ask_user",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": \"A synthetic answer.\"\n  }\n]",
+        "spoken": "running ask_user"
+      }
+    },
+    {
+      "card": {
+        "answered": "answer",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "answeredText": "A synthetic answer.",
+        "dismissed": false,
+        "options": [
+          "Monday",
+          "Tuesday"
+        ],
+        "requestId": "<id:10>",
+        "requestType": "question",
+        "subtitle": "Which day suits?",
+        "title": "Your bot has a question"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "role": "bot",
+      "kind": "text"
+    },
+    {
+      "kind": "digest",
+      "role": "bot"
+    }
+  ],
+  "waited": [
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Your bot has a question",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Your bot has a question",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:3>",
+      "source": "no-grant",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:3>",
+      "source": "user",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:4>",
+      "source": "explicit-approval-block",
+      "summary": "npm run synthetic-sandbox",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:4>",
+      "source": "user",
+      "summary": "npm run synthetic-sandbox",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:5>",
+      "source": "no-grant",
+      "summary": "{\"file_path\":\"/synthetic/notes.txt\",\"old_string\":\"a\",\"new_string\":\"b\"}",
+      "threadId": "<thread>",
+      "tool": "Edit"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:5>",
+      "source": "user",
+      "summary": "{\"file_path\":\"/synthetic/notes.txt\",\"old_string\":\"a\",\"new_string\":\"b\"}",
+      "threadId": "<thread>",
+      "tool": "Edit"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:6>",
+      "source": "no-grant",
+      "summary": "{\"query\":\"synthetic query\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:6>",
+      "source": "user",
+      "summary": "{\"query\":\"synthetic query\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:7>",
+      "source": "outbound-guard",
+      "summary": "{\"recipient_email\":\"ada@example.test\",\"subject\":\"Synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "mcp__composio__GMAIL_SEND_EMAIL"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:7>",
+      "source": "user",
+      "summary": "{\"recipient_email\":\"ada@example.test\",\"subject\":\"Synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "mcp__composio__GMAIL_SEND_EMAIL"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:8>",
+      "source": "no-grant",
+      "summary": "{\"id\":\"SYN-1\"}",
+      "threadId": "<thread>",
+      "tool": "mcp__tracker__get_issue"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "user-denied",
+      "requestId": "<id:8>",
+      "source": "user",
+      "summary": "{\"id\":\"SYN-1\"}",
+      "threadId": "<thread>",
+      "tool": "mcp__tracker__get_issue"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:9>",
+      "source": "question",
+      "summary": "Which ward?",
+      "threadId": "<thread>",
+      "tool": "AskUserQuestion"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "card-shown",
+      "requestId": "<id:10>",
+      "source": "question",
+      "summary": "Which day suits?",
+      "threadId": "<thread>",
+      "tool": "ask_user"
+    }
+  ]
+}

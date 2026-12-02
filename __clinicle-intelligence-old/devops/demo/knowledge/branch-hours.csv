@@ -1,0 +1,6 @@
+branch_id,branch,city,weekday_hours,friday_hours,whatsapp_line
+BR-01,Allure Riyadh,Riyadh,10:00-22:00,16:00-22:00,Riyadh desk
+BR-02,Allure Jeddah,Jeddah,10:00-22:00,16:00-22:00,Jeddah desk
+BR-03,Allure Dammam,Dammam,10:00-21:00,closed,Eastern desk
+BR-04,Allure Khobar,Khobar,10:00-21:00,16:00-21:00,Eastern desk
+BR-05,Allure Makkah,Makkah,11:00-22:00,closed,Makkah desk

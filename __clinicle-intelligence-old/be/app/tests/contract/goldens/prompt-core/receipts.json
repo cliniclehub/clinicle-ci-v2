@@ -1,0 +1,614 @@
+{
+  "seed": 10,
+  "full": [
+    [
+      {
+        "previous": null,
+        "text": "",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":0}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0
+        },
+        "text": "The Clinicle Intelligence context notes from earlier in this conversation have been cleared; the standing instructions still apply.",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 1
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":1,\"lastUsed\":512,\"peakUsed\":896}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 1,
+          "lastUsed": 512,
+          "peakUsed": 896
+        },
+        "text": "Context from Clinicle Intelligence updated since this conversation started; it replaces any earlier copy:\n\nmemory one\n\nturn 2",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 2
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":2}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 2
+        },
+        "text": "turn 3",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":0,\"lastUsed\":1505,\"peakUsed\":6824}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 0,
+          "lastUsed": 1505,
+          "peakUsed": 6824
+        },
+        "text": "The Clinicle Intelligence context notes from earlier in this conversation have been cleared; the standing instructions still apply.\n\nturn 4",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 1
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":1,\"lastUsed\":4061,\"peakUsed\":2174}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 1,
+          "lastUsed": 4061,
+          "peakUsed": 2174
+        },
+        "text": "",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 2
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":2}"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "previous": null,
+        "text": "turn 0",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":0,\"lastUsed\":2870,\"peakUsed\":7539}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0,
+          "lastUsed": 2870,
+          "peakUsed": 7539
+        },
+        "text": "Context from Clinicle Intelligence updated since this conversation started; it replaces any earlier copy:\n\nmemory two ملاحظة\n\nturn 1",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 1
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":1}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 1
+        },
+        "text": "The Clinicle Intelligence context notes from earlier in this conversation have been cleared; the standing instructions still apply.\n\nturn 2",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 2
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":2}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 2
+        },
+        "text": "Context from Clinicle Intelligence updated since this conversation started; it replaces any earlier copy:\n\nmemory two ملاحظة",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 3
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":3,\"lastUsed\":3271,\"peakUsed\":4560}"
+          }
+        ]
+      },
+      {
+        "previous": null,
+        "text": "full system standing B\n\n",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":3,\"lastUsed\":3271,\"peakUsed\":4560}"
+          },
+          {
+            "name": "c5442e98ab61efaf899a6fa1ab0fcf9f8c3f4672e1b233da52e407c5497cc5c3.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":0}"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "c5442e98ab61efaf899a6fa1ab0fcf9f8c3f4672e1b233da52e407c5497cc5c3.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":0}"
+          }
+        ]
+      },
+      {
+        "previous": null,
+        "text": "",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":0,\"lastUsed\":1157,\"peakUsed\":7617}"
+          },
+          {
+            "name": "c5442e98ab61efaf899a6fa1ab0fcf9f8c3f4672e1b233da52e407c5497cc5c3.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":0}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 0
+        },
+        "text": "turn 6",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 1
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":0,\"lastUsed\":1157,\"peakUsed\":7617}"
+          },
+          {
+            "name": "c5442e98ab61efaf899a6fa1ab0fcf9f8c3f4672e1b233da52e407c5497cc5c3.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":1}"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "previous": null,
+        "text": "full system standing A\n\nturn 0",
+        "receipt": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":0}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 0
+        },
+        "text": "turn 1",
+        "receipt": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 1
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":1,\"lastUsed\":2277,\"peakUsed\":797}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 1,
+          "lastUsed": 2277,
+          "peakUsed": 797
+        },
+        "text": "Context from Clinicle Intelligence updated since this conversation started; it replaces any earlier copy:\n\nmemory one",
+        "receipt": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 2
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":2,\"lastUsed\":1252,\"peakUsed\":7572}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 2,
+          "lastUsed": 1252,
+          "peakUsed": 7572
+        },
+        "text": "full system standing A\n\n",
+        "receipt": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76\",\"volatile\":\"e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f\",\"turnsSinceFull\":0,\"lastUsed\":3045,\"peakUsed\":4029}"
+          }
+        ]
+      },
+      {
+        "previous": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "e426d3bbac8eea48f86f5c644c14fe6d4be2de5adc792ed7b2d20221a43bb26f",
+          "turnsSinceFull": 0,
+          "lastUsed": 3045,
+          "peakUsed": 4029
+        },
+        "text": "Context from Clinicle Intelligence updated since this conversation started; it replaces any earlier copy:\n\nmemory one\n\nturn 4",
+        "receipt": {
+          "stable": "22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76",
+          "volatile": "8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795",
+          "turnsSinceFull": 1
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"22e977ad20b3ca583bca86550e9a016214d446bcb89e497f6ea78aae8e78db76\",\"volatile\":\"8e02bc7ff70228627d72d9742f9c7a7290c30f14011f4027310d69da92e61795\",\"turnsSinceFull\":1,\"lastUsed\":911,\"peakUsed\":4561}"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": []
+      },
+      {
+        "previous": null,
+        "text": "full system standing B\n\n",
+        "receipt": {
+          "stable": "664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9",
+          "volatile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "turnsSinceFull": 0
+        },
+        "files": [
+          {
+            "name": "32923d040965af4b063e18ce2717c8d077590ec9aa176f198f19164b91d3e3da.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"664a01803163143e1edda5dde679673691117eecbaed626f81af3c993dc4dae9\",\"volatile\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"turnsSinceFull\":0}"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "not json"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "[]"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "null"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "\"text\""
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{}"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\"}"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":1,\"volatile\":\"b\"}"
+          }
+        ]
+      },
+      {
+        "read": {
+          "stable": "a",
+          "volatile": "b"
+        },
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\",\"volatile\":\"b\",\"extra\":true}"
+          }
+        ]
+      },
+      {
+        "read": {
+          "stable": "a",
+          "volatile": "b"
+        },
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\",\"volatile\":\"b\",\"turnsSinceFull\":\"2\"}"
+          }
+        ]
+      },
+      {
+        "read": {
+          "stable": "a",
+          "volatile": "b",
+          "turnsSinceFull": -1
+        },
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\",\"volatile\":\"b\",\"turnsSinceFull\":-1,\"lastUsed\":0,\"peakUsed\":-5}"
+          }
+        ]
+      },
+      {
+        "read": {
+          "stable": "a",
+          "volatile": "b",
+          "turnsSinceFull": 1.5,
+          "lastUsed": 10,
+          "peakUsed": 20
+        },
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\",\"volatile\":\"b\",\"turnsSinceFull\":1.5,\"lastUsed\":10,\"peakUsed\":20}"
+          }
+        ]
+      },
+      {
+        "read": {
+          "stable": "s",
+          "volatile": "v"
+        },
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\",\"volatile\":\"b\",\"turnsSinceFull\":1.5,\"lastUsed\":10,\"peakUsed\":20}"
+          },
+          {
+            "name": "c614ee4462adff9ce97c0fd05ccf60ca0a6b479da1fabc3fd9e73d21d4ee716c.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"s\",\"volatile\":\"v\"}"
+          }
+        ]
+      },
+      {
+        "read": null,
+        "files": [
+          {
+            "name": "6aba561d53f5aaafd251eeb9efbf5b8390c3abbc67620bca8acfe973b38bfe7b.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"a\",\"volatile\":\"b\",\"turnsSinceFull\":1.5,\"lastUsed\":10,\"peakUsed\":20}"
+          },
+          {
+            "name": "c614ee4462adff9ce97c0fd05ccf60ca0a6b479da1fabc3fd9e73d21d4ee716c.json",
+            "mode": "600",
+            "bytes": "{\"stable\":\"s\",\"volatile\":\"v\"}"
+          }
+        ]
+      }
+    ]
+  ],
+  "all": [
+    "96566bd0a58d0c02",
+    "a180fed038850505",
+    "30334c08f8b00b1e",
+    "68eef4ec66d431a0",
+    "f91f348bb6b18e0a",
+    "eed084749fd496c1",
+    "7cfe98cd158e14fa",
+    "8d1001db7e0bf5ba",
+    "cfc9ddde0096bdac",
+    "0738631827afe7a3",
+    "ff7569120aa9d857",
+    "a46eeb743b1fbf8d",
+    "8f2b5797055db308",
+    "40596a753d5889a2",
+    "4b1e149821b5f0ef",
+    "ee7c15df239b7f45",
+    "2fcf4fe6923915cc",
+    "c3d9938c7c47eb65",
+    "83a973738e4a5d6e",
+    "5ba53d70229c962c",
+    "642839fd86409043",
+    "66412639c7d8ce4c",
+    "80d34f5fa7d244d6",
+    "1acadca768724015",
+    "f30dd8ebc8c56de7",
+    "e6b0968fc878143e",
+    "2c01a74eff0b7373",
+    "39093525c811724b",
+    "16753eecc8aca0e5",
+    "61d7e364ba807f8b",
+    "72c79aef16eb2bb5",
+    "9f7f667d7164f94b",
+    "9286ab4bcc3c9f48",
+    "4d94ae7a0b8745dc",
+    "d7a475c19b456480",
+    "3df08c5bf1969821",
+    "d4550ce3273925cd",
+    "733ce76cdb744153",
+    "1c96052b861cad5a",
+    "78aca43015e344e9",
+    "af936cbaf230f4d4"
+  ]
+}

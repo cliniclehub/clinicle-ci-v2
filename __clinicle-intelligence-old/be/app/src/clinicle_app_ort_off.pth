@@ -1,0 +1,2 @@
+# Python runs the next line as every interpreter of an environment with the app installed starts (DECISIONS 104).
+import os; os.environ["ORT_DISABLE_TELEMETRY"] = "1"

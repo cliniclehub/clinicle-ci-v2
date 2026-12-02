@@ -1,0 +1,32 @@
+{
+  "id": "spreadsheets",
+  "name": "Excel workbooks",
+  "version": "1.0.0",
+  "description": "Make Excel workbooks (budgets, schedules, trackers, lists with totals) with create_file, in English and Arabic.",
+  "defaultEnabled": true,
+  "triggerTerms": [
+    "xlsx",
+    "spreadsheet",
+    "workbook",
+    "اكسل",
+    "إكسل",
+    "اكسيل",
+    "إكسيل",
+    "جدول بيانات",
+    "شيت",
+    "الشيت",
+    "شيتس",
+    "excel file",
+    "excel sheet",
+    "excel spreadsheet",
+    "excel workbook",
+    "excel table",
+    "excel report",
+    "excel tracker",
+    "excel budget",
+    "excel document"
+  ],
+  "requiredCapabilities": [
+    "documents"
+  ]
+}

@@ -1,0 +1,330 @@
+name: ${COMPOSE_PROJECT_NAME:-openmausbot}
+services:
+  omb:
+    # Collects exited browser processes; Chrome's shared memory as on the
+    # desktop containers (devops/docs/agent-app/browser-packaging.md, "Process hygiene").
+    init: true
+    shm_size: 512m
+    # This checkout's server, built here: never somebody else's published image.
+    build:
+      context: ../..
+      dockerfile: devops/deploy/Dockerfile
+      args:
+        ENGINES: ${ENGINES-@anthropic-ai/claude-code @openai/codex}
+        # Grok Build, signed in from the app. GROK_VERSION= leaves it out.
+        GROK_VERSION: ${GROK_VERSION-1.0.41}
+    image: ${OMB_BUILD_IMAGE:-omb-server-local:latest}
+    restart: unless-stopped
+    volumes:
+      - data:/data
+      - edge:/run/openmausbot
+      - documents-socket:/run/clinicle-documents
+      - sandbox-socket:/run/clinicle-sandbox
+    # The sockets' group (the documents image's user), so the server can open them.
+    group_add: ["10001"]
+    environment:
+      OMB_PORT: "8799"
+      # The Knowledge Base's vector database (the milvus service below).
+      OMB_MILVUS_URL: http://milvus:19530
+      OMB_WEBHOOK_PORT: "8800"
+      # Caddy, in its own container, reaches the server over these (devops/deploy/local/Caddyfile). A request on a socket is
+      # never a local one. Caddy does not share the server's network: a server restarted on its own would come back
+      # in a new one and leave Caddy, and the port, behind in the old one.
+      OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
+      OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      # The name the desktop app shows for this server (a container's own hostname is a random id).
+      OMB_SERVER_NAME: ${OMB_SERVER_NAME:-mausbot-docker}
+      OMB_PUBLIC_URL: ${OMB_PUBLIC_URL:-http://localhost:${OMB_HTTP_PORT:-8080}}
+      OMB_WEBHOOK_PUBLIC_URL: ${OMB_WEBHOOK_PUBLIC_URL:-${OMB_PUBLIC_URL:-http://localhost:${OMB_HTTP_PORT:-8080}}}
+      # "1": phones pair by QR through MausBot Relay (devops/docs/agent-app/phone-relay-server.md). Sign the
+      # container in once first: docker compose exec omb openmausbot login --relay
+      OMB_PHONE_RELAY: ${OMB_PHONE_RELAY:-}
+      # Conversations stay on this computer's engines unless .env or the administrator's policy opens them.
+      OMB_DATA_PROTECTION_CONVERSATIONS: ${OMB_DATA_PROTECTION_CONVERSATIONS:-local-only}
+      # New features written in Python: OMB_PYTHON_APP "1" and their names (feature-notes, comma-separated) in .env.
+      # This image supports only feature-* groups. Empty is off.
+      OMB_PYTHON_APP: ${OMB_PYTHON_APP:-}
+      OMB_PYTHON_ROUTES: ${OMB_PYTHON_ROUTES:-}
+      # The documents engine and the sandbox (the documents and sandbox services). Chat does not wait for them.
+      OMB_DOCUMENTS_SOCKET: /run/clinicle-documents/documents.sock
+      OMB_DOCUMENTS_SANDBOX_SOCKET: /run/clinicle-sandbox/sandbox.sock
+      # Speech to text (`--profile speech`): the speech service, and the engine it sends the audio on to. Both are
+      # hosted to data protection until the administrator's file pins them as local
+      # (devops/docs/agent-app/data-protection.md), e.g.
+      #   "instances": [{"id": "speech:local", "origin": "http://speech:8000", "destination": "local"},
+      #                 {"id": "speech:engine", "origin": "http://stt:8000", "destination": "local"}]
+      OMB_SPEECH_URL: http://speech:8000
+      OMB_STT_URL: http://stt:8000/v1
+      OMB_SPEECH_TOKEN: ${OMB_SPEECH_TOKEN:-}
+      # The engine's API key, when stt has one; the server sends it on through the speech service.
+      OMB_STT_KEY: ${OMB_STT_KEY:-}
+    depends_on:
+      milvus:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8799/api/health', { signal: AbortSignal.timeout(4000) }).then(async r => { if (!r.ok || !(await r.text()).includes('openmausbot')) process.exit(1); }).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+  # The vector database of the Knowledge Base. Nobody has to set it up: the server creates its collections itself.
+  # One container (Milvus standalone with its own embedded etcd and local storage), reachable only from the other
+  # containers: no published port, no login (milvus/user.yaml).
+  milvus:
+    image: ${MILVUS_IMAGE:-milvusdb/milvus:v2.5.4}
+    command: ["milvus", "run", "standalone"]
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    volumes:
+      - milvus:/var/lib/milvus
+      - ./milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+      - ./milvus/user.yaml:/milvus/configs/user.yaml:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9091/healthz"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+  # The app's own PostgreSQL (`--profile postgres`, off by default; no app record is in it yet). No published port,
+  # on a network with no way out that only db-migrate joins. Needs OMB_DB_ADMIN_PASSWORD, OMB_DB_OWNER_PASSWORD and
+  # OMB_DB_APP_PASSWORD in .env before its first start (postgres/init-roles.sh).
+  postgres:
+    profiles: [postgres]
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${OMB_DB_ADMIN_PASSWORD:-}
+      OMB_DB_NAME: ${OMB_DB_NAME:-clinicle}
+      OMB_DB_OWNER_PASSWORD: ${OMB_DB_OWNER_PASSWORD:-}
+      OMB_DB_APP_PASSWORD: ${OMB_DB_APP_PASSWORD:-}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./postgres/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+    networks: [database]
+    healthcheck:
+      # Over TCP, which the first start's temporary server does not serve; then the database init-roles.sh makes.
+      test: ["CMD-SHELL", "pg_isready -q -h 127.0.0.1 -U postgres && psql -U postgres -d \"$$OMB_DB_NAME\" -qtAc 'select 1'"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+  # Applies the migrations as the owner role, then exits (`up --build` builds it).
+  db-migrate:
+    profiles: [postgres]
+    build:
+      context: ../..
+      dockerfile: devops/deploy/Dockerfile
+      target: db-migrate
+    image: ${OMB_DB_MIGRATE_IMAGE:-omb-db-migrate-local:latest}
+    restart: "no"
+    environment:
+      OMB_DB_HOST: postgres
+      OMB_DB_NAME: ${OMB_DB_NAME:-clinicle}
+      OMB_DB_USER: clinicle_owner
+      OMB_DB_PASSWORD: ${OMB_DB_OWNER_PASSWORD:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [database]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  caddy:
+    image: ${CADDY_IMAGE:-caddy:2}
+    restart: unless-stopped
+    ports:
+      - "${OMB_BIND_ADDRESS:-127.0.0.1}:${OMB_HTTP_PORT:-8080}:80"
+    environment:
+      OMB_HTTPS_HOST: ${OMB_HTTPS_HOST:-}
+      OMB_BIND_ADDRESS: ${OMB_BIND_ADDRESS:-127.0.0.1}
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        export OMB_UPSTREAM_SCHEME=http
+        if [ -n "$$OMB_HTTPS_HOST" ] && [ "$$OMB_BIND_ADDRESS" != "127.0.0.1" ]; then
+          echo "OMB_HTTPS_HOST requires OMB_BIND_ADDRESS=127.0.0.1; forward HTTPS through a trusted local proxy." >&2
+          exit 1
+        fi
+        if [ -n "$$OMB_HTTPS_HOST" ]; then
+          export OMB_UPSTREAM_SCHEME=https
+        fi
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    # Started with the server, not after it is healthy: Caddy reaches it over the socket
+    # whenever it answers, so `up` never waits on the server's health, and HTTPS is back
+    # as soon as a restarted server is.
+    depends_on:
+      omb:
+        condition: service_started
+    volumes:
+      - ./local/Caddyfile:/etc/caddy/Caddyfile:ro
+      - edge:/run/openmausbot
+      - caddy_data:/data
+      - caddy_config:/config
+  # The documents engine (docs/features/documents-and-speech/SPEC.md, A-3.8): renders and checks the bots' documents,
+  # over a socket in a volume only `omb` mounts. No network, a read-only root, no capabilities; `omb` does not wait
+  # for it, and the documents tools stay hidden while it does not answer.
+  documents:
+    build:
+      context: ../..
+      dockerfile: devops/deploy/documents/Dockerfile
+    image: ${CLINICLE_DOCUMENTS_IMAGE:-clinicle-documents:local}
+    restart: unless-stopped
+    network_mode: none
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: ${DOCUMENTS_MEMORY:-3g}
+    cpus: ${DOCUMENTS_CPUS:-2}
+    pids_limit: ${DOCUMENTS_PIDS:-512}
+    shm_size: 512m
+    tmpfs:
+      - /tmp:size=${DOCUMENTS_TMP_SIZE:-2g}
+    environment:
+      # Jobs at once. More than 1 lets one job's worker reach another's files (SPEC.md S-7).
+      DOCUMENTS_RENDER_CONCURRENCY: ${DOCUMENTS_RENDER_CONCURRENCY:-1}
+      DOCUMENTS_MAX_REQUEST_BYTES: ${DOCUMENTS_MAX_REQUEST_BYTES:-134217728}
+    volumes:
+      - documents-socket:/run/clinicle-documents
+    healthcheck:
+      test: ["CMD", "python", "-m", "clinicle_app.documents", "health", "--socket", "/run/clinicle-documents/documents.sock"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+  # run_python (SPEC.md A-3.6): the model's code, one job at a time, in the same image. The server is pid 1 (no init),
+  # so the code can neither signal nor trace it, and it sweeps every process, file and IPC object after each job. Its
+  # health is a heartbeat file in the socket folder that `omb` reads, not an `exec` into this container.
+  sandbox:
+    image: ${CLINICLE_DOCUMENTS_IMAGE:-clinicle-documents:local}
+    command: ["python", "-m", "clinicle_app.documents", "serve", "--role", "sandbox", "--socket", "/run/clinicle-sandbox/sandbox.sock"]
+    restart: unless-stopped
+    network_mode: none
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    init: false
+    # runsc: gVisor, where it is installed.
+    runtime: ${DOCUMENTS_SANDBOX_RUNTIME:-runc}
+    mem_limit: ${DOCUMENTS_SANDBOX_MEMORY:-1536m}
+    cpus: ${DOCUMENTS_SANDBOX_CPUS:-1}
+    pids_limit: ${DOCUMENTS_SANDBOX_PIDS:-128}
+    shm_size: 16m
+    tmpfs:
+      - /work:size=${DOCUMENTS_SANDBOX_WORK_SIZE:-1g},nr_inodes=${DOCUMENTS_SANDBOX_WORK_INODES:-10000},mode=1777
+      - /tmp:size=${DOCUMENTS_SANDBOX_TMP_SIZE:-64m},mode=1777
+    environment:
+      DOCUMENTS_MAX_REQUEST_BYTES: ${DOCUMENTS_MAX_REQUEST_BYTES:-134217728}
+    volumes:
+      - sandbox-socket:/run/clinicle-sandbox
+    healthcheck:
+      test: ["NONE"]
+  # Speech to text (SPEC.md C-3.8), with `--profile speech`: the speech service cuts the audio into chunks of one
+  # language each and sends them to the stt engine; both answer only on this network. Never start `stt` on a machine
+  # whose GPU already serves a model: gpu-check.sh refuses when the card is too full.
+  speech:
+    profiles: [speech]
+    build:
+      context: ../..
+      dockerfile: devops/deploy/speech/Dockerfile
+    image: ${OMB_SPEECH_IMAGE:-clinicle-speech:local}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=16m
+    cpus: ${OMB_SPEECH_CPUS:-4}
+    mem_limit: ${OMB_SPEECH_MEMORY:-2g}
+    environment:
+      # The secret `omb` sends; the service does not start without it. Make one with: openssl rand -hex 32
+      OMB_SPEECH_TOKEN: ${OMB_SPEECH_TOKEN:-}
+      OMB_SPEECH_LID_THREADS: ${OMB_SPEECH_LID_THREADS:-4}
+      # An invented_phrases.txt here replaces the bundled list.
+      OMB_SPEECH_LISTS_DIR: /lists
+    volumes:
+      - ${OMB_SPEECH_LISTS_DIR:-./speech-lists}:/lists:ro
+  stt:
+    profiles: [speech]
+    build: ./stt
+    image: ${OMB_STT_IMAGE:-clinicle-stt:0.32.0}
+    restart: unless-stopped
+    shm_size: 2g
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      # vLLM's API key, when set (gpu-check.sh); `omb` gets the same one.
+      OMB_STT_KEY: ${OMB_STT_KEY:-}
+    # The model folder: devops/deploy/stt/fetch-model.sh fetches it and checks it against SHA256SUMS.
+    volumes:
+      - ${OMB_STT_MODEL_DIR:-./stt-model}:/model:ro
+      - stt-cache:/root/.cache
+    tmpfs:
+      - /tmp
+    # The KV cache in bytes instead of a share of the card, so the engine takes what it needs and no more.
+    command:
+      - /model
+      - --served-model-name=${OMB_STT_MODEL_NAME:-cohere-transcribe-arabic}
+      - --host=0.0.0.0
+      - --port=8000
+      - --kv-cache-memory-bytes=${OMB_STT_KV_CACHE_BYTES:-2000000000}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, utility]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 600s
+      retries: 3
+networks:
+  database:
+    internal: true
+volumes:
+  milvus:
+  postgres:
+  data:
+    external: ${OMB_DATA_EXTERNAL:-false}
+    name: ${OMB_DATA_VOLUME:-${COMPOSE_PROJECT_NAME:-openmausbot}_data}
+  # The two sockets: in memory, made afresh by the server at each start. Not under /data, which every bot's sandbox
+  # sees; the sandbox has its own /run.
+  edge:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: mode=1777,size=1m
+  caddy_data:
+  caddy_config:
+  # The documents engine's and the sandbox's sockets, in memory like `edge`; only `omb` mounts them besides each service.
+  documents-socket:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: mode=1777,size=1m
+  sandbox-socket:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: mode=1777,size=1m
+  stt-cache:

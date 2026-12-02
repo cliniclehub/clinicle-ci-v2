@@ -1,0 +1,25 @@
+{
+  "id": "presentations",
+  "name": "Presentations",
+  "version": "1.0.0",
+  "description": "Make PowerPoint presentations: plan the content, design the slides, or make a plain deck, in English and Arabic.",
+  "defaultEnabled": true,
+  "triggerTerms": [
+    "presentation",
+    "powerpoint",
+    "power point",
+    "pptx",
+    "slide deck",
+    "slides",
+    "عرض تقديمي",
+    "بوربوينت",
+    "باوربوينت",
+    "شرائح",
+    "سلايد",
+    "سلايدز",
+    "برزنتيشن"
+  ],
+  "requiredCapabilities": [
+    "documents"
+  ]
+}

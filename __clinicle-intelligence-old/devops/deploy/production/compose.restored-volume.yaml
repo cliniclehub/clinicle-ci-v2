@@ -1,0 +1,5 @@
+# Rollback only: the old stack on a copy of the data restored into a new volume (HANDOFF.md, "Rollback").
+volumes:
+  data:
+    external: true
+    name: ${CLINICLE_RESTORED_VOLUME:?the volume the backup was restored into}

@@ -1,0 +1,217 @@
+{
+  "specialists": [
+    {
+      "botId": "dosage",
+      "name": "Dosage assistant",
+      "description": "Medication dosing for adults and children: maximum daily doses, dosing intervals, weight-based paediatric doses and kidney dose adjustments for paracetamol, ibuprofen, amoxicillin and other common clinic medicines.",
+      "documents": [
+        {
+          "name": "Adult dosing guide.md",
+          "passages": [
+            "Paracetamol for adults: 500 mg to 1 g every 4 to 6 hours, with a maximum daily dose of 4 g. Use a maximum of 3 g per day for adults under 50 kg or with liver disease.",
+            "Ibuprofen for adults: 200 mg to 400 mg every 6 to 8 hours with food. The maximum daily dose without a prescription is 1200 mg.",
+            "Amoxicillin for adults: 500 mg every 8 hours for 5 days for most chest and ear infections. Reduce the dose when creatinine clearance is below 30 mL/min.",
+            "Never combine two products that both contain paracetamol."
+          ]
+        },
+        {
+          "name": "Paediatric dosing guide.md",
+          "passages": [
+            "Children's paracetamol is 15 mg per kg every 6 hours, up to 60 mg per kg per day. Always weigh the child before calculating the dose.",
+            "Children's ibuprofen is 10 mg per kg every 8 hours, for children over 3 months and over 5 kg.",
+            "Amoxicillin for children is 25 mg per kg twice a day. Use the oral suspension for children who cannot swallow tablets."
+          ]
+        }
+      ]
+    },
+    {
+      "botId": "hygiene",
+      "name": "Hand hygiene",
+      "description": "Hand hygiene for clinic staff: the five moments, handwashing technique and duration, alcohol-based hand rub, glove use, and rules on nails, rings and jewellery.",
+      "documents": [
+        {
+          "name": "Hand hygiene policy.md",
+          "passages": [
+            "Clean your hands at the five moments: before touching a patient, before a clean or aseptic procedure, after body fluid exposure, after touching a patient, and after touching patient surroundings.",
+            "Wash hands with soap and water for 40 to 60 seconds when they are visibly soiled, and after caring for a patient with diarrhoea.",
+            "Alcohol-based hand rub takes 20 to 30 seconds. Rub until the hands are dry.",
+            "Gloves do not replace hand hygiene. Clean your hands before putting gloves on and after taking them off.",
+            "Keep nails short and unpainted. Artificial nails, rings with stones and wrist watches are not allowed in clinical areas."
+          ]
+        },
+        {
+          "name": "ملصق نظافة اليدين.md",
+          "passages": [
+            "اغسل يديك بالماء والصابون لمدة 40 إلى 60 ثانية عندما تكون متسخة بشكل واضح.",
+            "استخدم المعقم الكحولي لمدة 20 إلى 30 ثانية حتى تجف اليدان.",
+            "نظف يديك قبل لمس المريض وبعد لمسه."
+          ]
+        }
+      ]
+    },
+    {
+      "botId": "appointments",
+      "name": "Appointments and booking",
+      "description": "Booking, rescheduling and cancelling patient appointments, clinic opening hours, late arrivals and missed appointments, video visits and appointment reminders.",
+      "documents": [
+        {
+          "name": "Front desk guide.md",
+          "passages": [
+            "Patients book appointments through the patient portal, by phone, or at reception. New patients need a 30 minute first visit.",
+            "Patients can reschedule or cancel an appointment online up to 24 hours before the visit.",
+            "The clinic is open Sunday to Thursday from 8 am to 8 pm and Saturday from 9 am to 1 pm. It is closed on Fridays.",
+            "Patients who arrive more than 15 minutes late may be asked to rebook.",
+            "After two missed appointments without notice, the patient can only book same-day slots for three months.",
+            "Reminders are sent by SMS 48 hours and 2 hours before each appointment. Video visits use the link in the reminder."
+          ]
+        },
+        {
+          "name": "Guía para pacientes.md",
+          "passages": [
+            "Puede reservar o cancelar su cita en el portal del paciente hasta 24 horas antes de la visita.",
+            "La clínica abre de domingo a jueves de 8 a 20 horas."
+          ]
+        }
+      ]
+    },
+    {
+      "botId": "billing",
+      "name": "Billing",
+      "description": "Patient invoices, payment methods, insurance claims and co-payments, refunds, payment plans and late payment fees.",
+      "documents": [
+        {
+          "name": "Billing handbook.md",
+          "passages": [
+            "Invoices are issued after each visit and are payable within 30 days.",
+            "We accept card, Apple Pay, bank transfer and cash at reception.",
+            "Insurance claims are submitted by the clinic within 5 working days. The patient pays the co-payment at check-in.",
+            "Refunds for cancelled appointments are made to the original payment method within 10 working days.",
+            "Payment plans of up to 6 monthly instalments are available for invoices over 1000.",
+            "A late payment fee of 5 percent is added to invoices unpaid after 60 days. A missed appointment fee of 50 is charged after a second missed appointment."
+          ]
+        }
+      ]
+    },
+    {
+      "botId": "labs",
+      "name": "Lab results",
+      "description": "Laboratory tests and results: reference ranges, fasting before blood tests, turnaround times, critical results and how patients receive their results.",
+      "documents": [
+        {
+          "name": "Laboratory guide.md",
+          "passages": [
+            "Fast for 8 to 12 hours before a fasting glucose test or lipid panel. Water is allowed.",
+            "Turnaround times: complete blood count and basic chemistry within 24 hours, HbA1c within 2 days, cultures within 3 to 5 days.",
+            "The HbA1c reference range is below 5.7 percent. A result from 5.7 to 6.4 percent indicates prediabetes.",
+            "Critical results are phoned to the ordering doctor within 1 hour.",
+            "Patients receive normal results in the patient portal. A doctor calls about abnormal results."
+          ]
+        }
+      ]
+    },
+    {
+      "botId": "hr",
+      "name": "Staff HR policy",
+      "description": "Policies for clinic employees: annual leave, sick leave, shift swaps, overtime, uniforms, dress code and jewellery, mandatory training and performance reviews.",
+      "documents": [
+        {
+          "name": "Employee handbook.md",
+          "passages": [
+            "Full-time employees get 21 days of annual leave per year. Request leave at least 2 weeks in advance through the HR portal.",
+            "Sick leave of more than 2 days requires a medical certificate.",
+            "Shift swaps are allowed between staff with the same role when the manager approves at least 48 hours ahead.",
+            "Overtime is paid at 1.5 times the hourly rate and must be approved in advance.",
+            "Staff wear the clinic uniform and a name badge. Jewellery is limited to a plain wedding band.",
+            "Performance reviews take place every year in March. Mandatory training includes fire safety and basic life support every 2 years."
+          ]
+        }
+      ]
+    }
+  ],
+  "distractors": [
+    {
+      "botId": "radiology",
+      "name": "Radiology",
+      "description": "Preparing for X-ray, ultrasound and MRI scans and booking imaging.",
+      "documents": [{ "name": "Imaging preparation.md", "passages": ["Remove all metal objects before an MRI scan. Drink 1 litre of water one hour before a pelvic ultrasound."] }]
+    },
+    {
+      "botId": "physio",
+      "name": "Physiotherapy",
+      "description": "Home exercises after injuries and surgery.",
+      "documents": [{ "name": "Exercises.md", "passages": ["After knee surgery, do straight leg raises three times a day and walk a little more each day."] }]
+    },
+    {
+      "botId": "parking",
+      "name": "Parking and directions",
+      "description": "The car park, parking fees, directions and public transport to the clinic.",
+      "documents": [{ "name": "Getting here.md", "passages": ["The car park is behind the clinic. Parking is free for the first two hours. Bus 12 stops at the main entrance."] }]
+    },
+    {
+      "botId": "it",
+      "name": "IT helpdesk",
+      "description": "Staff passwords, printers, email and logging in to clinic systems.",
+      "documents": [{ "name": "IT help.md", "passages": ["Reset your password from the sign-in page. Printer problems go to the IT helpdesk on extension 400."] }]
+    },
+    {
+      "botId": "cafeteria",
+      "name": "Cafeteria",
+      "description": "Cafeteria menu, prices and opening hours.",
+      "documents": [{ "name": "Menu.md", "passages": ["The cafeteria is open from 7 am to 3 pm. Lunch is served from 12 to 2 pm."] }]
+    },
+    {
+      "botId": "fire",
+      "name": "Fire safety",
+      "description": "Fire alarms, evacuation routes and extinguishers.",
+      "documents": [{ "name": "Fire plan.md", "passages": ["When the fire alarm sounds, leave by the nearest exit and gather at the assembly point in the car park."] }]
+    },
+    {
+      "botId": "stock",
+      "name": "Pharmacy stock",
+      "description": "Ordering medicines, stock levels and expiry dates.",
+      "documents": [{ "name": "Stock control.md", "passages": ["Order medicines every Monday. Check expiry dates monthly and return expired stock to the pharmacy."] }]
+    },
+    {
+      "botId": "feedback",
+      "name": "Patient feedback",
+      "description": "Complaints, compliments and patient satisfaction surveys.",
+      "documents": [{ "name": "Feedback.md", "passages": ["Complaints are acknowledged within 2 working days and answered within 20 working days."] }]
+    },
+    {
+      "botId": "dental",
+      "name": "Dental care",
+      "description": "Tooth brushing, dental check-ups and fluoride.",
+      "documents": [{ "name": "Dental advice.md", "passages": ["Brush teeth twice a day with fluoride toothpaste and visit the dentist every 6 months."] }]
+    },
+    {
+      "botId": "travel",
+      "name": "Travel vaccines",
+      "description": "Vaccines and malaria tablets before travel.",
+      "documents": [{ "name": "Travel health.md", "passages": ["Book travel vaccines at least 6 weeks before departure. Start malaria tablets before you travel."] }]
+    },
+    {
+      "botId": "nutrition",
+      "name": "Nutrition",
+      "description": "Diet advice for diabetes, weight loss and high cholesterol.",
+      "documents": [{ "name": "Diet advice.md", "passages": ["For high cholesterol, eat more fibre, oily fish and fewer saturated fats."] }]
+    },
+    {
+      "botId": "records",
+      "name": "Medical records",
+      "description": "Requests for copies of medical records and medical reports.",
+      "documents": [{ "name": "Records requests.md", "passages": ["Copies of medical records are sent within 30 days of a signed request."] }]
+    },
+    {
+      "botId": "interpreter",
+      "name": "Interpreter services",
+      "description": "Arranging an interpreter in Arabic, Spanish and other languages for a patient visit.",
+      "documents": [{ "name": "Interpreters.md", "passages": ["Ask reception for an interpreter at least 2 days before the visit."] }]
+    },
+    {
+      "botId": "outbreaks",
+      "name": "Infection outbreaks",
+      "description": "Reporting infectious disease outbreaks and using isolation rooms.",
+      "documents": [{ "name": "Outbreak plan.md", "passages": ["Report two or more linked cases of an infectious disease to the infection control lead the same day."] }]
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+[
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-09-01T00:00:00.000Z\",\"to\":\"2026-09-30T23:59:59.999Z\",\"totals\":{\"durationMs\":902622500,\"costUsd\":0.08600000000000001,\"tokens\":3680,\"input\":3050,\"cachedInput\":\"003007000\",\"output\":630,\"steps\":\"1302115\",\"tools\":7,\"errors\":\"00x0002\"},\"roots\":[{\"id\":\"t-17~u-17\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035400000,\"endedAt\":1789120800000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":85400000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-14~u-14\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035351000,\"endedAt\":1789035351000,\"running\":false,\"timed\":false,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":0,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-13~u-13\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035300000,\"endedAt\":1789035303000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"b-1\"}],\"usageStatus\":\"partial\",\"durationMs\":3000,\"costUsd\":null,\"tokens\":240,\"input\":200,\"cachedInput\":0,\"output\":40,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-12~u-12\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035200000,\"endedAt\":1789035201000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-9~u-9\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035100000,\"endedAt\":1789035103000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":3000,\"costUsd\":0.009,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":3,\"tools\":0,\"errors\":0},{\"id\":\"t-8~u-8\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035000000,\"endedAt\":1789035001000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t%205%2F%C3%A9~u~1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034900000,\"endedAt\":1789034901000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-hidden~u-6\",\"title\":\"\",\"source\":{},\"startedAt\":1789034700000,\"endedAt\":1789034701000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-7~s-1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034650000,\"endedAt\":1789034650500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-6~l-2\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034601000,\"endedAt\":1789034601500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-6~l-1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034600000,\"endedAt\":1789034600500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-5~u-5\",\"title\":\"\",\"startedAt\":1789034580000,\"endedAt\":1789034581000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":5,\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":\"02\",\"tools\":0,\"errors\":\"0x0\"},{\"id\":\"row~2026-09-10T10%3A02%3A00.000Z%7Ct-4%7Cb-1\",\"title\":\"word word word word word word word word word word word word word word word word word word word word word word word word word word word word…\",\"source\":\"person\",\"startedAt\":1789034520000,\"endedAt\":1789034520000,\"running\":false,\"timed\":false,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":0,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-3~u-4\",\"title\":\"Nightly digest\",\"source\":\"routine\",\"startedAt\":1789034460000,\"endedAt\":1789034461000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.03,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-1~u-1\",\"title\":\"Launch the new pricing page\",\"source\":\"owner\",\"startedAt\":1788217200000,\"endedAt\":1789034409000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"},{\"id\":\"b-2\",\"name\":\"Researcher\"}],\"usageStatus\":\"partial\",\"durationMs\":817209000,\"costUsd\":0.036000000000000004,\"tokens\":1880,\"input\":1550,\"cachedInput\":\"03007000\",\"output\":330,\"steps\":5,\"tools\":7,\"errors\":2}]}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&offset=1&limit=3",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-09-01T00:00:00.000Z\",\"to\":\"2026-09-30T23:59:59.999Z\",\"totals\":{\"durationMs\":902622500,\"costUsd\":0.08600000000000001,\"tokens\":3680,\"input\":3050,\"cachedInput\":\"003007000\",\"output\":630,\"steps\":\"1302115\",\"tools\":7,\"errors\":\"00x0002\"},\"roots\":[{\"id\":\"t-14~u-14\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035351000,\"endedAt\":1789035351000,\"running\":false,\"timed\":false,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":0,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-13~u-13\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035300000,\"endedAt\":1789035303000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"b-1\"}],\"usageStatus\":\"partial\",\"durationMs\":3000,\"costUsd\":null,\"tokens\":240,\"input\":200,\"cachedInput\":0,\"output\":40,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-12~u-12\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035200000,\"endedAt\":1789035201000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0}],\"next\":4}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&offset=1000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-09-01T00:00:00.000Z\",\"to\":\"2026-09-30T23:59:59.999Z\",\"totals\":{\"durationMs\":902622500,\"costUsd\":0.08600000000000001,\"tokens\":3680,\"input\":3050,\"cachedInput\":\"003007000\",\"output\":630,\"steps\":\"1302115\",\"tools\":7,\"errors\":\"00x0002\"},\"roots\":[]}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&limit=100",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-09-01T00:00:00.000Z\",\"to\":\"2026-09-30T23:59:59.999Z\",\"totals\":{\"durationMs\":902622500,\"costUsd\":0.08600000000000001,\"tokens\":3680,\"input\":3050,\"cachedInput\":\"003007000\",\"output\":630,\"steps\":\"1302115\",\"tools\":7,\"errors\":\"00x0002\"},\"roots\":[{\"id\":\"t-17~u-17\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035400000,\"endedAt\":1789120800000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":85400000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-14~u-14\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035351000,\"endedAt\":1789035351000,\"running\":false,\"timed\":false,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":0,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-13~u-13\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035300000,\"endedAt\":1789035303000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"b-1\"}],\"usageStatus\":\"partial\",\"durationMs\":3000,\"costUsd\":null,\"tokens\":240,\"input\":200,\"cachedInput\":0,\"output\":40,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-12~u-12\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035200000,\"endedAt\":1789035201000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-9~u-9\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035100000,\"endedAt\":1789035103000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":3000,\"costUsd\":0.009,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":3,\"tools\":0,\"errors\":0},{\"id\":\"t-8~u-8\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035000000,\"endedAt\":1789035001000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t%205%2F%C3%A9~u~1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034900000,\"endedAt\":1789034901000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-hidden~u-6\",\"title\":\"\",\"source\":{},\"startedAt\":1789034700000,\"endedAt\":1789034701000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-7~s-1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034650000,\"endedAt\":1789034650500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-6~l-2\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034601000,\"endedAt\":1789034601500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-6~l-1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034600000,\"endedAt\":1789034600500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-5~u-5\",\"title\":\"\",\"startedAt\":1789034580000,\"endedAt\":1789034581000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":5,\"durationMs\":1000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":\"02\",\"tools\":0,\"errors\":\"0x0\"},{\"id\":\"row~2026-09-10T10%3A02%3A00.000Z%7Ct-4%7Cb-1\",\"title\":\"word word word word word word word word word word word word word word word word word word word word word word word word word word word word…\",\"source\":\"person\",\"startedAt\":1789034520000,\"endedAt\":1789034520000,\"running\":false,\"timed\":false,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":0,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-3~u-4\",\"title\":\"Nightly digest\",\"source\":\"routine\",\"startedAt\":1789034460000,\"endedAt\":1789034461000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1000,\"costUsd\":0.03,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},{\"id\":\"t-1~u-1\",\"title\":\"Launch the new pricing page\",\"source\":\"owner\",\"startedAt\":1788217200000,\"endedAt\":1789034409000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"},{\"id\":\"b-2\",\"name\":\"Researcher\"}],\"usageStatus\":\"partial\",\"durationMs\":817209000,\"costUsd\":0.036000000000000004,\"tokens\":1880,\"input\":1550,\"cachedInput\":\"03007000\",\"output\":330,\"steps\":5,\"tools\":7,\"errors\":2}]}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-08-01&to=2026-08-31",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-08-31T23:59:59.999Z\",\"totals\":{\"durationMs\":1800000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},\"roots\":[{\"id\":\"t-15~u-15\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1788217200000,\"endedAt\":1788219000000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":1800000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0}]}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&offset=1.5",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"offset must be a whole number and limit 1 to 100\"}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&offset=-1",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"offset must be a whole number and limit 1 to 100\"}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&offset=10000001",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"offset must be a whole number and limit 1 to 100\"}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&limit=0",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"offset must be a whole number and limit 1 to 100\"}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&limit=101",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"offset must be a whole number and limit 1 to 100\"}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-09-01&to=2026-09-30&limit=%EF%BC%91",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"offset must be a whole number and limit 1 to 100\"}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-02-31",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1~u-1?at=1789034400000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"t-1~u-1\",\"title\":\"Launch the new pricing page\",\"source\":\"owner\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"},{\"id\":\"b-2\",\"name\":\"Researcher\"}],\"usageStatus\":\"partial\",\"durationMs\":9000,\"costUsd\":0.035,\"tokens\":1760,\"input\":1450,\"cachedInput\":\"0300700\",\"output\":310,\"steps\":4,\"tools\":7,\"errors\":2},\"turns\":[{\"kind\":\"turn\",\"id\":\"t-1:u-1\",\"threadId\":\"t-1\",\"turnId\":\"u-1\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.025,\"costSource\":\"reported\",\"tokens\":{\"input\":1050,\"cachedInput\":\"3007\",\"output\":210,\"cacheWrite\":50,\"reasoning\":20},\"usageStatus\":\"complete\",\"contextTokens\":5000,\"contextWindow\":200000,\"children\":[{\"kind\":\"step\",\"id\":\"s-1\",\"startedAt\":1789034400000,\"endedAt\":1789034401500,\"tokens\":{\"input\":600,\"cachedInput\":200,\"output\":100},\"contextTokens\":3000,\"contextWindow\":200000,\"costUsd\":0.013294797687861272},{\"kind\":\"turn\",\"id\":\"t-2:u-2\",\"threadId\":\"t-2\",\"turnId\":\"u-2\",\"botId\":\"b-2\",\"botName\":\"Researcher\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034401000,\"endedAt\":1789034404000,\"timed\":true,\"status\":\"error\",\"reason\":\"timeout\",\"costUsd\":0.01,\"costSource\":\"estimated\",\"tokens\":{\"input\":400,\"cachedInput\":0,\"output\":100},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"step\",\"id\":\"c-1\",\"startedAt\":1789034401000,\"endedAt\":1789034401100,\"costUsd\":0.006666666666666667},{\"kind\":\"group\",\"id\":\"group:c-2\",\"icon\":\"bots\",\"name\":\"list_bots\",\"count\":3,\"errors\":0,\"startedAt\":1789034401200,\"running\":true,\"children\":[{\"kind\":\"tool\",\"id\":\"c-2\",\"name\":\"list_bots\",\"icon\":\"bots\",\"startedAt\":1789034401200,\"endedAt\":1789034401300,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"step\",\"id\":\"c-3\",\"startedAt\":1789034401350,\"endedAt\":1789034401400,\"costUsd\":0.0033333333333333335},{\"kind\":\"tool\",\"id\":\"c-4\",\"name\":\"list_rooms\",\"icon\":\"bots\",\"startedAt\":1789034401500,\"endedAt\":1789034401600,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"c-5\",\"name\":\"list_room_targets\",\"icon\":\"bots\",\"startedAt\":1789034401700,\"endedAt\":1789034401800,\"status\":\"ok\",\"timedBy\":\"omb\",\"running\":true}]},{\"kind\":\"turn\",\"id\":\"t-hidden:u-3\",\"threadId\":\"t-hidden\",\"turnId\":\"u-3\",\"botId\":\"b-2\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"timed\":true,\"status\":\"ok\",\"costUsd\":null,\"costSource\":\"reported\",\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0},\"usageStatus\":\"unavailable\",\"children\":[{\"kind\":\"step\",\"id\":\"t-hidden:u-3:step\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0}},{\"kind\":\"tool\",\"id\":\"g-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034402500,\"endedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]},{\"kind\":\"group\",\"id\":\"group:k-1\",\"icon\":\"terminal\",\"name\":\"bash\",\"count\":3,\"errors\":1,\"startedAt\":1789034401600,\"endedAt\":1789034402000,\"children\":[{\"kind\":\"tool\",\"id\":\"k-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"detail\":\"ls -la\",\"startedAt\":1789034401600,\"endedAt\":1789034401750,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-2\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034401800,\"endedAt\":1789034401900,\"status\":\"error\",\"error\":\"exit 1\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-3\",\"name\":\"Bash\",\"icon\":\"terminal\",\"startedAt\":1789034402000,\"status\":\"ok\",\"timedBy\":\"engine\"}]},{\"kind\":\"step\",\"id\":\"s-2\",\"startedAt\":1789034402100,\"endedAt\":1789034404500,\"tokens\":{\"input\":400,\"cachedInput\":100,\"output\":100},\"costUsd\":0.011705202312138728},{\"kind\":\"tool\",\"id\":\"k-4\",\"name\":\"mcp__github__create_issue\",\"icon\":\"mcp\",\"server\":\"github\",\"startedAt\":1789034402200,\"endedAt\":1789034402300,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-5\",\"name\":\"WebSearch\",\"icon\":\"search\",\"startedAt\":1789034402400,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"k-6\",\"name\":\"GMAIL_SEND_EMAIL\",\"icon\":\"app\",\"app\":\"gmail\",\"startedAt\":1789034402500,\"endedAt\":null,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-7\",\"name\":\"mcp__composio__X\",\"icon\":\"app\",\"startedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-8\",\"name\":\"mcp__constructor__x\",\"startedAt\":1789034402700,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-9\",\"name\":\"mcp__toString__y\",\"startedAt\":1789034402800,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-11\",\"name\":\"grep\",\"icon\":\"files\",\"startedAt\":1789034402850,\"endedAt\":1789034402860,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-12\",\"name\":\"glob\",\"icon\":\"files\",\"startedAt\":1789034402870,\"endedAt\":1789034402880,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-2~u-2?at=1789034400000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"t-1~u-1\",\"title\":\"Launch the new pricing page\",\"source\":\"owner\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"},{\"id\":\"b-2\",\"name\":\"Researcher\"}],\"usageStatus\":\"partial\",\"durationMs\":9000,\"costUsd\":0.035,\"tokens\":1760,\"input\":1450,\"cachedInput\":\"0300700\",\"output\":310,\"steps\":4,\"tools\":7,\"errors\":2},\"turns\":[{\"kind\":\"turn\",\"id\":\"t-1:u-1\",\"threadId\":\"t-1\",\"turnId\":\"u-1\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.025,\"costSource\":\"reported\",\"tokens\":{\"input\":1050,\"cachedInput\":\"3007\",\"output\":210,\"cacheWrite\":50,\"reasoning\":20},\"usageStatus\":\"complete\",\"contextTokens\":5000,\"contextWindow\":200000,\"children\":[{\"kind\":\"step\",\"id\":\"s-1\",\"startedAt\":1789034400000,\"endedAt\":1789034401500,\"tokens\":{\"input\":600,\"cachedInput\":200,\"output\":100},\"contextTokens\":3000,\"contextWindow\":200000,\"costUsd\":0.013294797687861272},{\"kind\":\"turn\",\"id\":\"t-2:u-2\",\"threadId\":\"t-2\",\"turnId\":\"u-2\",\"botId\":\"b-2\",\"botName\":\"Researcher\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034401000,\"endedAt\":1789034404000,\"timed\":true,\"status\":\"error\",\"reason\":\"timeout\",\"costUsd\":0.01,\"costSource\":\"estimated\",\"tokens\":{\"input\":400,\"cachedInput\":0,\"output\":100},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"step\",\"id\":\"c-1\",\"startedAt\":1789034401000,\"endedAt\":1789034401100,\"costUsd\":0.006666666666666667},{\"kind\":\"group\",\"id\":\"group:c-2\",\"icon\":\"bots\",\"name\":\"list_bots\",\"count\":3,\"errors\":0,\"startedAt\":1789034401200,\"running\":true,\"children\":[{\"kind\":\"tool\",\"id\":\"c-2\",\"name\":\"list_bots\",\"icon\":\"bots\",\"startedAt\":1789034401200,\"endedAt\":1789034401300,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"step\",\"id\":\"c-3\",\"startedAt\":1789034401350,\"endedAt\":1789034401400,\"costUsd\":0.0033333333333333335},{\"kind\":\"tool\",\"id\":\"c-4\",\"name\":\"list_rooms\",\"icon\":\"bots\",\"startedAt\":1789034401500,\"endedAt\":1789034401600,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"c-5\",\"name\":\"list_room_targets\",\"icon\":\"bots\",\"startedAt\":1789034401700,\"endedAt\":1789034401800,\"status\":\"ok\",\"timedBy\":\"omb\",\"running\":true}]},{\"kind\":\"turn\",\"id\":\"t-hidden:u-3\",\"threadId\":\"t-hidden\",\"turnId\":\"u-3\",\"botId\":\"b-2\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"timed\":true,\"status\":\"ok\",\"costUsd\":null,\"costSource\":\"reported\",\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0},\"usageStatus\":\"unavailable\",\"children\":[{\"kind\":\"step\",\"id\":\"t-hidden:u-3:step\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0}},{\"kind\":\"tool\",\"id\":\"g-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034402500,\"endedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]},{\"kind\":\"group\",\"id\":\"group:k-1\",\"icon\":\"terminal\",\"name\":\"bash\",\"count\":3,\"errors\":1,\"startedAt\":1789034401600,\"endedAt\":1789034402000,\"children\":[{\"kind\":\"tool\",\"id\":\"k-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"detail\":\"ls -la\",\"startedAt\":1789034401600,\"endedAt\":1789034401750,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-2\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034401800,\"endedAt\":1789034401900,\"status\":\"error\",\"error\":\"exit 1\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-3\",\"name\":\"Bash\",\"icon\":\"terminal\",\"startedAt\":1789034402000,\"status\":\"ok\",\"timedBy\":\"engine\"}]},{\"kind\":\"step\",\"id\":\"s-2\",\"startedAt\":1789034402100,\"endedAt\":1789034404500,\"tokens\":{\"input\":400,\"cachedInput\":100,\"output\":100},\"costUsd\":0.011705202312138728},{\"kind\":\"tool\",\"id\":\"k-4\",\"name\":\"mcp__github__create_issue\",\"icon\":\"mcp\",\"server\":\"github\",\"startedAt\":1789034402200,\"endedAt\":1789034402300,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-5\",\"name\":\"WebSearch\",\"icon\":\"search\",\"startedAt\":1789034402400,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"k-6\",\"name\":\"GMAIL_SEND_EMAIL\",\"icon\":\"app\",\"app\":\"gmail\",\"startedAt\":1789034402500,\"endedAt\":null,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-7\",\"name\":\"mcp__composio__X\",\"icon\":\"app\",\"startedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-8\",\"name\":\"mcp__constructor__x\",\"startedAt\":1789034402700,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-9\",\"name\":\"mcp__toString__y\",\"startedAt\":1789034402800,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-11\",\"name\":\"grep\",\"icon\":\"files\",\"startedAt\":1789034402850,\"endedAt\":1789034402860,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-12\",\"name\":\"glob\",\"icon\":\"files\",\"startedAt\":1789034402870,\"endedAt\":1789034402880,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1%7Eu-1?at=1789034400000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"t-1~u-1\",\"title\":\"Launch the new pricing page\",\"source\":\"owner\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"},{\"id\":\"b-2\",\"name\":\"Researcher\"}],\"usageStatus\":\"partial\",\"durationMs\":9000,\"costUsd\":0.035,\"tokens\":1760,\"input\":1450,\"cachedInput\":\"0300700\",\"output\":310,\"steps\":4,\"tools\":7,\"errors\":2},\"turns\":[{\"kind\":\"turn\",\"id\":\"t-1:u-1\",\"threadId\":\"t-1\",\"turnId\":\"u-1\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.025,\"costSource\":\"reported\",\"tokens\":{\"input\":1050,\"cachedInput\":\"3007\",\"output\":210,\"cacheWrite\":50,\"reasoning\":20},\"usageStatus\":\"complete\",\"contextTokens\":5000,\"contextWindow\":200000,\"children\":[{\"kind\":\"step\",\"id\":\"s-1\",\"startedAt\":1789034400000,\"endedAt\":1789034401500,\"tokens\":{\"input\":600,\"cachedInput\":200,\"output\":100},\"contextTokens\":3000,\"contextWindow\":200000,\"costUsd\":0.013294797687861272},{\"kind\":\"turn\",\"id\":\"t-2:u-2\",\"threadId\":\"t-2\",\"turnId\":\"u-2\",\"botId\":\"b-2\",\"botName\":\"Researcher\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034401000,\"endedAt\":1789034404000,\"timed\":true,\"status\":\"error\",\"reason\":\"timeout\",\"costUsd\":0.01,\"costSource\":\"estimated\",\"tokens\":{\"input\":400,\"cachedInput\":0,\"output\":100},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"step\",\"id\":\"c-1\",\"startedAt\":1789034401000,\"endedAt\":1789034401100,\"costUsd\":0.006666666666666667},{\"kind\":\"group\",\"id\":\"group:c-2\",\"icon\":\"bots\",\"name\":\"list_bots\",\"count\":3,\"errors\":0,\"startedAt\":1789034401200,\"running\":true,\"children\":[{\"kind\":\"tool\",\"id\":\"c-2\",\"name\":\"list_bots\",\"icon\":\"bots\",\"startedAt\":1789034401200,\"endedAt\":1789034401300,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"step\",\"id\":\"c-3\",\"startedAt\":1789034401350,\"endedAt\":1789034401400,\"costUsd\":0.0033333333333333335},{\"kind\":\"tool\",\"id\":\"c-4\",\"name\":\"list_rooms\",\"icon\":\"bots\",\"startedAt\":1789034401500,\"endedAt\":1789034401600,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"c-5\",\"name\":\"list_room_targets\",\"icon\":\"bots\",\"startedAt\":1789034401700,\"endedAt\":1789034401800,\"status\":\"ok\",\"timedBy\":\"omb\",\"running\":true}]},{\"kind\":\"turn\",\"id\":\"t-hidden:u-3\",\"threadId\":\"t-hidden\",\"turnId\":\"u-3\",\"botId\":\"b-2\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"timed\":true,\"status\":\"ok\",\"costUsd\":null,\"costSource\":\"reported\",\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0},\"usageStatus\":\"unavailable\",\"children\":[{\"kind\":\"step\",\"id\":\"t-hidden:u-3:step\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0}},{\"kind\":\"tool\",\"id\":\"g-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034402500,\"endedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]},{\"kind\":\"group\",\"id\":\"group:k-1\",\"icon\":\"terminal\",\"name\":\"bash\",\"count\":3,\"errors\":1,\"startedAt\":1789034401600,\"endedAt\":1789034402000,\"children\":[{\"kind\":\"tool\",\"id\":\"k-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"detail\":\"ls -la\",\"startedAt\":1789034401600,\"endedAt\":1789034401750,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-2\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034401800,\"endedAt\":1789034401900,\"status\":\"error\",\"error\":\"exit 1\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-3\",\"name\":\"Bash\",\"icon\":\"terminal\",\"startedAt\":1789034402000,\"status\":\"ok\",\"timedBy\":\"engine\"}]},{\"kind\":\"step\",\"id\":\"s-2\",\"startedAt\":1789034402100,\"endedAt\":1789034404500,\"tokens\":{\"input\":400,\"cachedInput\":100,\"output\":100},\"costUsd\":0.011705202312138728},{\"kind\":\"tool\",\"id\":\"k-4\",\"name\":\"mcp__github__create_issue\",\"icon\":\"mcp\",\"server\":\"github\",\"startedAt\":1789034402200,\"endedAt\":1789034402300,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-5\",\"name\":\"WebSearch\",\"icon\":\"search\",\"startedAt\":1789034402400,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"k-6\",\"name\":\"GMAIL_SEND_EMAIL\",\"icon\":\"app\",\"app\":\"gmail\",\"startedAt\":1789034402500,\"endedAt\":null,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-7\",\"name\":\"mcp__composio__X\",\"icon\":\"app\",\"startedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-8\",\"name\":\"mcp__constructor__x\",\"startedAt\":1789034402700,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-9\",\"name\":\"mcp__toString__y\",\"startedAt\":1789034402800,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-11\",\"name\":\"grep\",\"icon\":\"files\",\"startedAt\":1789034402850,\"endedAt\":1789034402860,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-12\",\"name\":\"glob\",\"icon\":\"files\",\"startedAt\":1789034402870,\"endedAt\":1789034402880,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-9~u-9?at=1789035100000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"t-9~u-9\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789035100000,\"endedAt\":1789035103000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":3000,\"costUsd\":0.009,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":3,\"tools\":0,\"errors\":0},\"turns\":[{\"kind\":\"turn\",\"id\":\"t-9:u-9\",\"threadId\":\"t-9\",\"turnId\":\"u-9\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789035100000,\"endedAt\":1789035103000,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.009,\"costSource\":\"reported\",\"tokens\":{\"input\":100,\"cachedInput\":0,\"output\":20},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"tool\",\"id\":\"d-7\",\"name\":\"read_file\",\"icon\":\"files\",\"startedAt\":1789035099999,\"endedAt\":\"later\",\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"step\",\"id\":\"d-6\",\"startedAt\":1789035100000,\"endedAt\":1789035102000,\"costUsd\":0.005141388174807198},{\"kind\":\"step\",\"id\":\"d-4\",\"startedAt\":1789035100000,\"tokens\":\"abc\",\"costUsd\":0.000002570694087403599},{\"kind\":\"step\",\"id\":\"d-2\",\"startedAt\":1789035100000,\"endedAt\":1789035100500,\"tokens\":{\"input\":\"20\",\"output\":2},\"costUsd\":0.0012853470437017994},{\"kind\":\"step\",\"id\":\"d-1\",\"startedAt\":1789035100000,\"endedAt\":1789035101000,\"tokens\":{\"input\":10,\"cachedInput\":0,\"output\":1},\"costUsd\":0.002570694087403599},{\"kind\":\"tool\",\"id\":\"d-3\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789035100000,\"endedAt\":1789035100100,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"d-5\",\"name\":\"read_file\",\"icon\":\"files\",\"startedAt\":1789035100000,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-6~l-1?at=1789034600000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"t-6~l-1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1789034600000,\"endedAt\":1789034600500,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":500,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},\"turns\":[{\"kind\":\"turn\",\"id\":\"t-6:l-1\",\"threadId\":\"t-6\",\"turnId\":\"l-1\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034600000,\"endedAt\":1789034600500,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.001,\"costSource\":\"reported\",\"tokens\":{\"input\":100,\"cachedInput\":0,\"output\":20},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"step\",\"id\":\"t-6:l-1:step\",\"startedAt\":1789034600000,\"endedAt\":1789034600500,\"tokens\":{\"input\":100,\"cachedInput\":0,\"output\":20},\"costUsd\":0.001}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces?from=2026-07-01&to=2026-07-31",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"Provided value cannot be bound to SQLite parameter 1.\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/42~o-1?at=1783850340000",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"42~o-1\",\"title\":\"\",\"source\":\"owner\",\"startedAt\":1783850340000,\"endedAt\":1783850400000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"}],\"usageStatus\":\"partial\",\"durationMs\":60000,\"costUsd\":0.001,\"tokens\":120,\"input\":100,\"cachedInput\":0,\"output\":20,\"steps\":1,\"tools\":0,\"errors\":0},\"turns\":[{\"kind\":\"turn\",\"id\":\"42:o-1\",\"threadId\":42,\"turnId\":\"o-1\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1783850340000,\"endedAt\":1783850400000,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.001,\"costSource\":\"reported\",\"tokens\":{\"input\":100,\"cachedInput\":0,\"output\":20},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"step\",\"id\":\"42:o-1:step\",\"startedAt\":1783850340000,\"endedAt\":1783850400000,\"tokens\":{\"input\":100,\"cachedInput\":0,\"output\":20},\"costUsd\":0.001}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1~u-1?at=1789034400000&at=1",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"root\":{\"id\":\"t-1~u-1\",\"title\":\"Launch the new pricing page\",\"source\":\"owner\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"running\":false,\"timed\":true,\"bots\":[{\"id\":\"b-1\",\"name\":\"Ada\"},{\"id\":\"b-2\",\"name\":\"Researcher\"}],\"usageStatus\":\"partial\",\"durationMs\":9000,\"costUsd\":0.035,\"tokens\":1760,\"input\":1450,\"cachedInput\":\"0300700\",\"output\":310,\"steps\":4,\"tools\":7,\"errors\":2},\"turns\":[{\"kind\":\"turn\",\"id\":\"t-1:u-1\",\"threadId\":\"t-1\",\"turnId\":\"u-1\",\"botId\":\"b-1\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034400000,\"endedAt\":1789034409000,\"timed\":true,\"status\":\"ok\",\"costUsd\":0.025,\"costSource\":\"reported\",\"tokens\":{\"input\":1050,\"cachedInput\":\"3007\",\"output\":210,\"cacheWrite\":50,\"reasoning\":20},\"usageStatus\":\"complete\",\"contextTokens\":5000,\"contextWindow\":200000,\"children\":[{\"kind\":\"step\",\"id\":\"s-1\",\"startedAt\":1789034400000,\"endedAt\":1789034401500,\"tokens\":{\"input\":600,\"cachedInput\":200,\"output\":100},\"contextTokens\":3000,\"contextWindow\":200000,\"costUsd\":0.013294797687861272},{\"kind\":\"turn\",\"id\":\"t-2:u-2\",\"threadId\":\"t-2\",\"turnId\":\"u-2\",\"botId\":\"b-2\",\"botName\":\"Researcher\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034401000,\"endedAt\":1789034404000,\"timed\":true,\"status\":\"error\",\"reason\":\"timeout\",\"costUsd\":0.01,\"costSource\":\"estimated\",\"tokens\":{\"input\":400,\"cachedInput\":0,\"output\":100},\"usageStatus\":\"partial\",\"children\":[{\"kind\":\"step\",\"id\":\"c-1\",\"startedAt\":1789034401000,\"endedAt\":1789034401100,\"costUsd\":0.006666666666666667},{\"kind\":\"group\",\"id\":\"group:c-2\",\"icon\":\"bots\",\"name\":\"list_bots\",\"count\":3,\"errors\":0,\"startedAt\":1789034401200,\"running\":true,\"children\":[{\"kind\":\"tool\",\"id\":\"c-2\",\"name\":\"list_bots\",\"icon\":\"bots\",\"startedAt\":1789034401200,\"endedAt\":1789034401300,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"step\",\"id\":\"c-3\",\"startedAt\":1789034401350,\"endedAt\":1789034401400,\"costUsd\":0.0033333333333333335},{\"kind\":\"tool\",\"id\":\"c-4\",\"name\":\"list_rooms\",\"icon\":\"bots\",\"startedAt\":1789034401500,\"endedAt\":1789034401600,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"c-5\",\"name\":\"list_room_targets\",\"icon\":\"bots\",\"startedAt\":1789034401700,\"endedAt\":1789034401800,\"status\":\"ok\",\"timedBy\":\"omb\",\"running\":true}]},{\"kind\":\"turn\",\"id\":\"t-hidden:u-3\",\"threadId\":\"t-hidden\",\"turnId\":\"u-3\",\"botId\":\"b-2\",\"botName\":\"Ada\",\"model\":\"m-1\",\"driverKind\":\"claudeAgent\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"timed\":true,\"status\":\"ok\",\"costUsd\":null,\"costSource\":\"reported\",\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0},\"usageStatus\":\"unavailable\",\"children\":[{\"kind\":\"step\",\"id\":\"t-hidden:u-3:step\",\"startedAt\":1789034402000,\"endedAt\":1789034403000,\"tokens\":{\"input\":0,\"cachedInput\":0,\"output\":0}},{\"kind\":\"tool\",\"id\":\"g-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034402500,\"endedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]},{\"kind\":\"group\",\"id\":\"group:k-1\",\"icon\":\"terminal\",\"name\":\"bash\",\"count\":3,\"errors\":1,\"startedAt\":1789034401600,\"endedAt\":1789034402000,\"children\":[{\"kind\":\"tool\",\"id\":\"k-1\",\"name\":\"bash\",\"icon\":\"terminal\",\"detail\":\"ls -la\",\"startedAt\":1789034401600,\"endedAt\":1789034401750,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-2\",\"name\":\"bash\",\"icon\":\"terminal\",\"startedAt\":1789034401800,\"endedAt\":1789034401900,\"status\":\"error\",\"error\":\"exit 1\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-3\",\"name\":\"Bash\",\"icon\":\"terminal\",\"startedAt\":1789034402000,\"status\":\"ok\",\"timedBy\":\"engine\"}]},{\"kind\":\"step\",\"id\":\"s-2\",\"startedAt\":1789034402100,\"endedAt\":1789034404500,\"tokens\":{\"input\":400,\"cachedInput\":100,\"output\":100},\"costUsd\":0.011705202312138728},{\"kind\":\"tool\",\"id\":\"k-4\",\"name\":\"mcp__github__create_issue\",\"icon\":\"mcp\",\"server\":\"github\",\"startedAt\":1789034402200,\"endedAt\":1789034402300,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-5\",\"name\":\"WebSearch\",\"icon\":\"search\",\"startedAt\":1789034402400,\"status\":\"ok\",\"timedBy\":\"omb\"},{\"kind\":\"tool\",\"id\":\"k-6\",\"name\":\"GMAIL_SEND_EMAIL\",\"icon\":\"app\",\"app\":\"gmail\",\"startedAt\":1789034402500,\"endedAt\":null,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-7\",\"name\":\"mcp__composio__X\",\"icon\":\"app\",\"startedAt\":1789034402600,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-8\",\"name\":\"mcp__constructor__x\",\"startedAt\":1789034402700,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-9\",\"name\":\"mcp__toString__y\",\"startedAt\":1789034402800,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-11\",\"name\":\"grep\",\"icon\":\"files\",\"startedAt\":1789034402850,\"endedAt\":1789034402860,\"status\":\"ok\",\"timedBy\":\"engine\"},{\"kind\":\"tool\",\"id\":\"k-12\",\"name\":\"glob\",\"icon\":\"files\",\"startedAt\":1789034402870,\"endedAt\":1789034402880,\"status\":\"ok\",\"timedBy\":\"engine\"}]}]}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1~u-1?at=123",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"at must be a time in milliseconds\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1~u-1?at=abc",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"at must be a time in milliseconds\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1~u-1?at=123456789012345",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"at must be a time in milliseconds\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-1~u-1",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"no such trace\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/nobody~nothing?at=1789034400000",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"no such trace\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/%E0%A4%A",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"not a trace id\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/%25E0%25A4%25A",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"URI malformed\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-8~u-8?at=1789035000000",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"name.replace is not a function\"}"
+  },
+  {
+    "request": "GET /api/usage/traces/t-17~u-17?at=1789035400000",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"EISDIR: illegal operation on a directory, read\"}"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "title": "Staff Training Schedule",
+  "header": "Staff Training Schedule — Q1 2027",
+  "footer": "Human Resources",
+  "blocks": [
+    {"type": "heading", "level": 1, "text": "Staff Training Schedule"},
+    {"type": "paragraph", "text": "This schedule lists the training sessions planned for the first quarter of 2027. Each session lasts **two hours** unless stated otherwise."},
+    {"type": "callout", "tone": "info", "text": "Registration is open until 20 December 2026 through the internal sign-up form."},
+    {"type": "heading", "level": 2, "text": "Planned sessions"},
+    {
+      "type": "table",
+      "columns": ["Date", "Session", "Trainer", "Hours", "Room"],
+      "rows": [
+        ["2027-01-10", "Using the booking system", "Reception supervisor", 2, "A1"],
+        ["2027-01-24", "Visitor service and communication", "External trainer", 3, "A2"],
+        ["2027-02-07", "Safety and emergency evacuation", "Safety officer", 2, "B1"],
+        ["2027-02-21", "Excel basics for reports", "IT team", 2, "Lab"],
+        ["2027-03-14", "Data protection and passwords", "IT team", 1.5, "A1"]
+      ],
+      "align": ["start", "start", "start", "end", "center"]
+    },
+    {"type": "image", "path": "training-hours.png", "caption": "Planned training hours per month", "width_cm": 12},
+    {"type": "heading", "level": 2, "text": "What participants need to do"},
+    {"type": "bullets", "items": [
+      "Arrive ten minutes before the session starts.",
+      "Bring a laptop to the Excel session.",
+      "Fill in the feedback form after each session."
+    ]},
+    {"type": "heading", "level": 2, "text": "How to register"},
+    {"type": "numbered", "items": [
+      "Choose your sessions with your line manager.",
+      "Fill in the internal sign-up form.",
+      "Wait for the confirmation message from Human Resources."
+    ]},
+    {"type": "callout", "tone": "warning", "text": "The **safety and evacuation** session is mandatory for all staff."},
+    {"type": "page_break"},
+    {"type": "heading", "level": 3, "text": "Note in Arabic"},
+    {"type": "paragraph", "text": "تُقدَّم الدورات باللغتين العربية والإنجليزية، وتُرسل الشرائح باللغتين بعد كل دورة."}
+  ]
+}

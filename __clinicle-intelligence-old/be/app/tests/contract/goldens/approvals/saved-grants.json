@@ -1,0 +1,298 @@
+{
+  "first": {
+    "rows": [
+      {
+        "role": "user",
+        "kind": "text"
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-saved\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-saved\"\n      }\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "card": {
+          "allowSession": true,
+          "answered": "allow",
+          "answeredBy": {
+            "kind": "loopback"
+          },
+          "commandAllowlist": {
+            "command": "npm run synthetic-saved",
+            "cwd": "<data>/task-workspaces/<bot>/<thread>",
+            "providerInstanceId": "claude"
+          },
+          "dismissed": false,
+          "options": [
+            "Allow",
+            "Deny"
+          ],
+          "requestId": "<id:3>",
+          "requestType": "permission",
+          "subtitle": "npm run synthetic-saved",
+          "title": "Approval needed",
+          "tool": "Bash"
+        },
+        "kind": "options",
+        "role": "bot"
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"mcp__tracker__get_issue\",\n  \"input\": {\n    \"id\": \"SYN-1\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"id\": \"SYN-1\"\n      }\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "card": {
+          "allowKey": "provider-tool:claude:tracker:get_issue:e49b00bf48cb4d25",
+          "allowSession": true,
+          "answered": "allow",
+          "answeredBy": {
+            "kind": "loopback"
+          },
+          "dismissed": false,
+          "options": [
+            "Allow",
+            "Deny"
+          ],
+          "requestId": "<id:4>",
+          "requestType": "permission",
+          "subtitle": "{\"id\":\"SYN-1\"}",
+          "title": "Approval needed",
+          "tool": "mcp__tracker__get_issue"
+        },
+        "kind": "options",
+        "role": "bot"
+      },
+      {
+        "role": "bot",
+        "kind": "text"
+      },
+      {
+        "kind": "digest",
+        "role": "bot"
+      }
+    ],
+    "waited": [
+      {
+        "card": "Approval needed",
+        "activity": {
+          "bot": "waiting-on-you",
+          "conversation": "waiting-on-you"
+        }
+      },
+      {
+        "card": "Approval needed",
+        "activity": {
+          "bot": "waiting-on-you",
+          "conversation": "waiting-on-you"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "card-shown",
+        "requestId": "<id:3>",
+        "source": "no-grant",
+        "summary": "npm run synthetic-saved",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "actor": {
+          "kind": "loopback"
+        },
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "user-approved",
+        "requestId": "<id:3>",
+        "source": "user",
+        "summary": "npm run synthetic-saved",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "card-shown",
+        "requestId": "<id:4>",
+        "source": "no-grant",
+        "summary": "{\"id\":\"SYN-1\"}",
+        "threadId": "<thread>",
+        "tool": "mcp__tracker__get_issue"
+      },
+      {
+        "actor": {
+          "kind": "loopback"
+        },
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "user-approved",
+        "requestId": "<id:4>",
+        "source": "user",
+        "summary": "{\"id\":\"SYN-1\"}",
+        "threadId": "<thread>",
+        "tool": "mcp__tracker__get_issue"
+      }
+    ]
+  },
+  "again": {
+    "rows": [
+      {
+        "role": "user",
+        "kind": "text"
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-saved\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"command\": \"npm run synthetic-saved\"\n      }\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "name": "approved Bash (saved command): npm run synthetic-saved",
+          "ok": true
+        }
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"mcp__tracker__get_issue\",\n  \"input\": {\n    \"id\": \"SYN-2\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"id\": \"SYN-2\"\n      }\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "name": "approved mcp__tracker__get_issue (always allowed): {\"id\":\"SYN-2\"}",
+          "ok": true
+        }
+      },
+      {
+        "kind": "activity",
+        "role": "bot",
+        "tool": {
+          "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-saved --other\"\n  }\n}",
+          "name": "approve",
+          "ok": true,
+          "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+          "spoken": "running approve"
+        }
+      },
+      {
+        "card": {
+          "allowSession": true,
+          "answered": "deny",
+          "answeredBy": {
+            "kind": "loopback"
+          },
+          "commandAllowlist": {
+            "command": "npm run synthetic-saved --other",
+            "cwd": "<data>/task-workspaces/<bot>/<thread>",
+            "providerInstanceId": "claude"
+          },
+          "dismissed": false,
+          "options": [
+            "Allow",
+            "Deny"
+          ],
+          "requestId": "<id:3>",
+          "requestType": "permission",
+          "subtitle": "npm run synthetic-saved --other",
+          "title": "Approval needed",
+          "tool": "Bash"
+        },
+        "kind": "options",
+        "role": "bot"
+      },
+      {
+        "role": "bot",
+        "kind": "text"
+      },
+      {
+        "kind": "digest",
+        "role": "bot"
+      }
+    ],
+    "waited": [
+      {
+        "card": "Approval needed",
+        "activity": {
+          "bot": "waiting-on-you",
+          "conversation": "waiting-on-you"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "auto-approved",
+        "requestId": "<id:4>",
+        "source": "command-allowlist",
+        "summary": "npm run synthetic-saved",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "auto-approved",
+        "requestId": "<id:5>",
+        "rule": "provider-tool:claude:tracker:get_issue:e49b00bf48cb4d25",
+        "source": "tool-allowlist",
+        "summary": "{\"id\":\"SYN-2\"}",
+        "threadId": "<thread>",
+        "tool": "mcp__tracker__get_issue"
+      },
+      {
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "card-shown",
+        "requestId": "<id:3>",
+        "source": "no-grant",
+        "summary": "npm run synthetic-saved --other",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      },
+      {
+        "actor": {
+          "kind": "loopback"
+        },
+        "botId": "<bot>",
+        "botName": "Scout",
+        "decision": "user-denied",
+        "requestId": "<id:3>",
+        "source": "user",
+        "summary": "npm run synthetic-saved --other",
+        "threadId": "<thread>",
+        "tool": "Bash"
+      }
+    ]
+  }
+}

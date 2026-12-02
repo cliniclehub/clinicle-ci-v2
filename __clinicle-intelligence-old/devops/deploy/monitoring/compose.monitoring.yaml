@@ -1,0 +1,138 @@
+# Server monitoring (docs/features/monitoring/SPEC.md, step 2): an overlay for compose.yaml or docker-compose.yml.
+#   In .env: COMPOSE_FILE=compose.yaml:monitoring/compose.monitoring.yaml (COMPOSE_PROFILES=gpu for the GPU); see README.md.
+# Paths here are relative to devops/deploy/, the first file's folder. Read monitoring/README.md first.
+#
+# `omb` (where bots run commands) is on `default` and reaches Prometheus only: numbers, with its admin and lifecycle APIs
+# off (their flags are not given). Loki, Alloy, Grafana and the exporters are on `monitoring`, which `omb` does not join
+# and which is internal: no way out, and no way in from another network even where Docker does not keep its networks
+# apart. Nothing is published but Grafana, on 127.0.0.1, with the password .env must set, through `grafana`, a network of
+# its own (an internal network cannot publish a port).
+services:
+  omb:
+    environment:
+      OMB_PROMETHEUS_URL: http://prometheus:9090
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    networks: [default, monitoring]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  # The host's CPU, memory and disks, read from a read-only view of its root; no host network or pid namespace.
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    restart: unless-stopped
+    command:
+      - --path.rootfs=/host
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --collector.disable-defaults
+      - --collector.cpu
+      - --collector.meminfo
+      - --collector.filesystem
+    volumes:
+      - /:/host:ro,rslave
+    networks: [monitoring]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  # Each GPU's load, memory and temperature from nvidia-smi (`--profile gpu`; needs the NVIDIA Container Toolkit).
+  gpu-exporter:
+    profiles: [gpu]
+    image: utkuozdemir/nvidia_gpu_exporter:1.19.0
+    restart: unless-stopped
+    networks: [monitoring]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, utility]
+
+  loki:
+    image: grafana/loki:3.7.11
+    restart: unless-stopped
+    command: [-config.file=/etc/loki/loki.yaml]
+    volumes:
+      - ./monitoring/loki.yaml:/etc/loki/loki.yaml:ro
+      - loki:/loki
+    tmpfs:
+      - /tmp
+    networks: [monitoring]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  # Reads this project's containers' logs through the Docker socket: root-equivalent access to the host (README.md).
+  # Root without capabilities: it opens the socket as its owner, and keeps its state in a volume root owns (/data).
+  alloy:
+    image: grafana/alloy:v1.22.0
+    restart: unless-stopped
+    command:
+      - run
+      - --server.http.listen-addr=127.0.0.1:12345
+      - --storage.path=/data
+      - --disable-reporting
+      - /etc/alloy/config.alloy
+    environment:
+      OMB_COMPOSE_PROJECT: ${COMPOSE_PROJECT_NAME}
+    volumes:
+      - ./monitoring/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy:/data
+    networks: [monitoring]
+    depends_on: [loki]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  # Log search for the server operator only, through an SSH tunnel to 127.0.0.1.
+  grafana:
+    image: grafana/grafana:13.2.7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${OMB_GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${OMB_GRAFANA_PASSWORD:?Set OMB_GRAFANA_PASSWORD in .env (openssl rand -hex 16); Grafana has no default password}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana:/var/lib/grafana
+    networks: [monitoring, grafana]
+    depends_on: [loki]
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+networks:
+  monitoring:
+    internal: true
+  grafana:
+
+volumes:
+  prometheus:
+  loki:
+  alloy:
+  grafana:

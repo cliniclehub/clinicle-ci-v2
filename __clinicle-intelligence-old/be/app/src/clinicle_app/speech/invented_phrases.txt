@@ -1,0 +1,42 @@
+# Text Cohere Transcribe writes on noise, silence, music or laughter instead of speech.
+# Recorded 2026-11-25/26: 104 noise-only clips (silence, hum, fan, clicks, keyboard, beeps, breathing,
+# coughs, music, babble, laughter-like bursts) sent to Cohere in Arabic and English, raw and after the VAD.
+# "= phrase": a chunk that is only listed phrases (each maybe repeated) is dropped.
+# "^ phrase": a chunk that starts with this phrase is dropped (credits followed by any names or URLs).
+# Matching ignores case, punctuation, symbols (a chunk of only ♪ or @@@ is dropped), diacritics,
+# alef/ya/ta marbuta variants and a letter held 3+ times ("آآآآ" = "ا").
+# "~ tag": removed wherever it is in the text, exactly as written (case ignored, runs of it too), and the words around
+# it stay; a one-character tag right before a digit stays ("bed #4"). This is for tags the model writes on unclear
+# audio; a chunk left empty is dropped.
+# Add a phrase only after seeing Cohere write it on audio without that speech; never a phrase a person
+# would dictate on its own ("Thank you." and "Bye." are kept on purpose).
+
+# tags for non-speech
+= ضوضاء
+= فراغ
+= موسيقى
+= موسيقي
+= موسيقي سمسمية
+= تحذير حرق
+= speakerb
+~ #
+~ غير_واضح
+# subtitle, lesson and video credits
+^ التفريغ والتدقيق
+^ موقع الدراسة الجزائري
+^ الفلوق رقم
+= نهاية الدرس
+= thanks for watching
+# fillers and held vowels on laughter or babble
+= ا
+= اه
+= او
+= اوه
+= ah
+= oh
+= uh
+= ha
+= um
+= hmm
+= mm
+= you

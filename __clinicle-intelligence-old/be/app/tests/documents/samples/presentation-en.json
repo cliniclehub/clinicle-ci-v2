@@ -1,0 +1,78 @@
+{
+  "title": "Quarterly operations review Q3 2026",
+  "slides": [
+    {"type": "title", "kicker": "Q3 2026", "title": "Quarterly operations review", "subtitle": "Appointments, waiting times, staffing and the plan for Q4", "date": "October 2026", "author": "Clinic operations team", "notes": "Welcome everyone; the review takes about twenty minutes."},
+    {"type": "agenda", "title": "Agenda", "items": ["The quarter in numbers", "Milestones", "How we cut waiting time", "Department results", "What went well, what to improve", "Focus areas for Q4"]},
+    {"type": "section", "title": "The quarter in numbers", "subtitle": "Demand, waiting times and how visitors rated us"},
+    {"type": "stats", "kicker": "Key numbers", "title": "Q3 at a glance", "items": [
+      {"value": "3,640", "label": "Appointments booked", "delta": "+6%", "icon": "calendar"},
+      {"value": "14 min", "label": "Average waiting time", "delta": "-18%", "delta_good": true, "icon": "clock"},
+      {"value": "94%", "label": "Attendance rate", "delta": "+2 pts", "icon": "user-check"},
+      {"value": "4.6", "label": "Visitor rating out of 5", "delta": "+0.3", "icon": "smile"}
+    ]},
+    {"type": "bullets", "kicker": "Highlights", "title": "What changed this quarter", "bullets": [
+      "3,640 appointments booked, 6% more than in Q2",
+      "Average waiting time down from 17 to 14 minutes",
+      "Second waiting room opened on the first floor",
+      "Booking system upgraded to version 3.2 with no downtime"
+    ], "takeaway": "Demand grew faster than staffing: hiring for reception is the first priority for Q4."},
+    {"type": "timeline", "kicker": "Milestones", "title": "Three months, five milestones", "milestones": [
+      {"date": "3 July", "label": "Second waiting room", "text": "Opened on the first floor with 24 seats"},
+      {"date": "21 July", "label": "Booking system 3.2", "text": "Upgraded overnight with no downtime"},
+      {"date": "14 August", "label": "Reception training", "text": "All 12 reception staff completed it"},
+      {"date": "8 September", "label": "SMS reminders", "text": "Sent the day before every visit"},
+      {"date": "30 September", "label": "Quarter closed", "text": "Report shared with all departments"}
+    ]},
+    {"type": "process", "kicker": "Method", "title": "How we cut waiting time", "steps": [
+      {"title": "Measure", "text": "Timed every visit from check-in to room for two weeks"},
+      {"title": "Find the bottleneck", "text": "Most of the wait was at the reception desk"},
+      {"title": "Change the flow", "text": "Online check-in and a second desk at peak hours"},
+      {"title": "Check the results", "text": "Waiting time fell from 17 to 14 minutes"}
+    ]},
+    {"type": "chart", "kicker": "Demand", "title": "Appointments per month", "chart_type": "bar", "categories": ["July", "August", "September"], "series": [
+      {"name": "2025", "values": [1080, 1010, 1150]},
+      {"name": "2026", "values": [1190, 1140, 1310]}
+    ], "takeaway": "September was the busiest month on record, with 1,310 appointments."},
+    {"type": "table", "kicker": "Departments", "title": "Department results", "columns": ["Department", "Appointments", "Average wait (min)", "Attendance"], "rows": [
+      ["General reception", 1240, 12, "94%"],
+      ["Dentistry", 930, 18, "91%"],
+      ["Paediatrics", 820, 15, "96%"],
+      ["Physiotherapy", 650, 10, "89%"]
+    ], "highlight_row": 1},
+    {"type": "two_column", "kicker": "Review", "title": "What went well, what to improve", "left_title": "Went well", "left": [
+      "Shorter queues at reception",
+      "Fewer missed calls (3%)",
+      "Positive feedback on the new waiting room"
+    ], "right_title": "To improve", "right": [
+      "Dentistry waiting time (18 min)",
+      "Leave requests still on paper",
+      "Evening shifts short of staff"
+    ]},
+    {"type": "cards", "kicker": "Next quarter", "title": "Focus areas for Q4", "cards": [
+      {"icon": "users", "heading": "Hire two receptionists", "text": "Cover the morning peak and the evening shift"},
+      {"icon": "clock", "heading": "Dentistry waiting time", "text": "Bring it down to 14 minutes with a second chair"},
+      {"icon": "file-text", "heading": "Paperless leave", "text": "Move leave requests into the booking system"},
+      {"icon": "graduation-cap", "heading": "Training plan", "text": "Quarterly refresher for every front-desk role"},
+      {"icon": "message-circle", "heading": "Visitor feedback", "text": "A short survey by SMS after each visit"},
+      {"icon": "shield", "heading": "Data protection", "text": "Annual access review of the booking system"}
+    ]},
+    {"type": "quote", "title": "In their words", "quote": "The second waiting room changed the mood of the whole clinic. Mornings feel calm again.", "attribution": "Reception team lead"},
+    {"type": "image", "kicker": "Facilities", "title": "A calmer waiting area", "path": "waiting-area.png", "caption": "The first-floor waiting room opened on 3 July.", "bullets": [
+      "24 seats and a children's corner",
+      "Screens show the queue and waiting time",
+      "Used by 40% of morning visitors"
+    ]},
+    {"type": "big_number", "kicker": "Headline", "title": "Waiting time fell by almost a fifth", "value": "-18%", "label": "Average wait from check-in to the consulting room", "text": "From 17 minutes in Q2 to 14 minutes in Q3, with the same staff.", "icon": "clock"},
+    {"type": "progress", "kicker": "Targets", "title": "Most Q3 targets are within reach", "items": [{"label": "Online check-in", "value": 72, "target": 80}, {"label": "Calls answered in 1 minute", "value": 88, "target": 90}, {"label": "Staff trained on the new flow", "value": 95, "target": 90}, {"label": "Reminders sent by SMS", "value": 64, "target": 75}]},
+    {"type": "donut", "kicker": "Shares", "title": "How visitors reached us", "items": [{"value": 46, "label": "Booked online"}, {"value": 31, "label": "Booked by phone"}, {"value": 23, "label": "Walk-in visits"}]},
+    {"type": "comparison", "kicker": "Before and after", "title": "The new flow, before and after", "a_label": "Q2", "b_label": "Q3", "metrics": [{"label": "Average wait", "a": 17, "b": 14, "unit": "min"}, {"label": "Check-in time", "a": 6, "b": 3.5, "unit": "min"}, {"label": "Visits per day", "a": 52, "b": 58}]},
+    {"type": "funnel", "kicker": "Reminders", "title": "From reminder to visit", "stages": [{"label": "Reminders sent", "value": "4,200"}, {"label": "Opened", "value": "3,150"}, {"label": "Confirmed", "value": "2,480"}, {"label": "Attended", "value": "2,310"}]},
+    {"type": "pyramid", "kicker": "Priorities", "title": "What matters most to visitors", "levels": [{"label": "Being seen on time", "text": "The top reason for a good rating"}, {"label": "Clear information", "text": "Knowing the wait and the next step"}, {"label": "A calm waiting area", "text": "Seating, quiet and clean rooms"}, {"label": "Easy booking", "text": "Online, by phone or at the desk"}]},
+    {"type": "cycle", "kicker": "Method", "title": "We improve in a monthly cycle", "icon": "refresh", "steps": [{"title": "Measure", "text": "Time every visit for two weeks"}, {"title": "Review", "text": "Find where the wait builds up"}, {"title": "Change", "text": "Try one change at a time"}, {"title": "Check", "text": "Compare the numbers with last month"}]},
+    {"type": "matrix", "kicker": "Q4 planning", "title": "Quick wins first", "x_axis": "Effort", "y_axis": "Impact", "highlight": 0, "quadrants": [{"heading": "Quick wins", "text": "SMS reminders, a second desk at peak hours"}, {"heading": "Big projects", "text": "A new booking system"}, {"heading": "Fill-ins", "text": "Clearer signs in the waiting area"}, {"heading": "Avoid for now", "text": "Rebuilding the reception area"}]},
+    {"type": "pictogram", "kicker": "Satisfaction", "title": "Most visitors would recommend us", "icon": "users", "filled": 8, "total": 10, "value": "8 in 10", "label": "visitors would recommend the clinic to family and friends", "text": "Up from 7 in 10 last quarter."},
+    {"type": "roadmap", "kicker": "Plan", "title": "The plan for the next year", "periods": ["Q4 2026", "Q1 2027", "Q2 2027", "Q3 2027"], "lanes": [{"label": "Front desk", "items": [{"text": "Second desk at peak hours", "start": 0}, {"text": "Self check-in kiosks", "start": 1, "end": 2}]}, {"label": "Booking", "items": [{"text": "SMS reminders", "start": 0, "end": 1}, {"text": "New booking system", "start": 2, "end": 3}]}, {"label": "Staff", "items": [{"text": "Training on the new flow", "start": 1}]}]},
+    {"type": "icon_grid", "kicker": "Services", "title": "What we offer every day", "items": [{"icon": "stethoscope", "label": "General practice"}, {"icon": "heart", "label": "Cardiology"}, {"icon": "clipboard", "label": "Health checks"}, {"icon": "phone", "label": "Phone advice"}, {"icon": "calendar", "label": "Online booking"}, {"icon": "graduation-cap", "label": "Health classes"}]},
+    {"type": "closing", "title": "Thank you", "subtitle": "Questions and next steps", "lines": ["operations@clinic.example", "Extension 214"]}
+  ]
+}

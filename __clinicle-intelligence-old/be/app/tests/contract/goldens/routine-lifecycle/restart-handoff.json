@@ -1,0 +1,395 @@
+[
+  {
+    "step": "create",
+    "result": 1781514000000,
+    "calls": [
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "frame",
+        {
+          "kind": "routine",
+          "routine": {
+            "id": "00000000-0000-4000-8000-000000000000",
+            "name": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "enabled": true,
+            "schedule": {
+              "type": "daily",
+              "time": "09:00",
+              "weekdays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "durationMinutes": 30,
+            "attachments": [],
+            "nextRunAt": 1781514000000,
+            "createdAt": 1781510400000,
+            "updatedAt": 1781510400000
+          }
+        }
+      ]
+    ],
+    "file": "{\"version\":1,\"frozenResultsCleared\":true,\"routines\":[{\"id\":\"00000000-0000-4000-8000-000000000000\",\"name\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"enabled\":true,\"schedule\":{\"type\":\"daily\",\"time\":\"09:00\",\"weekdays\":[0,1,2,3,4,5,6]},\"durationMinutes\":30,\"attachments\":[],\"nextRunAt\":1781514000000,\"createdAt\":1781510400000,\"updatedAt\":1781510400000}],\"runs\":[],\"routineRequestReceipts\":[],\"webhookRunReceipts\":[]}"
+  },
+  {
+    "step": "run",
+    "result": "queued",
+    "calls": [
+      [
+        "frame",
+        {
+          "kind": "routine.run",
+          "run": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "routineId": "00000000-0000-4000-8000-000000000000",
+            "routineName": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "durationMinutes": 30,
+            "attachments": [],
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "scheduledFor": 1781510400000,
+            "status": "queued",
+            "manual": true,
+            "triggerSource": "manual",
+            "createdAt": 1781510400000
+          }
+        }
+      ],
+      [
+        "onRunChanged",
+        "00000000-0000-4000-8000-000000000002",
+        "queued"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "createTask",
+        "bot-a",
+        "Synthetic round · Jun 15, 8:00 AM",
+        {
+          "threadId": "task-1"
+        }
+      ],
+      [
+        "frame",
+        {
+          "kind": "routine.run",
+          "run": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "routineId": "00000000-0000-4000-8000-000000000000",
+            "routineName": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "durationMinutes": 30,
+            "attachments": [],
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "scheduledFor": 1781510400000,
+            "status": "running",
+            "manual": true,
+            "triggerSource": "manual",
+            "createdAt": 1781510400000,
+            "threadId": "task-1",
+            "startedAt": 1781510400000
+          }
+        }
+      ],
+      [
+        "onRunChanged",
+        "00000000-0000-4000-8000-000000000002",
+        "running"
+      ],
+      [
+        "startTurn",
+        "bot-a",
+        "task-1",
+        "[Routine \"Synthetic round\" — do this now:]\nTrigger id: 00000000-0000-4000-8000-000000000000\nCheck the synthetic queue.",
+        "maus",
+        "manual"
+      ]
+    ],
+    "file": "{\"version\":1,\"frozenResultsCleared\":true,\"routines\":[{\"id\":\"00000000-0000-4000-8000-000000000000\",\"name\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"enabled\":true,\"schedule\":{\"type\":\"daily\",\"time\":\"09:00\",\"weekdays\":[0,1,2,3,4,5,6]},\"durationMinutes\":30,\"attachments\":[],\"nextRunAt\":1781514000000,\"createdAt\":1781510400000,\"updatedAt\":1781510400000}],\"runs\":[{\"id\":\"00000000-0000-4000-8000-000000000002\",\"routineId\":\"00000000-0000-4000-8000-000000000000\",\"routineName\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"durationMinutes\":30,\"attachments\":[],\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"scheduledFor\":1781510400000,\"status\":\"running\",\"manual\":true,\"triggerSource\":\"manual\",\"createdAt\":1781510400000,\"threadId\":\"task-1\",\"startedAt\":1781510400000}],\"routineRequestReceipts\":[],\"webhookRunReceipts\":[]}"
+  },
+  {
+    "step": "tick",
+    "result": null,
+    "calls": [
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ]
+    ]
+  },
+  {
+    "step": "event",
+    "result": "running",
+    "calls": [
+      [
+        "frame",
+        {
+          "kind": "routine.run",
+          "run": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "routineId": "00000000-0000-4000-8000-000000000000",
+            "routineName": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "durationMinutes": 30,
+            "attachments": [],
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "scheduledFor": 1781510400000,
+            "status": "running",
+            "manual": true,
+            "triggerSource": "manual",
+            "createdAt": 1781510400000,
+            "threadId": "task-1",
+            "startedAt": 1781510400000
+          }
+        }
+      ],
+      [
+        "onRunChanged",
+        "00000000-0000-4000-8000-000000000002",
+        "running"
+      ]
+    ]
+  },
+  {
+    "step": "set",
+    "result": null,
+    "calls": []
+  },
+  {
+    "step": "event",
+    "result": "waiting",
+    "calls": [
+      [
+        "frame",
+        {
+          "kind": "routine.run",
+          "run": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "routineId": "00000000-0000-4000-8000-000000000000",
+            "routineName": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "durationMinutes": 30,
+            "attachments": [],
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "scheduledFor": 1781510400000,
+            "status": "waiting",
+            "manual": true,
+            "triggerSource": "manual",
+            "createdAt": 1781510400000,
+            "threadId": "task-1",
+            "startedAt": 1781510400000,
+            "attention": "Waiting for work it handed on to finish",
+            "cost": 0.25,
+            "waitingSince": 1781510400000
+          }
+        }
+      ],
+      [
+        "onRunChanged",
+        "00000000-0000-4000-8000-000000000002",
+        "waiting"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ]
+    ],
+    "file": "{\"version\":1,\"frozenResultsCleared\":true,\"routines\":[{\"id\":\"00000000-0000-4000-8000-000000000000\",\"name\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"enabled\":true,\"schedule\":{\"type\":\"daily\",\"time\":\"09:00\",\"weekdays\":[0,1,2,3,4,5,6]},\"durationMinutes\":30,\"attachments\":[],\"nextRunAt\":1781514000000,\"createdAt\":1781510400000,\"updatedAt\":1781510400000}],\"runs\":[{\"id\":\"00000000-0000-4000-8000-000000000002\",\"routineId\":\"00000000-0000-4000-8000-000000000000\",\"routineName\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"durationMinutes\":30,\"attachments\":[],\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"scheduledFor\":1781510400000,\"status\":\"waiting\",\"manual\":true,\"triggerSource\":\"manual\",\"createdAt\":1781510400000,\"threadId\":\"task-1\",\"startedAt\":1781510400000,\"attention\":\"Waiting for work it handed on to finish\",\"cost\":0.25,\"waitingSince\":1781510400000}],\"routineRequestReceipts\":[],\"webhookRunReceipts\":[]}"
+  },
+  {
+    "step": "restart",
+    "result": null,
+    "calls": []
+  },
+  {
+    "step": "tick",
+    "result": null,
+    "calls": [
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ]
+    ]
+  },
+  {
+    "step": "set",
+    "result": null,
+    "calls": []
+  },
+  {
+    "step": "event",
+    "result": "running",
+    "calls": [
+      [
+        "frame",
+        {
+          "kind": "routine.run",
+          "run": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "routineId": "00000000-0000-4000-8000-000000000000",
+            "routineName": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "durationMinutes": 30,
+            "attachments": [],
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "scheduledFor": 1781510400000,
+            "status": "running",
+            "manual": true,
+            "triggerSource": "manual",
+            "createdAt": 1781510400000,
+            "threadId": "task-1",
+            "startedAt": 1781510400000,
+            "cost": 0.25,
+            "waitingSince": 1781510400000
+          }
+        }
+      ],
+      [
+        "onRunChanged",
+        "00000000-0000-4000-8000-000000000002",
+        "running"
+      ]
+    ]
+  },
+  {
+    "step": "event",
+    "result": "completed",
+    "calls": [
+      [
+        "frame",
+        {
+          "kind": "routine.run",
+          "run": {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "routineId": "00000000-0000-4000-8000-000000000000",
+            "routineName": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "durationMinutes": 30,
+            "attachments": [],
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "scheduledFor": 1781510400000,
+            "status": "completed",
+            "manual": true,
+            "triggerSource": "manual",
+            "createdAt": 1781510400000,
+            "threadId": "task-1",
+            "startedAt": 1781510400000,
+            "cost": 0.5,
+            "waitingSince": 1781510400000,
+            "finishedAt": 1781510400000
+          }
+        }
+      ],
+      [
+        "onRunChanged",
+        "00000000-0000-4000-8000-000000000002",
+        "completed"
+      ],
+      [
+        "frame",
+        {
+          "kind": "routine",
+          "routine": {
+            "id": "00000000-0000-4000-8000-000000000000",
+            "name": "Synthetic round",
+            "prompt": "Check the synthetic queue.",
+            "target": "bot",
+            "botId": "bot-a",
+            "runOn": "maus",
+            "enabled": true,
+            "schedule": {
+              "type": "daily",
+              "time": "09:00",
+              "weekdays": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "durationMinutes": 30,
+            "attachments": [],
+            "nextRunAt": 1781514000000,
+            "createdAt": 1781510400000,
+            "updatedAt": 1781510400000,
+            "weekRuns": {
+              "ok": 1,
+              "total": 1
+            }
+          }
+        }
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ],
+      [
+        "botState",
+        "bot-a",
+        "ready"
+      ]
+    ],
+    "file": "{\"version\":1,\"frozenResultsCleared\":true,\"routines\":[{\"id\":\"00000000-0000-4000-8000-000000000000\",\"name\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"enabled\":true,\"schedule\":{\"type\":\"daily\",\"time\":\"09:00\",\"weekdays\":[0,1,2,3,4,5,6]},\"durationMinutes\":30,\"attachments\":[],\"nextRunAt\":1781514000000,\"createdAt\":1781510400000,\"updatedAt\":1781510400000}],\"runs\":[{\"id\":\"00000000-0000-4000-8000-000000000002\",\"routineId\":\"00000000-0000-4000-8000-000000000000\",\"routineName\":\"Synthetic round\",\"prompt\":\"Check the synthetic queue.\",\"durationMinutes\":30,\"attachments\":[],\"target\":\"bot\",\"botId\":\"bot-a\",\"runOn\":\"maus\",\"scheduledFor\":1781510400000,\"status\":\"completed\",\"manual\":true,\"triggerSource\":\"manual\",\"createdAt\":1781510400000,\"threadId\":\"task-1\",\"startedAt\":1781510400000,\"cost\":0.5,\"waitingSince\":1781510400000,\"finishedAt\":1781510400000}],\"routineRequestReceipts\":[],\"webhookRunReceipts\":[]}"
+  }
+]

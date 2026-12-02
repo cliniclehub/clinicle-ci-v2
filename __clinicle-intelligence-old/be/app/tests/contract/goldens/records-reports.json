@@ -1,0 +1,392 @@
+[
+  {
+    "request": "GET /api/decisions",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"decisions\":[{\"at\":\"2026-08-01T00:00:00.000Z\",\"threadId\":\"t-older\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"older legacy\"},{\"at\":\"2026-09-01T00:00:00.000Z\",\"threadId\":\"t-legacy\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\"},{\"at\":\"2026-10-31T23:59:59.999Z\",\"threadId\":\"t-1\",\"decision\":\"user-approved\",\"source\":\"user\",\"botId\":\"b-visible\",\"botName\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=abcdefgh\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"rule\":\"r\",\"requestId\":\"q1\",\"actor\":{\"kind\":\"session\",\"sessionId\":\"s\",\"label\":\"Phone\",\"email\":\"alice@example.test\"}},{\"at\":\"2026-10-15T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"auto-approved\",\"source\":\"rule\",\"botId\":\"b-hidden\",\"summary\":\"secret words\",\"rule\":\"(?:x)\",\"unattended\":true},{\"at\":\"2026-11-01T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"user-approved\",\"source\":\"user\",\"botId\":\"b-visible\",\"summary\":\"hidden but team bot\",\"actor\":{\"kind\":\"loopback\"},\"via\":\"call\"},{\"at\":\"2026-11-02T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"user-approved\",\"source\":\"user\",\"botId\":\"b-gone\",\"summary\":\"bot since deleted\",\"actor\":{\"kind\":\"worker\"},\"via\":\"reaction\"},{\"at\":\"2026-11-03T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"actor\":{\"kind\":\"session\",\"label\":\"=SUM(A1)\"}},{\"at\":\"2026-11-04T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\",\"botName\":\"\",\"botId\":\"b-visible\",\"tool\":\"\",\"summary\":\"\",\"actor\":\"weird\"},{\"at\":\"2026-11-05T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"card-shown\",\"source\":\"auto-review\",\"actor\":null},{\"at\":\"garbage\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\"},{\"at\":\"2026-11-07T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"botName\":5,\"tool\":true}]}"
+  },
+  {
+    "request": "GET /api/decisions?limit=2",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"decisions\":[{\"at\":\"garbage\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\"},{\"at\":\"2026-11-07T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"botName\":5,\"tool\":true}]}"
+  },
+  {
+    "request": "GET /api/decisions?limit=1e1",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"decisions\":[{\"at\":\"2026-09-01T00:00:00.000Z\",\"threadId\":\"t-legacy\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\"},{\"at\":\"2026-10-31T23:59:59.999Z\",\"threadId\":\"t-1\",\"decision\":\"user-approved\",\"source\":\"user\",\"botId\":\"b-visible\",\"botName\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=abcdefgh\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"rule\":\"r\",\"requestId\":\"q1\",\"actor\":{\"kind\":\"session\",\"sessionId\":\"s\",\"label\":\"Phone\",\"email\":\"alice@example.test\"}},{\"at\":\"2026-10-15T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"auto-approved\",\"source\":\"rule\",\"botId\":\"b-hidden\",\"summary\":\"secret words\",\"rule\":\"(?:x)\",\"unattended\":true},{\"at\":\"2026-11-01T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"user-approved\",\"source\":\"user\",\"botId\":\"b-visible\",\"summary\":\"hidden but team bot\",\"actor\":{\"kind\":\"loopback\"},\"via\":\"call\"},{\"at\":\"2026-11-02T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"user-approved\",\"source\":\"user\",\"botId\":\"b-gone\",\"summary\":\"bot since deleted\",\"actor\":{\"kind\":\"worker\"},\"via\":\"reaction\"},{\"at\":\"2026-11-03T00:00:00.000Z\",\"threadId\":\"t-hidden\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"actor\":{\"kind\":\"session\",\"label\":\"=SUM(A1)\"}},{\"at\":\"2026-11-04T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\",\"botName\":\"\",\"botId\":\"b-visible\",\"tool\":\"\",\"summary\":\"\",\"actor\":\"weird\"},{\"at\":\"2026-11-05T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"card-shown\",\"source\":\"auto-review\",\"actor\":null},{\"at\":\"garbage\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\"},{\"at\":\"2026-11-07T00:00:00.000Z\",\"threadId\":\"t-2\",\"decision\":\"user-approved\",\"source\":\"user\",\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"botName\":5,\"tool\":true}]}"
+  },
+  {
+    "request": "GET /api/decisions?limit=0",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"limit must be a positive whole number\"}"
+  },
+  {
+    "request": "GET /api/decisions?limit=abc",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"limit must be a positive whole number\"}"
+  },
+  {
+    "request": "GET /api/decisions?limit=",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"limit must be a positive whole number\"}"
+  },
+  {
+    "request": "GET /api/decisions?limit=2.5",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"limit must be a positive whole number\"}"
+  },
+  {
+    "request": "GET /api/decisions.csv?from=2026-08-01&to=2026-11-20",
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": "attachment; filename=\"decisions-2026-08-01-2026-11-20.csv\"",
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "time,decision,source,bot,tool,summary,rule,unattended,answered_by,thread,request\n2026-08-01T00:00:00.000Z,user-approved,user,,,older legacy,,,,t-older,\n2026-09-01T00:00:00.000Z,user-approved,user,,,legacy file,,,,t-legacy,\n2026-10-31T23:59:59.999Z,user-approved,user,Helper,shell,ran with api_key=«redacted 8 chars»,r,,alice@example.test,t-1,q1\n2026-10-15T00:00:00.000Z,auto-approved,rule,b-hidden,,secret words,(?:x),yes,,t-hidden,\n2026-11-01T00:00:00.000Z,user-approved,user,b-visible,,hidden but team bot,,,This computer (by voice),t-hidden,\n2026-11-02T00:00:00.000Z,user-approved,user,b-gone,,bot since deleted,,,Local service (by reaction),t-hidden,\n2026-11-03T00:00:00.000Z,user-approved,user,,,no bot,,,'=SUM(A1),t-hidden,\n2026-11-04T00:00:00.000Z,user-approved,user,b-visible,,,,,undefined,t-2,\n2026-11-05T00:00:00.000Z,card-shown,auto-review,,,,,,,t-2,\n2026-11-07T00:00:00.000Z,user-approved,user,5,true,\"says \"\"hi\"\", ok\nnext\",,,,t-2,\n"
+  },
+  {
+    "request": "GET /api/decisions.csv?from=2026-02-31",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/decisions.csv?from=2026-11-20&to=2026-11-01",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"people\",\"action\":\"people.update\",\"target\":{\"kind\":\"person\"}},{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"bot\",\"action\":\"bot.delete\",\"target\":{\"kind\":\"bot\",\"id\":\"b-gone\"}},{\"type\":\"admin\",\"at\":\"2026-11-13T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"config\",\"action\":\"config.update\",\"changed\":[],\"before\":{}},{\"type\":\"admin\",\"at\":\"2026-11-12T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"data\",\"action\":\"records.export\",\"target\":{\"kind\":\"records\",\"id\":\"usage\"}},{\"type\":\"admin\",\"at\":\"2026-11-11T00:00:00.000Z\",\"who\":\"Command line\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-visible\"}},{\"type\":\"admin\",\"at\":\"2026-11-10T00:00:00.000Z\",\"who\":\"admin@example.test\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-hidden\",\"name\":\"Secret bot\"},\"changed\":[\"name\",\"soul\"],\"before\":{\"name\":\"A\"},\"after\":{\"2\":1,\"name\":\"B\"}},{\"type\":\"approval\",\"at\":\"2026-11-07T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":5,\"tool\":true,\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-04T00:00:00.000Z\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-03T00:00:00.000Z\",\"who\":\"=SUM(A1)\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-02T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-gone\",\"summary\":\"bot since deleted\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-01T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"summary\":\"hidden but team bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-10-31T23:59:59.999Z\",\"who\":\"alice@example.test\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=«redacted 8 chars»\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"threadId\":\"t-1\",\"requestId\":\"q1\"},{\"type\":\"admin\",\"at\":\"2026-10-20T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"session\",\"action\":\"session.revoke\"},{\"type\":\"approval\",\"at\":\"2026-09-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\",\"threadId\":\"t-legacy\"},{\"type\":\"approval\",\"at\":\"2026-08-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"older legacy\",\"threadId\":\"t-older\"}],\"total\":15,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=bot",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"bot\",\"action\":\"bot.delete\",\"target\":{\"kind\":\"bot\",\"id\":\"b-gone\"}},{\"type\":\"admin\",\"at\":\"2026-11-11T00:00:00.000Z\",\"who\":\"Command line\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-visible\"}},{\"type\":\"admin\",\"at\":\"2026-11-10T00:00:00.000Z\",\"who\":\"admin@example.test\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-hidden\",\"name\":\"Secret bot\"},\"changed\":[\"name\",\"soul\"],\"before\":{\"name\":\"A\"},\"after\":{\"2\":1,\"name\":\"B\"}}],\"total\":3,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=approvals",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"approval\",\"at\":\"2026-11-07T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":5,\"tool\":true,\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-04T00:00:00.000Z\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-03T00:00:00.000Z\",\"who\":\"=SUM(A1)\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-02T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-gone\",\"summary\":\"bot since deleted\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-01T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"summary\":\"hidden but team bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-10-31T23:59:59.999Z\",\"who\":\"alice@example.test\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=«redacted 8 chars»\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"threadId\":\"t-1\",\"requestId\":\"q1\"},{\"type\":\"approval\",\"at\":\"2026-09-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\",\"threadId\":\"t-legacy\"},{\"type\":\"approval\",\"at\":\"2026-08-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"older legacy\",\"threadId\":\"t-older\"}],\"total\":8,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=decisions",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"approval\",\"at\":\"2026-11-07T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":5,\"tool\":true,\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-05T00:00:00.000Z\",\"who\":\"\",\"what\":\"card-shown\",\"source\":\"auto-review\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-04T00:00:00.000Z\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-03T00:00:00.000Z\",\"who\":\"=SUM(A1)\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-02T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-gone\",\"summary\":\"bot since deleted\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-01T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"summary\":\"hidden but team bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-10-31T23:59:59.999Z\",\"who\":\"alice@example.test\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=«redacted 8 chars»\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"threadId\":\"t-1\",\"requestId\":\"q1\"},{\"type\":\"approval\",\"at\":\"2026-10-15T00:00:00.000Z\",\"who\":\"\",\"what\":\"auto-approved\",\"source\":\"rule\",\"bot\":\"b-hidden\",\"summary\":\"secret words\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-09-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\",\"threadId\":\"t-legacy\"},{\"type\":\"approval\",\"at\":\"2026-08-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"older legacy\",\"threadId\":\"t-older\"}],\"total\":10,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=data",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"admin\",\"at\":\"2026-11-12T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"data\",\"action\":\"records.export\",\"target\":{\"kind\":\"records\",\"id\":\"usage\"}}],\"total\":1,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=nope",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"what must be all, approvals, decisions, config, people, session, webhook, mcp, engine, bot, budget, visibility, conversation or data\"}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&limit=1",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"people\",\"action\":\"people.update\",\"target\":{\"kind\":\"person\"}}],\"total\":15,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&limit=0",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"people\",\"action\":\"people.update\",\"target\":{\"kind\":\"person\"}},{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"bot\",\"action\":\"bot.delete\",\"target\":{\"kind\":\"bot\",\"id\":\"b-gone\"}},{\"type\":\"admin\",\"at\":\"2026-11-13T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"config\",\"action\":\"config.update\",\"changed\":[],\"before\":{}},{\"type\":\"admin\",\"at\":\"2026-11-12T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"data\",\"action\":\"records.export\",\"target\":{\"kind\":\"records\",\"id\":\"usage\"}},{\"type\":\"admin\",\"at\":\"2026-11-11T00:00:00.000Z\",\"who\":\"Command line\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-visible\"}},{\"type\":\"admin\",\"at\":\"2026-11-10T00:00:00.000Z\",\"who\":\"admin@example.test\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-hidden\",\"name\":\"Secret bot\"},\"changed\":[\"name\",\"soul\"],\"before\":{\"name\":\"A\"},\"after\":{\"2\":1,\"name\":\"B\"}},{\"type\":\"approval\",\"at\":\"2026-11-07T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":5,\"tool\":true,\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-04T00:00:00.000Z\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-03T00:00:00.000Z\",\"who\":\"=SUM(A1)\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-02T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-gone\",\"summary\":\"bot since deleted\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-01T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"summary\":\"hidden but team bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-10-31T23:59:59.999Z\",\"who\":\"alice@example.test\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=«redacted 8 chars»\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"threadId\":\"t-1\",\"requestId\":\"q1\"},{\"type\":\"admin\",\"at\":\"2026-10-20T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"session\",\"action\":\"session.revoke\"},{\"type\":\"approval\",\"at\":\"2026-09-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\",\"threadId\":\"t-legacy\"},{\"type\":\"approval\",\"at\":\"2026-08-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"older legacy\",\"threadId\":\"t-older\"}],\"total\":15,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&limit=99999",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"people\",\"action\":\"people.update\",\"target\":{\"kind\":\"person\"}},{\"type\":\"admin\",\"at\":\"2026-11-14T00:00:00.000Z\",\"who\":\"Bob\",\"what\":\"bot\",\"action\":\"bot.delete\",\"target\":{\"kind\":\"bot\",\"id\":\"b-gone\"}},{\"type\":\"admin\",\"at\":\"2026-11-13T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"config\",\"action\":\"config.update\",\"changed\":[],\"before\":{}},{\"type\":\"admin\",\"at\":\"2026-11-12T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"data\",\"action\":\"records.export\",\"target\":{\"kind\":\"records\",\"id\":\"usage\"}},{\"type\":\"admin\",\"at\":\"2026-11-11T00:00:00.000Z\",\"who\":\"Command line\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-visible\"}},{\"type\":\"admin\",\"at\":\"2026-11-10T00:00:00.000Z\",\"who\":\"admin@example.test\",\"what\":\"bot\",\"action\":\"bot.update\",\"target\":{\"kind\":\"bot\",\"id\":\"b-hidden\",\"name\":\"Secret bot\"},\"changed\":[\"name\",\"soul\"],\"before\":{\"name\":\"A\"},\"after\":{\"2\":1,\"name\":\"B\"}},{\"type\":\"approval\",\"at\":\"2026-11-07T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":5,\"tool\":true,\"summary\":\"says \\\"hi\\\", ok\\nnext\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-04T00:00:00.000Z\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"threadId\":\"t-2\"},{\"type\":\"approval\",\"at\":\"2026-11-03T00:00:00.000Z\",\"who\":\"=SUM(A1)\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"no bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-02T00:00:00.000Z\",\"who\":\"Local service\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-gone\",\"summary\":\"bot since deleted\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-11-01T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"b-visible\",\"summary\":\"hidden but team bot\",\"threadId\":\"t-hidden\"},{\"type\":\"approval\",\"at\":\"2026-10-31T23:59:59.999Z\",\"who\":\"alice@example.test\",\"what\":\"user-approved\",\"source\":\"user\",\"bot\":\"Helper\",\"tool\":\"shell\",\"summary\":\"ran with api_key=«redacted 8 chars»\",\"summaryCode\":\"code\",\"summaryParams\":{\"x\":\"hunter2-secret-pw\"},\"threadId\":\"t-1\",\"requestId\":\"q1\"},{\"type\":\"admin\",\"at\":\"2026-10-20T00:00:00.000Z\",\"who\":\"This computer\",\"what\":\"session\",\"action\":\"session.revoke\"},{\"type\":\"approval\",\"at\":\"2026-09-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"legacy file\",\"threadId\":\"t-legacy\"},{\"type\":\"approval\",\"at\":\"2026-08-01T00:00:00.000Z\",\"who\":\"\",\"what\":\"user-approved\",\"source\":\"user\",\"summary\":\"older legacy\",\"threadId\":\"t-older\"}],\"total\":15,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=bad",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be dates (YYYY-MM-DD), from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/admin-activity.csv?from=2026-08-01&to=2026-11-20",
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": "attachment; filename=\"activity-2026-08-01-2026-11-20.csv\"",
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "time,type,who,what,action,target,changed,before,after,bot,tool,summary,thread\n2026-11-14T00:00:00.000Z,admin,Bob,people,people.update,person,,,,,,,\n2026-11-14T00:00:00.000Z,admin,Bob,bot,bot.delete,b-gone,,,,,,,\n2026-11-13T00:00:00.000Z,admin,Local service,config,config.update,,,{},,,,,\n2026-11-12T00:00:00.000Z,admin,This computer,data,records.export,usage,,,,,,,\n2026-11-11T00:00:00.000Z,admin,Command line,bot,bot.update,b-visible,,,,,,,\n2026-11-10T00:00:00.000Z,admin,admin@example.test,bot,bot.update,Secret bot,name soul,\"{\"\"name\"\":\"\"A\"\"}\",\"{\"\"2\"\":1,\"\"name\"\":\"\"B\"\"}\",,,,\n2026-11-07T00:00:00.000Z,approval,,user-approved,user,,,,,5,true,\"says \"\"hi\"\", ok\nnext\",t-2\n2026-11-04T00:00:00.000Z,approval,undefined,user-approved,user,,,,,b-visible,,,t-2\n2026-11-03T00:00:00.000Z,approval,'=SUM(A1),user-approved,user,,,,,,,no bot,t-hidden\n2026-11-02T00:00:00.000Z,approval,Local service,user-approved,user,,,,,b-gone,,bot since deleted,t-hidden\n2026-11-01T00:00:00.000Z,approval,This computer,user-approved,user,,,,,b-visible,,hidden but team bot,t-hidden\n2026-10-31T23:59:59.999Z,approval,alice@example.test,user-approved,user,,,,,Helper,shell,ran with api_key=«redacted 8 chars»,t-1\n2026-10-20T00:00:00.000Z,admin,This computer,session,session.revoke,,,,,,,,\n2026-09-01T00:00:00.000Z,approval,,user-approved,user,,,,,,,legacy file,t-legacy\n2026-08-01T00:00:00.000Z,approval,,user-approved,user,,,,,,,older legacy,t-older\n"
+  },
+  {
+    "request": "GET /api/admin-activity.csv?from=2026-08-01&to=2026-11-20&what=config",
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": "attachment; filename=\"activity-2026-08-01-2026-11-20.csv\"",
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "time,type,who,what,action,target,changed,before,after,bot,tool,summary,thread\n2026-11-13T00:00:00.000Z,admin,Local service,config,config.update,,,{},,,,,\n"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=config&who=%20WORKER",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[],\"total\":0,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&what=bot&who=b%2Bo+b",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"entries\":[],\"total\":0,\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-11-20T23:59:59.999Z\",\"retentionDays\":180,\"recording\":false}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20&who=alice",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"Cannot read properties of undefined (reading 'toLowerCase')\"}"
+  },
+  {
+    "request": "POST /api/decisions",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"no route: POST /api/decisions\"}"
+  },
+  {
+    "request": "HEAD /api/decisions.csv?from=2026-08-01&to=2026-11-20",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": null,
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": ""
+  },
+  {
+    "request": "GET /api/decisions",
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"forbidden: this request came through a proxy (pair this device to use the server remotely)\"}"
+  },
+  {
+    "request": "GET /api/admin-activity?from=2026-08-01&to=2026-11-20",
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"unauthorized: this session has expired or was revoked; pair this device again\"}"
+  },
+  {
+    "request": "GET /api/decisions.csv",
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"forbidden: cross-origin request\"}"
+  }
+]

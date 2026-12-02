@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-check\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"This work reads and drafts only: Clinicle Intelligence refused this. Do not try another way. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "Refused (reads and drafts only): npm run synthetic-check",
+        "ok": false
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"WebSearch\",\n  \"input\": {\n    \"query\": \"synthetic\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"This work reads and drafts only: Clinicle Intelligence refused this. Do not try another way. Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "Refused (reads and drafts only): {\"query\":\"synthetic\"}",
+        "ok": false
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"AskUserQuestion\",\n  \"input\": {\n    \"questions\": [\n      {\n        \"question\": \"Which ward?\",\n        \"header\": \"Ward\",\n        \"options\": [\n          {\n            \"label\": \"A\"\n          },\n          {\n            \"label\": \"B\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"allow\",\n      \"updatedInput\": {\n        \"questions\": [\n          {\n            \"question\": \"[additional data omitted]\",\n            \"header\": \"[additional data omitted]\",\n            \"options\": \"[additional data omitted]\"\n          }\n        ],\n        \"answers\": {\n          \"Which ward?\": \"This work reads and drafts only: Clinicle Intelligence refused this. Do not try another way.\"\n        }\n      }\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "name": "Refused (reads and drafts only): Which ward?",
+        "ok": false
+      }
+    }
+  ],
+  "waited": [],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:3>",
+      "rule": "read-and-draft",
+      "source": "routine",
+      "summary": "npm run synthetic-check",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:4>",
+      "rule": "read-and-draft",
+      "source": "routine",
+      "summary": "{\"query\":\"synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Scout",
+      "decision": "auto-denied",
+      "requestId": "<id:5>",
+      "rule": "read-and-draft",
+      "source": "routine",
+      "summary": "Which ward?",
+      "threadId": "<thread>",
+      "tool": "AskUserQuestion"
+    }
+  ]
+}

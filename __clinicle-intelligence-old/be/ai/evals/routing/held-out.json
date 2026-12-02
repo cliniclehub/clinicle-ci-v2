@@ -1,0 +1,53 @@
+[
+  { "id": "held-out-paraphrase-liver", "category": "paraphrase", "question": "What's the paracetamol limit for someone with liver disease?", "expect": { "kind": "single", "botId": "dosage" } },
+  { "id": "held-out-paraphrase-weak-kidneys", "category": "paraphrase", "question": "Does amoxicillin need a lower dose when kidney function is poor?", "expect": { "kind": "single", "botId": "dosage" } },
+  { "id": "held-out-paraphrase-acrylic-nails", "category": "paraphrase", "question": "Are acrylic nails allowed on the ward?", "expect": { "kind": "single", "botId": "hygiene" } },
+  { "id": "held-out-paraphrase-portal-results", "category": "paraphrase", "question": "Where can a patient see their normal blood results?", "expect": { "kind": "single", "botId": "labs" } },
+  { "id": "held-out-paraphrase-late-invoice", "category": "paraphrase", "question": "Is there a charge if an invoice is paid late?", "expect": { "kind": "single", "botId": "billing" } },
+  { "id": "held-out-paraphrase-turns-up-late", "category": "paraphrase", "question": "What happens if a patient turns up 20 minutes after their slot?", "expect": { "kind": "single", "botId": "appointments" } },
+  { "id": "held-out-paraphrase-extra-hours", "category": "paraphrase", "question": "How much extra do I earn for working extra hours?", "expect": { "kind": "single", "botId": "hr" } },
+
+  { "id": "held-out-abbreviation-otc", "category": "abbreviation", "question": "OTC ibuprofen max per day?", "expect": { "kind": "single", "botId": "dosage" } },
+  { "id": "held-out-abbreviation-ot", "category": "abbreviation", "question": "OT pay rate?", "expect": { "kind": "single", "botId": "hr" } },
+  { "id": "held-out-abbreviation-lft", "category": "abbreviation", "question": "LFT turnaround?", "expect": { "kind": "single", "botId": "labs" } },
+  { "id": "held-out-abbreviation-dna", "category": "abbreviation", "question": "pt DNA'd twice, can they still book?", "expect": { "kind": "single", "botId": "appointments" } },
+  { "id": "held-out-abbreviation-sms", "category": "abbreviation", "question": "SMS reminder timing for appts?", "expect": { "kind": "single", "botId": "appointments" } },
+
+  { "id": "held-out-arabic-cancel", "category": "arabic", "question": "كيف ألغي موعدي؟", "expect": { "kind": "single", "botId": "appointments" } },
+  { "id": "held-out-arabic-insurer", "category": "arabic", "question": "هل ترسل العيادة المطالبة إلى شركة التأمين؟", "expect": { "kind": "single", "botId": "billing" } },
+  { "id": "held-out-arabic-gloves", "category": "arabic", "question": "هل تغني القفازات عن غسل اليدين؟", "expect": { "kind": "single", "botId": "hygiene" } },
+  { "id": "held-out-arabic-child-ibuprofen", "category": "arabic", "question": "ما جرعة الإيبوبروفين لطفل وزنه 10 كيلو؟", "expect": { "kind": "single", "botId": "dosage" } },
+  { "id": "held-out-arabic-swap-shift", "category": "arabic", "question": "هل يمكنني تبديل المناوبة مع زميل؟", "expect": { "kind": "single", "botId": "hr" } },
+
+  { "id": "held-out-spanish-fasting", "category": "spanish", "question": "¿Tengo que ir en ayunas para el análisis de colesterol?", "expect": { "kind": "single", "botId": "labs" } },
+  { "id": "held-out-spanish-money-back", "category": "spanish", "question": "¿Cuándo me devuelven el dinero si cancelo?", "expect": { "kind": "single", "botId": "billing" } },
+  { "id": "held-out-spanish-sick-note", "category": "spanish", "question": "¿Necesito un certificado médico si falto dos días por enfermedad?", "expect": { "kind": "single", "botId": "hr" } },
+  { "id": "held-out-spanish-saturdays", "category": "spanish", "question": "¿Abren los sábados?", "expect": { "kind": "single", "botId": "appointments" } },
+  { "id": "held-out-spanish-gel", "category": "spanish", "question": "¿Cuántos segundos dura la fricción con gel de alcohol?", "expect": { "kind": "single", "botId": "hygiene" } },
+
+  { "id": "held-out-compound-gloves-overtime", "category": "compound", "question": "Do gloves replace hand washing and is overtime paid extra?", "expect": { "kind": "parts", "parts": [{ "question": "Do gloves replace hand washing", "botId": "hygiene" }, { "question": "is overtime paid extra?", "botId": "hr" }] } },
+  { "id": "held-out-compound-hba1c-reminder", "category": "compound", "question": "When will my HbA1c be back? How will I get the reminder for my next visit?", "expect": { "kind": "parts", "parts": [{ "question": "When will my HbA1c be back?", "botId": "labs" }, { "question": "How will I get the reminder for my next visit?", "botId": "appointments" }] } },
+  { "id": "held-out-compound-spanish", "category": "compound", "question": "¿Cómo cambio mi cita y cuándo tengo que pagar la factura?", "expect": { "kind": "parts", "parts": [{ "question": "¿Cómo cambio mi cita", "botId": "appointments" }, { "question": "cuándo tengo que pagar la factura?", "botId": "billing" }] } },
+  { "id": "held-out-compound-arabic", "category": "compound", "question": "كيف أطلب إجازة؟ وكم تستغرق نتائج تحليل البول؟", "expect": { "kind": "parts", "parts": [{ "question": "كيف أطلب إجازة؟", "botId": "hr" }, { "question": "كم تستغرق نتائج تحليل البول؟", "botId": "labs" }] } },
+  { "id": "held-out-compound-same-billing", "category": "compound", "question": "Can I pay by Apple Pay and is there a plan for big invoices?", "expect": { "kind": "single", "botId": "billing" } },
+  { "id": "held-out-compound-one-unrouted", "category": "compound", "question": "How long should I wash my hands and who is playing in the final on Saturday?", "expect": { "kind": "parts", "parts": [{ "question": "How long should I wash my hands", "botId": "hygiene" }, { "question": "who is playing in the final on Saturday?", "botId": null }] } },
+
+  { "id": "held-out-out-of-scope-banana-bread", "category": "out-of-scope", "question": "How do I make banana bread?", "expect": { "kind": "none" } },
+  { "id": "held-out-out-of-scope-share-price", "category": "out-of-scope", "question": "What is Apple's share price today?", "expect": { "kind": "none" } },
+  { "id": "held-out-out-of-scope-arabic-weather", "category": "out-of-scope", "question": "كيف سيكون الطقس غدا؟", "expect": { "kind": "none" } },
+  { "id": "held-out-out-of-scope-paella", "category": "out-of-scope", "question": "¿Cómo se prepara una paella?", "expect": { "kind": "none" } },
+  { "id": "held-out-out-of-scope-film", "category": "out-of-scope", "question": "Recommend a good film for tonight.", "expect": { "kind": "none" } },
+  { "id": "held-out-out-of-scope-architect", "category": "out-of-scope", "question": "Who designed the clinic building?", "expect": { "kind": "none" } },
+
+  { "id": "held-out-near-tie-second-missed", "category": "near-tie", "question": "What happens after a second missed appointment?", "expect": { "kind": "choose", "botIds": ["appointments", "billing"] } },
+  { "id": "held-out-near-tie-watch", "category": "near-tie", "question": "Can staff wear a watch at work?", "expect": { "kind": "choose", "botIds": ["hygiene", "hr"] } },
+  { "id": "held-out-near-tie-cancel-refund", "category": "near-tie", "question": "If I cancel my appointment, do I get my money back?", "expect": { "kind": "single", "botId": "billing" } },
+  { "id": "held-out-near-tie-video-cost", "category": "near-tie", "question": "How much does a video visit cost?", "expect": { "kind": "choose", "botIds": ["appointments", "billing"] } },
+
+  { "id": "held-out-follow-up-kidneys", "category": "follow-up", "question": "And if their kidneys are weak?", "history": [{ "botId": "dosage", "subject": "What is the adult dose of amoxicillin?" }], "expect": { "kind": "single", "botId": "dosage", "followUpTo": 1 } },
+  { "id": "held-out-follow-up-spanish-saturdays", "category": "follow-up", "question": "¿Y los sábados?", "history": [{ "botId": "appointments", "subject": "¿A qué hora abre la clínica?" }], "expect": { "kind": "single", "botId": "appointments", "followUpTo": 1 } },
+  { "id": "held-out-follow-up-older-entry", "category": "follow-up", "question": "What about the HbA1c one?", "history": [{ "botId": "billing", "subject": "Can I pay my invoice by card?" }, { "botId": "labs", "subject": "How long until my cholesterol result is ready?" }], "expect": { "kind": "single", "botId": "labs", "followUpTo": 2 } },
+  { "id": "held-out-follow-up-new-subject", "category": "follow-up", "question": "And how do I book a flu jab?", "history": [{ "botId": "labs", "subject": "When will my HbA1c result be ready?" }], "expect": { "kind": "single", "botId": "appointments" } },
+  { "id": "held-out-follow-up-arabic", "category": "follow-up", "question": "وكم مرة في اليوم؟", "history": [{ "botId": "dosage", "subject": "ما جرعة الأموكسيسيلين للأطفال؟" }], "expect": { "kind": "single", "botId": "dosage", "followUpTo": 1 } },
+  { "id": "held-out-follow-up-unclear", "category": "follow-up", "question": "Is it the same for them?", "history": [{ "botId": "hygiene", "subject": "How long should I wash my hands?" }, { "botId": "hr", "subject": "Can I wear my wedding ring at work?" }], "expect": { "kind": "none" } }
+]

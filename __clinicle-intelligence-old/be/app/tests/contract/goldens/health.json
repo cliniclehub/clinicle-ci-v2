@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "app": "openmausbot",
+      "pid": "<pid>",
+      "static": false,
+      "capabilities": {
+        "guardedMessages": 1,
+        "guardedRequests": 1,
+        "guardedFullAccess": 1,
+        "guardedOnBehalfOf": 1
+      },
+      "box": "off"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "app": "openmausbot"
+    }
+  }
+]

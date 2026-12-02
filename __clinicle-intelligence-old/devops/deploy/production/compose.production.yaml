@@ -1,0 +1,20 @@
+# Runs the local stack (../compose.yaml) from the loaded production images instead of building or pulling:
+#   docker compose -f compose.yaml -f production/compose.production.yaml --env-file .env --env-file images.env up -d --no-build
+# images.env (written by build.sh) names the three images. Never add --build, and do not run update.sh: both replace
+# these images with others.
+services:
+  omb:
+    image: ${CLINICLE_IMAGE:?set it with --env-file images.env}
+    build: !reset null
+    pull_policy: never
+  documents:
+    image: ${CLINICLE_DOCUMENTS_IMAGE:?set it with --env-file images.env}
+    build: !reset null
+    pull_policy: never
+  sandbox:
+    image: ${CLINICLE_DOCUMENTS_IMAGE:?set it with --env-file images.env}
+    pull_policy: never
+  speech:
+    image: ${OMB_SPEECH_IMAGE:?set it with --env-file images.env}
+    build: !reset null
+    pull_policy: never

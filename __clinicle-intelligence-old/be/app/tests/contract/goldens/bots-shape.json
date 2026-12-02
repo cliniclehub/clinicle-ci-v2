@@ -1,0 +1,62 @@
+{
+  "status": 200,
+  "keys": [
+    "botQueuedMessages",
+    "bots",
+    "computerControl",
+    "groups",
+    "sections"
+  ],
+  "bots": [
+    {
+      "keys": [
+        "activeLeafId",
+        "approvalMode",
+        "avatarUrl",
+        "chiefOfStaff",
+        "color",
+        "createdAt",
+        "defaultBot",
+        "description",
+        "hidden",
+        "id",
+        "mainThreadId",
+        "messages",
+        "modelSelection",
+        "name",
+        "notifications",
+        "soul",
+        "soulHash",
+        "tasks",
+        "threadId",
+        "title",
+        "unread",
+        "waitingForTeammates"
+      ],
+      "name": "Clinicle Intelligence",
+      "chiefOfStaff": true,
+      "hidden": false,
+      "approvalMode": "full",
+      "modelSelection": {
+        "instanceId": "claude",
+        "model": "claude-sonnet-5"
+      },
+      "color": "chrome",
+      "taskKeys": [
+        "activity",
+        "busy",
+        "createdAt",
+        "followsBotModel",
+        "modelSelection",
+        "threadId",
+        "title",
+        "unread",
+        "updatedAt",
+        "waitingForTeammates"
+      ],
+      "threadIsMain": true
+    }
+  ],
+  "sections": [],
+  "groups": []
+}

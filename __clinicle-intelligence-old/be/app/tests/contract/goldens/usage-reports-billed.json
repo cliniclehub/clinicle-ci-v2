@@ -1,0 +1,262 @@
+[
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"bot\",\"groups\":[{\"key\":\"bot:b-1\",\"label\":\"Ada\",\"turns\":23,\"input\":100000000000000000000,\"output\":12345678901235474,\"cachedInput\":29,\"costUsd\":2.6500000999999997,\"estimatedUsd\":null,\"unpriced\":5,\"billableUsd\":300185185183518.5},{\"key\":\"bot:b-2\",\"label\":\"b-2\",\"turns\":2,\"input\":200,\"output\":100,\"cachedInput\":0,\"costUsd\":0.25,\"estimatedUsd\":0.2,\"unpriced\":0,\"billableUsd\":0.0021},{\"key\":\"bot:b-gone\",\"label\":\"Gone\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.03,\"estimatedUsd\":0.03,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"bot:b-own\",\"label\":\"Own\",\"turns\":2,\"input\":200,\"output\":100,\"cachedInput\":0,\"costUsd\":0.02,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0021}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=model",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"model\",\"groups\":[{\"key\":\"model:codex/m-3\",\"label\":\"m-3\",\"turns\":1,\"input\":3,\"output\":4,\"cachedInput\":9,\"costUsd\":2.5,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":7.5e-06},{\"key\":\"model:claude/m-1\",\"label\":\"m-1\",\"turns\":22,\"input\":100000000000000000000,\"output\":12345678901235518,\"cachedInput\":20,\"costUsd\":0.4100001000000001,\"estimatedUsd\":0.23,\"unpriced\":4,\"billableUsd\":300185185183518.5},{\"key\":\"model:claude/m-2\",\"label\":\"m-2\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"model:undefined/m-2\",\"label\":\"m-2\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"model:claude/m\\r1\",\"label\":\"m\\r1\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"model:codex/m-1\",\"label\":\"m-1\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"model:undefined/m-1\",\"label\":\"m-1\",\"turns\":1,\"input\":0,\"output\":2,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":3e-06}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=user",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"user\",\"groups\":[{\"key\":\"owner\",\"label\":\"This computer\",\"turns\":10,\"input\":100000000000000000000,\"output\":12345678901234874,\"cachedInput\":29,\"costUsd\":2.5499999999999994,\"estimatedUsd\":null,\"unpriced\":3,\"billableUsd\":300185185183518.5},{\"key\":\"user:carol@x.test\",\"label\":\"carol@x.test\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.2,\"estimatedUsd\":0.2,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"user:bob@example.com\",\"label\":\"Bob@Example.COM\",\"turns\":2,\"input\":101,\"output\":50,\"cachedInput\":0,\"costUsd\":0.05,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":0.0010557},{\"key\":\"helper\",\"label\":\"Helper model\",\"turns\":2,\"input\":200,\"output\":100,\"cachedInput\":0,\"costUsd\":0.04,\"estimatedUsd\":0.03,\"unpriced\":0,\"billableUsd\":0.0021},{\"key\":\"user:unknown\",\"label\":\"Signed-in user\",\"turns\":2,\"input\":200,\"output\":100,\"cachedInput\":0,\"costUsd\":0.0100001,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0021},{\"key\":\"routine:r-secret\",\"label\":\"Routine: Private stuff\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"user:dan@x.test\",\"label\":\"dan@x.test\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"user:guest\",\"label\":\"Guest\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"routine:r-1\",\"label\":\"Routine: r-1\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"routine:7\",\"label\":\"Routine: No id\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"user:ànna@x.test\",\"label\":\"ÀNNA@X.TEST\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"user:σας@x.test\",\"label\":\"ΣΑΣ@X.TEST\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"user:@x.test\",\"label\":\"@x.test\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"routine:private\",\"label\":\"Private routine\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"routine:\",\"label\":\"Routine: \",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"user:eve@x.test\",\"label\":\"eve@x.test\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":0.00105}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=day",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"day\",\"groups\":[{\"key\":\"day:2026-09\",\"label\":\"2026-09\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"day:2026-09-01\",\"label\":\"2026-09-01\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":20,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000996},{\"key\":\"day:2026-09-02\",\"label\":\"2026-09-02\",\"turns\":1,\"input\":1,\"output\":0,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":5.7e-06},{\"key\":\"day:2026-09-03\",\"label\":\"2026-09-03\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.2,\"estimatedUsd\":0.2,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-04\",\"label\":\"2026-09-04\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-05\",\"label\":\"2026-09-05\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-06\",\"label\":\"2026-09-06\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.03,\"estimatedUsd\":0.03,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-07\",\"label\":\"2026-09-07\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"day:2026-09-08\",\"label\":\"2026-09-08\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-09\",\"label\":\"2026-09-09\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":1e-07,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-10\",\"label\":\"2026-09-10\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-11\",\"label\":\"2026-09-11\",\"turns\":1,\"input\":100000000000000000000,\"output\":12345678901234568,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":300185185183518.5},{\"key\":\"day:2026-09-12\",\"label\":\"2026-09-12\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"day:2026-09-13\",\"label\":\"2026-09-13\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-14\",\"label\":\"2026-09-14\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-15\",\"label\":\"2026-09-15\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-16\",\"label\":\"2026-09-16\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-17\",\"label\":\"2026-09-17\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-18\",\"label\":\"2026-09-18\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-20\",\"label\":\"2026-09-20\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"day:2026-09-21\",\"label\":\"2026-09-21\",\"turns\":1,\"input\":3,\"output\":4,\"cachedInput\":9,\"costUsd\":2.5,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":7.5e-06},{\"key\":\"day:2026-09-22\",\"label\":\"2026-09-22\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-30\",\"label\":\"2026-09-30\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-10-02\",\"label\":\"2026-10-02\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-10-06\",\"label\":\"2026-10-06\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.05,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-10-09\",\"label\":\"2026-10-09\",\"turns\":1,\"input\":0,\"output\":2,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":3e-06},{\"key\":\"day:2026-10-11\",\"label\":\"2026-10-11\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-10-31\",\"label\":\"2026-10-31\",\"turns\":1,\"input\":0,\"output\":0,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":0}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=engine",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"engine\",\"groups\":[{\"key\":\"engine:codex\",\"label\":\"codex\",\"turns\":2,\"input\":103,\"output\":54,\"cachedInput\":9,\"costUsd\":2.51,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0001325},{\"key\":\"engine:claude\",\"label\":\"claude\",\"turns\":24,\"input\":100000000000000000000,\"output\":12345678901235618,\"cachedInput\":20,\"costUsd\":0.4300001000000001,\"estimatedUsd\":0.23,\"unpriced\":4,\"billableUsd\":300185185183518.5},{\"key\":\"engine:undefined\",\"turns\":2,\"input\":100,\"output\":52,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":0.000203}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=routine",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"routine\",\"groups\":[{\"key\":\"manual\",\"label\":\"Not from a routine\",\"turns\":22,\"input\":100000000000000000000,\"output\":12345678901235424,\"cachedInput\":29,\"costUsd\":2.7000000999999996,\"estimatedUsd\":0.03,\"unpriced\":5,\"billableUsd\":300185185183518.5},{\"key\":\"routine:r-1\",\"label\":\"Nightly\",\"turns\":2,\"input\":200,\"output\":100,\"cachedInput\":0,\"costUsd\":0.21000000000000002,\"estimatedUsd\":0.2,\"unpriced\":0,\"billableUsd\":0.0021},{\"key\":\"routine:r-secret\",\"label\":\"Private stuff\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"routine:7\",\"label\":\"No id\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"routine:private\",\"label\":\"Whatever\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"routine:\",\"label\":\"\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=department",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-08-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"department\",\"groups\":[{\"key\":\"department:\",\"label\":\"\",\"turns\":23,\"input\":100000000000000000000,\"output\":12345678901235474,\"cachedInput\":9,\"costUsd\":2.9100000999999995,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},{\"key\":\"department:Sales\",\"label\":\"Sales\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":20,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000996},{\"key\":\"department:HR\",\"label\":\"HR\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"department:Ops\",\"label\":\"Ops\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"department:-1\",\"label\":\"-1\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"department:5\",\"label\":5,\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":28,\"input\":100000000000000000000,\"output\":12345678901235724,\"cachedInput\":29,\"costUsd\":2.9500000999999996,\"estimatedUsd\":0.23,\"unpriced\":5,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=nope",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"groupBy must be one of bot, model, user, day, engine, routine, department\"}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"groupBy must be one of bot, model, user, day, engine, routine, department\"}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-08-01&to=2026-10-31&groupBy=Bot",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"groupBy must be one of bot, model, user, day, engine, routine, department\"}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-02-31",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-11-20&to=2026-11-01",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/usage?from=2025-01-01&to=2026-06-01",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/usage?from=2026-09-15&to=2026-09-30&from=2026-08-01",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-09-15T00:00:00.000Z\",\"to\":\"2026-09-30T23:59:59.999Z\",\"groupBy\":\"bot\",\"groups\":[{\"key\":\"bot:b-1\",\"label\":\"Ada\",\"turns\":7,\"input\":603,\"output\":304,\"cachedInput\":9,\"costUsd\":2.5599999999999996,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.005382499999999999},{\"key\":\"bot:b-own\",\"label\":\"Ada\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":8,\"input\":703,\"output\":354,\"cachedInput\":9,\"costUsd\":2.57,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.006432499999999999},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?from=2026%2D09%2D01&to=2026-09-30&groupBy=day",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-09-01T00:00:00.000Z\",\"to\":\"2026-09-30T23:59:59.999Z\",\"groupBy\":\"day\",\"groups\":[{\"key\":\"day:2026-09\",\"label\":\"2026-09\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"day:2026-09-01\",\"label\":\"2026-09-01\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":20,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000996},{\"key\":\"day:2026-09-02\",\"label\":\"2026-09-02\",\"turns\":1,\"input\":1,\"output\":0,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":5.7e-06},{\"key\":\"day:2026-09-03\",\"label\":\"2026-09-03\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.2,\"estimatedUsd\":0.2,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-04\",\"label\":\"2026-09-04\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-05\",\"label\":\"2026-09-05\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-06\",\"label\":\"2026-09-06\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.03,\"estimatedUsd\":0.03,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-07\",\"label\":\"2026-09-07\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"day:2026-09-08\",\"label\":\"2026-09-08\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-09\",\"label\":\"2026-09-09\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":1e-07,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-10\",\"label\":\"2026-09-10\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-11\",\"label\":\"2026-09-11\",\"turns\":1,\"input\":100000000000000000000,\"output\":12345678901234568,\"cachedInput\":0,\"costUsd\":null,\"estimatedUsd\":null,\"unpriced\":1,\"billableUsd\":300185185183518.5},{\"key\":\"day:2026-09-12\",\"label\":\"2026-09-12\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.0002},{\"key\":\"day:2026-09-13\",\"label\":\"2026-09-13\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-14\",\"label\":\"2026-09-14\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-15\",\"label\":\"2026-09-15\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-16\",\"label\":\"2026-09-16\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-17\",\"label\":\"2026-09-17\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-18\",\"label\":\"2026-09-18\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-20\",\"label\":\"2026-09-20\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.000125},{\"key\":\"day:2026-09-21\",\"label\":\"2026-09-21\",\"turns\":1,\"input\":3,\"output\":4,\"cachedInput\":9,\"costUsd\":2.5,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":7.5e-06},{\"key\":\"day:2026-09-22\",\"label\":\"2026-09-22\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"day:2026-09-30\",\"label\":\"2026-09-30\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":23,\"input\":100000000000000000000,\"output\":12345678901235572,\"cachedInput\":29,\"costUsd\":2.8800000999999997,\"estimatedUsd\":0.23,\"unpriced\":3,\"billableUsd\":300185185183518.5},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage?to=2026-10-31&from=2026-10-01&groupBy=user",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"from\":\"2026-10-01T00:00:00.000Z\",\"to\":\"2026-10-31T23:59:59.999Z\",\"groupBy\":\"user\",\"groups\":[{\"key\":\"user:bob@example.com\",\"label\":\"BOB@example.com\",\"turns\":1,\"input\":100,\"output\":50,\"cachedInput\":0,\"costUsd\":0.05,\"estimatedUsd\":null,\"unpriced\":0,\"billableUsd\":0.00105},{\"key\":\"owner\",\"label\":\"This computer\",\"turns\":3,\"input\":100,\"output\":52,\"cachedInput\":0,\"costUsd\":0.01,\"estimatedUsd\":null,\"unpriced\":2,\"billableUsd\":0.001053}],\"total\":{\"key\":\"total\",\"label\":\"total\",\"turns\":4,\"input\":200,\"output\":102,\"cachedInput\":0,\"costUsd\":0.060000000000000005,\"estimatedUsd\":null,\"unpriced\":2,\"billableUsd\":0.002103},\"budget\":\"<this month>\",\"billing\":{\"currency\":\"EUR\"}}"
+  },
+  {
+    "request": "GET /api/usage.csv?from=2026-08-01&to=2026-10-31",
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": "attachment; filename=\"usage-2026-08-01-2026-10-31.csv\"",
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "time,bot,model,engine,triggered_by,input_tokens,output_tokens,cached_input_tokens,cost_usd,cost_source,billable_usd,thread,department,person\n2026-09-01T00:00:00.000Z,Ada,m-1,claude,This computer,100,50,20,0.01,reported,0.000996,t-1,Sales,\n2026-09-02T10:00:00.000Z,Ada,m-1,claude,Bob@Example.COM,1,0,0,,,0.0000057,t-1,,Bob@Example.COM\n2026-09-03T10:00:00.000Z,b-2,m-1,claude,Routine: Nightly,100,50,0,0.2,estimated,0.00105,t-1,,carol@x.test\n2026-09-04T10:00:00.000Z,Own,m-1,claude,Routine: Private stuff,100,50,0,0.01,reported,0.00105,t-hidden,HR,\n2026-09-05T10:00:00.000Z,Ada,m-1,claude,Bot to bot,100,50,0,0.01,reported,0.00105,t-hidden,Ops,dan@x.test\n2026-09-06T10:00:00.000Z,Gone,m-1,claude,Helper model,100,50,0,0.03,estimated,0.00105,t-hidden,,\n2026-09-07T10:00:00.000Z,Ada,m-2,claude,Guest,100,50,0,0.01,reported,0.0002,t-1,,\n2026-09-08T10:00:00.000Z,Ada,m-1,claude,Signed-in user,100,50,0,0.01,reported,0.00105,t-1,,\n2026-09-09T10:00:00.000Z,Ada,m-1,claude,,100,50,0,1e-7,reported,0.00105,t-1,,\n2026-09-10T10:00:00.000Z,Ada,m-1,claude,Bot to bot,100,50,0,,,0.00105,t-1,,eve@x.test\n2026-09-11T10:00:00.000Z,Ada,m-1,claude,This computer,100000000000000000000,12345678901234568,0,,,300185185183518.5,t-1,,\n2026-09-12T10:00:00.000Z,Ada,m-2,undefined,This computer,100,50,0,0.01,reported,0.0002,t-1,,\n2026-09-13T10:00:00.000Z,b-1,m-1,claude,This computer,100,50,0,0,reported,0.00105,t-1,5,\n2026-09-14T10:00:00.000Z,[object Object],m-1,claude,Routine: r-1,100,50,0,0.01,reported,0.00105,undefined,,\n2026-09-15T10:00:00.000Z,Ada,m-1,claude,Helper model,100,50,0,0.01,reported,0.00105,42,,\n2026-09-16T10:00:00.000Z,Ada,m-1,claude,Routine: No id,100,50,0,0.01,reported,0.00105,,,\n2026-09-17T12:00:00+02:00,Zoë 🚀,m-1,claude,ÀNNA@X.TEST,100,50,0,0.01,reported,0.00105,t-1,,ÀNNA@X.TEST\n2026-09-18T10:00:00,Ada,m-1,claude,ΣΑΣ@X.TEST,100,50,0,0.01,reported,0.00105,t-1,,ΣΑΣ@X.TEST\n2026-09-30T23:59:59.999Z,'=SUM(A1),m-1,claude,'@x.test,100,50,0,0.01,reported,0.00105,t-1,'-1,'@x.test\n2026-09,\"Ada, \"\"the\"\" bot\nnext\",\"m\r1\",claude,This computer,100,50,0,0.01,reported,0.000125,\"t,2\",,\n2026-10-02T00:00:00.000Z,Ada,m-1,claude,Private routine,100,50,0,0.01,reported,0.00105,t-1,,\n2026-09-20T10:00:00.000Z,Ada,m-1,codex,Routine: ,100,50,0,0.01,reported,0.000125,t-1,,\n2026-09-21T10:00:00.000Z,Ada,m-3,codex,This computer,3,4,9,2.5,reported,0.0000075,t-1,,\n2026-09-22T10:00:00.000Z,Ada,m-1,claude,This computer,100,50,0,0.01,reported,0.00105,t-1,,\n2026-10-06T10:00:00.000Z,Ada,m-1,claude,BOB@example.com,100,50,0,0.05,reported,0.00105,t-1,,BOB@example.com\n2026-10-31T23:59:59.999Z,Ada,m-1,claude,This computer,0,0,0,,,0,t-1,,\n2026-10-09T00:00:00.000Z,b-1,m-1,undefined,This computer,0,2,0,,,0.000003,undefined,,\n2026-10-11T00:00:00.000Z,caf�,m-1,claude,This computer,100,50,0,0.01,reported,0.00105,t-1,,\n"
+  },
+  {
+    "request": "GET /api/usage.csv?from=bad",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": null,
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"from and to must be YYYY-MM-DD, from no later than to, at most a year apart\"}"
+  },
+  {
+    "request": "GET /api/usage.csv?from=2026-11-01&to=2026-11-20",
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv; charset=utf-8",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": "attachment; filename=\"usage-2026-11-01-2026-11-20.csv\"",
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "time,bot,model,engine,triggered_by,input_tokens,output_tokens,cached_input_tokens,cost_usd,cost_source,billable_usd,thread,department,person\n2026-11-02T10:00:00.000Z,Ada,m-1,claude,5,100,50,0,0.01,reported,0.00105,t-1,,5\n2026-11-03T10:00:00.000Z,Ada,m-1,claude,7,100,50,0,0.01,reported,0.00105,t-1,,\n"
+  },
+  {
+    "request": "GET /api/usage?from=2026-11-01&to=2026-11-20&groupBy=user",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": null,
+      "transfer-encoding": "chunked",
+      "content-disposition": null,
+      "cache-control": "no-store",
+      "x-content-type-options": null
+    },
+    "body": "{\"error\":\"email.toLowerCase is not a function\"}"
+  }
+]

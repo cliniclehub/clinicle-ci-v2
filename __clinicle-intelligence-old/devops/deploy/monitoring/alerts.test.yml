@@ -1,0 +1,118 @@
+# promtool test rules alerts.test.yml (README.md, "Checking the files"): each rule fires past its threshold and its time,
+# and not before.
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="node", instance="node-exporter:9100"}'
+        values: "1 0 0 0"
+      - series: 'up{job="gpu", instance="gpu-exporter:9835"}'
+        values: "1 1 1 1"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: MonitoringTargetDown
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: MonitoringTargetDown
+        exp_alerts:
+          - exp_labels: { severity: warning, job: node, instance: "node-exporter:9100" }
+            exp_annotations: { summary: "node target node-exporter:9100 is not answering" }
+
+  - interval: 1m
+    input_series:
+      # 80%, 90% and 97% full; a tmpfs and a read-only image, both full, are not counted.
+      - series: 'node_filesystem_size_bytes{instance="node-exporter:9100", device="sda1", mountpoint="/", fstype="ext4"}'
+        values: "100x5"
+      - series: 'node_filesystem_avail_bytes{instance="node-exporter:9100", device="sda1", mountpoint="/", fstype="ext4"}'
+        values: "20x5"
+      - series: 'node_filesystem_readonly{instance="node-exporter:9100", device="sda1", mountpoint="/", fstype="ext4"}'
+        values: "0x5"
+      - series: 'node_filesystem_size_bytes{instance="node-exporter:9100", device="sdb1", mountpoint="/data", fstype="xfs"}'
+        values: "100x5"
+      - series: 'node_filesystem_avail_bytes{instance="node-exporter:9100", device="sdb1", mountpoint="/data", fstype="xfs"}'
+        values: "10x5"
+      - series: 'node_filesystem_readonly{instance="node-exporter:9100", device="sdb1", mountpoint="/data", fstype="xfs"}'
+        values: "0x5"
+      - series: 'node_filesystem_size_bytes{instance="node-exporter:9100", device="sdc1", mountpoint="/models", fstype="ext4"}'
+        values: "100x5"
+      - series: 'node_filesystem_avail_bytes{instance="node-exporter:9100", device="sdc1", mountpoint="/models", fstype="ext4"}'
+        values: "3x5"
+      - series: 'node_filesystem_readonly{instance="node-exporter:9100", device="sdc1", mountpoint="/models", fstype="ext4"}'
+        values: "0x5"
+      - series: 'node_filesystem_size_bytes{instance="node-exporter:9100", device="tmpfs", mountpoint="/dev/shm", fstype="tmpfs"}'
+        values: "100x5"
+      - series: 'node_filesystem_avail_bytes{instance="node-exporter:9100", device="tmpfs", mountpoint="/dev/shm", fstype="tmpfs"}'
+        values: "0x5"
+      - series: 'node_filesystem_readonly{instance="node-exporter:9100", device="tmpfs", mountpoint="/dev/shm", fstype="tmpfs"}'
+        values: "0x5"
+      - series: 'node_filesystem_size_bytes{instance="node-exporter:9100", device="loop0", mountpoint="/media/image", fstype="ext4"}'
+        values: "100x5"
+      - series: 'node_filesystem_avail_bytes{instance="node-exporter:9100", device="loop0", mountpoint="/media/image", fstype="ext4"}'
+        values: "0x5"
+      - series: 'node_filesystem_readonly{instance="node-exporter:9100", device="loop0", mountpoint="/media/image", fstype="ext4"}'
+        values: "1x5"
+    alert_rule_test:
+      - eval_time: 0m
+        alertname: DiskAlmostFull
+        exp_alerts:
+          - exp_labels: { severity: warning, instance: "node-exporter:9100", device: sdb1, mountpoint: /data, fstype: xfs }
+            exp_annotations: { summary: "/data is 90% full" }
+      - eval_time: 0m
+        alertname: DiskFull
+        exp_alerts:
+          - exp_labels: { severity: critical, instance: "node-exporter:9100", device: sdc1, mountpoint: /models, fstype: ext4 }
+            exp_annotations: { summary: "/models is 97% full" }
+
+  - interval: 1m
+    input_series:
+      # 95% used from the start.
+      - series: 'node_memory_MemTotal_bytes{instance="node-exporter:9100"}'
+        values: "100x20"
+      - series: 'node_memory_MemAvailable_bytes{instance="node-exporter:9100"}'
+        values: "5x20"
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: MemoryHigh
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: MemoryHigh
+        exp_alerts:
+          - exp_labels: { severity: warning, instance: "node-exporter:9100" }
+            exp_annotations: { summary: "Memory 95% used for 10 minutes" }
+
+  - interval: 1m
+    input_series:
+      # Two CPUs idle 3 s of each 60: 95% busy.
+      - series: 'node_cpu_seconds_total{instance="node-exporter:9100", cpu="0", mode="idle"}'
+        values: "0+3x40"
+      - series: 'node_cpu_seconds_total{instance="node-exporter:9100", cpu="1", mode="idle"}'
+        values: "0+3x40"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: CpuHigh
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: CpuHigh
+        exp_alerts:
+          - exp_labels: { severity: warning, instance: "node-exporter:9100" }
+            exp_annotations: { summary: "CPU 95% busy for 15 minutes" }
+
+  - interval: 1m
+    input_series:
+      - series: 'nvidia_smi_temperature_gpu{uuid="gpu-a"}'
+        values: "90x10"
+      - series: 'nvidia_smi_temperature_gpu{uuid="gpu-b"}'
+        values: "80x10"
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: GpuHot
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: GpuHot
+        exp_alerts:
+          - exp_labels: { severity: warning, uuid: gpu-a }
+            exp_annotations: { summary: "GPU gpu-a at 90 C for 5 minutes" }

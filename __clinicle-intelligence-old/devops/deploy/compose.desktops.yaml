@@ -1,0 +1,50 @@
+# Opt-in: private desktops (Settings → Bot desktops) for either stack, from a Docker-in-Docker daemon of their own.
+#
+#   docker compose -f compose.yaml -f compose.desktops.yaml up -d          # the local stack
+#   docker compose -f docker-compose.yml -f compose.desktops.yaml up -d    # the HTTPS stack
+#
+# The host's /var/run/docker.sock is never mounted: the server gets its own daemon, in `desktops`, which holds only
+# the desktops and their image. That daemon runs privileged, and privileged is root on the host's kernel, so whoever
+# can reach it can reach the host: the server and every bot's shell in `omb`, as with a desktop app run by someone in
+# the host's docker group. Use this only where the bots are trusted that far.
+#
+# The server publishes each desktop's viewer on 127.0.0.1 and proxies it from 127.0.0.1 (be/ai/server/container-computer.ts),
+# and bind-mounts the desktop's folder from /data by path, which the daemon resolves. So `omb` lives in this daemon's
+# network namespace, and the daemon mounts the same `data` volume at the same /data. The desktops themselves get their
+# own networks with internet access, never this loopback, so they cannot reach the server or the daemon.
+#
+# `omb` keeps the namespace it joined when it started. `docker compose restart desktops` restarts `omb` after it, but
+# when `desktops` restarts on its own (a crash, `docker restart`), `up -d` leaves `omb` where it was, still healthy and
+# with no daemon (measured with Compose 5.7.0, Docker 29.9.3): run `docker compose restart omb`.
+services:
+  desktops:
+    image: ${OMB_DESKTOPS_DIND_IMAGE:-docker:29.9.3-dind}
+    privileged: true
+    restart: unless-stopped
+    # TLS off is safe only because this address is the loopback of the namespace `desktops` shares with `omb` alone; never
+    # publish it or give it a port.
+    command: ["dockerd", "--host=tcp://127.0.0.1:2375", "--tls=false"]
+    environment:
+      DOCKER_HOST: tcp://127.0.0.1:2375
+    volumes:
+      # The desktop image (several GB) and the desktops: kept across restarts, so the image is pulled only once.
+      - desktops:/var/lib/docker
+      - data:/data
+    healthcheck:
+      test: ["CMD", "docker", "info", "--format", "{{.ServerVersion}}"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+  omb:
+    network_mode: "service:desktops"
+    depends_on:
+      desktops:
+        condition: service_healthy
+        restart: true
+    environment:
+      DOCKER_HOST: tcp://127.0.0.1:2375
+      # The image's Docker CLI, off PATH unless this file is used (devops/deploy/Dockerfile).
+      OMB_EXTRA_PATH: /opt/openmausbot-docker/bin
+volumes:
+  desktops:

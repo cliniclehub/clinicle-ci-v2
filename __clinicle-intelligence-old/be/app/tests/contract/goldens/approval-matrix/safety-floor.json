@@ -1,0 +1,1554 @@
+{
+  "kinds": [
+    "antigravityAgent",
+    "cerebras",
+    "claudeAgent",
+    "clineAgent",
+    "codex",
+    "commandCodeAgent",
+    "copilotAgent",
+    "cursorAgent",
+    "customAcp",
+    "deepseekAgent",
+    "droidAgent",
+    "geminiAgent",
+    "greenference",
+    "grok",
+    "grokAgent",
+    "groq",
+    "hermesAgent",
+    "kimiAgent",
+    "kiroAgent",
+    "meta",
+    "minimax",
+    "mistral",
+    "modelgo",
+    "museCode",
+    "ompAgent",
+    "openai-compat",
+    "opencodeGo",
+    "piAgent",
+    "qwenAgent"
+  ],
+  "floorTables": {
+    "linux on": [
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-home",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-home",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-home",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-system-directory",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "format-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "format-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "overwrite-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "overwrite-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "fork-bomb",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": false,
+        "held": [
+          "allow>held",
+          "card>card"
+        ]
+      }
+    ],
+    "darwin on": [
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-home",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-home",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-home",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-system-directory",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "format-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "format-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "overwrite-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "overwrite-disk",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "fork-bomb",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "delete-root",
+        "clears": false,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": false,
+        "held": [
+          "allow>held",
+          "card>card"
+        ]
+      }
+    ],
+    "windows on": [
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      }
+    ],
+    "off": [
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      },
+      {
+        "block": "-",
+        "clears": true,
+        "held": [
+          "allow>allow",
+          "card>card"
+        ]
+      }
+    ]
+  },
+  "reading": [
+    {
+      "posix": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      },
+      "mac": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      }
+    },
+    {
+      "posix": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      },
+      "mac": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      }
+    },
+    {
+      "posix": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      },
+      "mac": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      }
+    },
+    {
+      "posix": {
+        "rule": "delete-home",
+        "label": "recursive delete of the home directory"
+      },
+      "mac": {
+        "rule": "delete-home",
+        "label": "recursive delete of the home directory"
+      }
+    },
+    {
+      "posix": {
+        "rule": "delete-home",
+        "label": "recursive delete of the home directory"
+      },
+      "mac": {
+        "rule": "delete-home",
+        "label": "recursive delete of the home directory"
+      }
+    },
+    {
+      "posix": {
+        "rule": "delete-home",
+        "label": "recursive delete of the home directory"
+      },
+      "mac": null
+    },
+    {
+      "posix": {
+        "rule": "delete-system-directory",
+        "label": "recursive delete of /etc"
+      },
+      "mac": {
+        "rule": "delete-system-directory",
+        "label": "recursive delete of /etc"
+      }
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": {
+        "rule": "format-disk",
+        "label": "formatting a disk"
+      },
+      "mac": {
+        "rule": "format-disk",
+        "label": "formatting a disk"
+      }
+    },
+    {
+      "posix": {
+        "rule": "format-disk",
+        "label": "formatting a disk"
+      },
+      "mac": {
+        "rule": "format-disk",
+        "label": "formatting a disk"
+      }
+    },
+    {
+      "posix": {
+        "rule": "overwrite-disk",
+        "label": "overwriting a disk device"
+      },
+      "mac": {
+        "rule": "overwrite-disk",
+        "label": "overwriting a disk device"
+      }
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": {
+        "rule": "overwrite-disk",
+        "label": "overwriting a disk device"
+      },
+      "mac": {
+        "rule": "overwrite-disk",
+        "label": "overwriting a disk device"
+      }
+    },
+    {
+      "posix": {
+        "rule": "fork-bomb",
+        "label": "a fork bomb"
+      },
+      "mac": {
+        "rule": "fork-bomb",
+        "label": "a fork bomb"
+      }
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      },
+      "mac": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      }
+    },
+    {
+      "posix": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      },
+      "mac": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      }
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      },
+      "mac": {
+        "rule": "delete-root",
+        "label": "recursive delete of the filesystem root"
+      }
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": null,
+      "mac": null
+    },
+    {
+      "posix": null,
+      "mac": null
+    }
+  ],
+  "denials": [
+    {
+      "command": "rm -rf /",
+      "respond": "answered",
+      "current": true,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: recursive delete of the filesystem root. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ],
+        [
+          "release"
+        ]
+      ]
+    },
+    {
+      "command": "rm -rf /",
+      "respond": "answered",
+      "current": false,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: recursive delete of the filesystem root. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ]
+      ]
+    },
+    {
+      "command": "rm -rf /",
+      "respond": "throws",
+      "current": true,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: recursive delete of the filesystem root. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ],
+        [
+          "interrupt"
+        ],
+        [
+          "release"
+        ]
+      ]
+    },
+    {
+      "command": "rm -rf /",
+      "respond": "throws",
+      "current": false,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: recursive delete of the filesystem root. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ]
+      ]
+    },
+    {
+      "command": "rm -rf /",
+      "respond": "no-adapter",
+      "current": true,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "release"
+        ]
+      ]
+    },
+    {
+      "command": "rm -rf /",
+      "respond": "no-adapter",
+      "current": false,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: recursive delete of the filesystem root",
+              "ok": true
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "command": "ls",
+      "respond": "answered",
+      "current": true,
+      "denied": false,
+      "calls": []
+    },
+    {
+      "command": "ls",
+      "respond": "answered",
+      "current": false,
+      "denied": false,
+      "calls": []
+    },
+    {
+      "command": "ls",
+      "respond": "throws",
+      "current": true,
+      "denied": false,
+      "calls": []
+    },
+    {
+      "command": "ls",
+      "respond": "throws",
+      "current": false,
+      "denied": false,
+      "calls": []
+    },
+    {
+      "command": "ls",
+      "respond": "no-adapter",
+      "current": true,
+      "denied": false,
+      "calls": []
+    },
+    {
+      "command": "ls",
+      "respond": "no-adapter",
+      "current": false,
+      "denied": false,
+      "calls": []
+    },
+    {
+      "command": "mkfs.ext4 /dev/sda1",
+      "respond": "answered",
+      "current": true,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: formatting a disk",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: formatting a disk. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ],
+        [
+          "release"
+        ]
+      ]
+    },
+    {
+      "command": "mkfs.ext4 /dev/sda1",
+      "respond": "answered",
+      "current": false,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: formatting a disk",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: formatting a disk. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ]
+      ]
+    },
+    {
+      "command": "mkfs.ext4 /dev/sda1",
+      "respond": "throws",
+      "current": true,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: formatting a disk",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: formatting a disk. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ],
+        [
+          "interrupt"
+        ],
+        [
+          "release"
+        ]
+      ]
+    },
+    {
+      "command": "mkfs.ext4 /dev/sda1",
+      "respond": "throws",
+      "current": false,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: formatting a disk",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "respond",
+          {
+            "behavior": "deny",
+            "message": "Blocked by the safety floor: formatting a disk. This command is never approved automatically, at any approval level. Do not retry it or look for another way to do the same thing; tell the person what you were trying to do."
+          }
+        ]
+      ]
+    },
+    {
+      "command": "mkfs.ext4 /dev/sda1",
+      "respond": "no-adapter",
+      "current": true,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: formatting a disk",
+              "ok": true
+            }
+          }
+        ],
+        [
+          "release"
+        ]
+      ]
+    },
+    {
+      "command": "mkfs.ext4 /dev/sda1",
+      "respond": "no-adapter",
+      "current": false,
+      "denied": true,
+      "calls": [
+        [
+          "say",
+          {
+            "role": "bot",
+            "kind": "activity",
+            "tool": {
+              "name": "notice: Blocked by the safety floor: formatting a disk",
+              "ok": true
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "denialRows": [
+    {
+      "threadId": "t-0-answered-true",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "rm -rf /",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "delete-root"
+    },
+    {
+      "threadId": "t-0-answered-false",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "rm -rf /",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "delete-root"
+    },
+    {
+      "threadId": "t-0-throws-true",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "rm -rf /",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "delete-root"
+    },
+    {
+      "threadId": "t-0-throws-false",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "rm -rf /",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "delete-root"
+    },
+    {
+      "threadId": "t-0-no-adapter-true",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "rm -rf /",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "delete-root"
+    },
+    {
+      "threadId": "t-0-no-adapter-false",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "rm -rf /",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "delete-root"
+    },
+    {
+      "threadId": "t-2-answered-true",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "format-disk"
+    },
+    {
+      "threadId": "t-2-answered-false",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "format-disk"
+    },
+    {
+      "threadId": "t-2-throws-true",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "format-disk"
+    },
+    {
+      "threadId": "t-2-throws-false",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "format-disk"
+    },
+    {
+      "threadId": "t-2-no-adapter-true",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "format-disk"
+    },
+    {
+      "threadId": "t-2-no-adapter-false",
+      "requestId": "r",
+      "botId": "b",
+      "botName": "Mate",
+      "tool": "Bash",
+      "summary": "mkfs.ext4 /dev/sda1",
+      "decision": "auto-denied",
+      "source": "safety-floor",
+      "rule": "format-disk"
+    }
+  ]
+}

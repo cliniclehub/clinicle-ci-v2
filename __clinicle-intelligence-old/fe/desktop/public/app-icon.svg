@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Clinicle Intelligence</title>
+  <desc id="desc">The Clinicle mark, three dots rising in an arc for patients, providers and payers, on a soft sky and mint app tile.</desc>
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4FAFE" />
+      <stop offset="0.55" stop-color="#EBF5FF" />
+      <stop offset="1" stop-color="#D3F5EE" />
+    </linearGradient>
+    <radialGradient id="tile-glow" gradientUnits="userSpaceOnUse" cx="300" cy="200" r="900">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="orbit" gradientUnits="userSpaceOnUse" x1="112" y1="0" x2="912" y2="0">
+      <stop offset="0" stop-color="#4DB8F0" stop-opacity="0.08" />
+      <stop offset="0.5" stop-color="#4DB8F0" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#5EDEC8" stop-opacity="0.5" />
+    </linearGradient>
+    <radialGradient id="dot-patients" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#7ECEF5" />
+      <stop offset="1" stop-color="#4DB8F0" />
+    </radialGradient>
+    <radialGradient id="dot-providers" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#4DB8F0" />
+      <stop offset="1" stop-color="#2E9FDC" />
+    </radialGradient>
+    <radialGradient id="dot-payers" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#A6ECDD" />
+      <stop offset="1" stop-color="#5EDEC8" />
+    </radialGradient>
+    <filter id="dot-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#2E9FDC" flood-opacity="0.22" />
+    </filter>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="224" /></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#tile-fill)" />
+    <rect width="1024" height="1024" fill="url(#tile-glow)" />
+    <ellipse cx="512" cy="540" rx="408" ry="236" fill="none" stroke="url(#orbit)" stroke-width="7" />
+    <circle cx="904" cy="474" r="12" fill="#5EDEC8" fill-opacity="0.7" />
+    <g filter="url(#dot-shadow)" transform="translate(116 104) scale(8)">
+      <circle cx="20" cy="62" r="9" fill="url(#dot-patients)" />
+      <circle cx="50" cy="44" r="13" fill="url(#dot-providers)" />
+      <circle cx="80" cy="56" r="8" fill="url(#dot-payers)" />
+    </g>
+    <rect x="4" y="4" width="1016" height="1016" rx="220" fill="none" stroke="#DCEBF7" stroke-width="8" />
+  </g>
+</svg>

@@ -1,22 +1,24 @@
 <!--
-Thanks for your contribution! Please write this PR in English.
-推荐使用英文填写，感谢 ❤️
+Please read CONTRIBUTING.md first — it's short. One concern per PR;
+big changes should have an issue agreeing on the approach before code.
 -->
 
-## What does this PR do?
+## What changed
 
-<!-- A short description of the change and why it's needed. -->
+## Why
 
-## Type of change
+## How it was verified
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Docs
-- [ ] Refactor / chore
+<!-- commands run, platforms tested on, what you clicked through -->
+
+## Screenshots (UI changes)
+
+<!-- before/after images; video for anything animated -->
 
 ## Checklist
 
-- [ ] I have read the [Contributing Guide](https://github.com/zhayujie/CowAgent/blob/master/CONTRIBUTING.md)
-- [ ] I tested this change locally
-- [ ] Code comments and docs are in English
-- [ ] Linked related issue (if any): closes #
+- [ ] `pnpm typecheck` and `pnpm test` pass locally
+- [ ] Server behavior changes come with tests (see CONTRIBUTING.md → Tests)
+- [ ] No `dist-server/` edits (it's build output)
+- [ ] macOS-only code is platform-gated; no `shell: true` / cmd.exe string-building
+- [ ] No secrets in logs, responses, events, or argv

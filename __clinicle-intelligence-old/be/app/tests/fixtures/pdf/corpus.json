@@ -1,0 +1,407 @@
+[
+ {
+  "name": "en_policy_chrome",
+  "producer": "chromium",
+  "kind": "english",
+  "pages": [
+   "Clinicle Medical Centre - Infection Control Policy 2026\nHand hygiene is required before and after every patient contact on the surgical ward.\nAlcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.\nStaff with chapped skin may ask occupational health for a fragrance-free emollient.\nGloves never replace washing; they are removed and discarded between two patients.\nThe infection control nurse audits compliance on a random weekday each month.\nPage 1 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nSterile instruments are packed in the central sterilisation unit on the basement level.\nEach tray carries a barcode label recording the autoclave cycle number and the operator initials.\nAn instrument dropped on the floor of theatre is sent back for reprocessing, never wiped.\nBiological indicators are incubated for 24 hours before the weekly load is released.\nA failed indicator triggers a recall of every tray from that autoclave since the last pass.\nPage 2 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nInsulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.\nOnce opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.\nTemperature excursions are logged on the yellow chart taped to the refrigerator door.\nThe pharmacist on call decides whether stock exposed to warmth may still be dispensed.\nExpired pens go into the purple sharps bin, not the general waste.\nPage 3 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nNight shift starts at seven in the evening and ends at seven the next morning.\nHandover takes place at the bedside using the SBAR format for every patient.\nA nurse may not work more than three consecutive night shifts without a rest day.\nAgency staff receive a badge from security that expires at the end of their shift.\nBreaks are covered by the floating nurse assigned on the roster.\nPage 4 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nPenicillin allergy must be recorded in the electronic record before any antibiotic is prescribed.\nA red wristband marks every patient with a documented severe allergy.\nAnaphylaxis kits are checked on Fridays by the ward sister and the seal number is written down.\nAdrenaline auto-injectors older than their printed date are returned to pharmacy.\nSuspected reactions are reported through the incident system within one working day.\nPage 5 of 5"
+  ],
+  "questions": [
+   {
+    "q": "Hand hygiene is required before and after every patient contact on the surgical ward.",
+    "page": 1
+   },
+   {
+    "q": "Alcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.",
+    "page": 1
+   },
+   {
+    "q": "Sterile instruments are packed in the central sterilisation unit on the basement level.",
+    "page": 2
+   },
+   {
+    "q": "Each tray carries a barcode label recording the autoclave cycle number and the operator initials.",
+    "page": 2
+   },
+   {
+    "q": "Insulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.",
+    "page": 3
+   },
+   {
+    "q": "Once opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.",
+    "page": 3
+   },
+   {
+    "q": "Night shift starts at seven in the evening and ends at seven the next morning.",
+    "page": 4
+   },
+   {
+    "q": "Handover takes place at the bedside using the SBAR format for every patient.",
+    "page": 4
+   },
+   {
+    "q": "Penicillin allergy must be recorded in the electronic record before any antibiotic is prescribed.",
+    "page": 5
+   },
+   {
+    "q": "A red wristband marks every patient with a documented severe allergy.",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "name": "en_policy_weasy",
+  "producer": "weasyprint",
+  "kind": "english",
+  "pages": [
+   "Clinicle Medical Centre - Infection Control Policy 2026\nHand hygiene is required before and after every patient contact on the surgical ward.\nAlcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.\nStaff with chapped skin may ask occupational health for a fragrance-free emollient.\nGloves never replace washing; they are removed and discarded between two patients.\nThe infection control nurse audits compliance on a random weekday each month.\nPage 1 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nSterile instruments are packed in the central sterilisation unit on the basement level.\nEach tray carries a barcode label recording the autoclave cycle number and the operator initials.\nAn instrument dropped on the floor of theatre is sent back for reprocessing, never wiped.\nBiological indicators are incubated for 24 hours before the weekly load is released.\nA failed indicator triggers a recall of every tray from that autoclave since the last pass.\nPage 2 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nInsulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.\nOnce opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.\nTemperature excursions are logged on the yellow chart taped to the refrigerator door.\nThe pharmacist on call decides whether stock exposed to warmth may still be dispensed.\nExpired pens go into the purple sharps bin, not the general waste.\nPage 3 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nNight shift starts at seven in the evening and ends at seven the next morning.\nHandover takes place at the bedside using the SBAR format for every patient.\nA nurse may not work more than three consecutive night shifts without a rest day.\nAgency staff receive a badge from security that expires at the end of their shift.\nBreaks are covered by the floating nurse assigned on the roster.\nPage 4 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nPenicillin allergy must be recorded in the electronic record before any antibiotic is prescribed.\nA red wristband marks every patient with a documented severe allergy.\nAnaphylaxis kits are checked on Fridays by the ward sister and the seal number is written down.\nAdrenaline auto-injectors older than their printed date are returned to pharmacy.\nSuspected reactions are reported through the incident system within one working day.\nPage 5 of 5"
+  ],
+  "questions": [
+   {
+    "q": "Hand hygiene is required before and after every patient contact on the surgical ward.",
+    "page": 1
+   },
+   {
+    "q": "Alcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.",
+    "page": 1
+   },
+   {
+    "q": "Sterile instruments are packed in the central sterilisation unit on the basement level.",
+    "page": 2
+   },
+   {
+    "q": "Each tray carries a barcode label recording the autoclave cycle number and the operator initials.",
+    "page": 2
+   },
+   {
+    "q": "Insulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.",
+    "page": 3
+   },
+   {
+    "q": "Once opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.",
+    "page": 3
+   },
+   {
+    "q": "Night shift starts at seven in the evening and ends at seven the next morning.",
+    "page": 4
+   },
+   {
+    "q": "Handover takes place at the bedside using the SBAR format for every patient.",
+    "page": 4
+   },
+   {
+    "q": "Penicillin allergy must be recorded in the electronic record before any antibiotic is prescribed.",
+    "page": 5
+   },
+   {
+    "q": "A red wristband marks every patient with a documented severe allergy.",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "name": "en_policy_cups",
+  "producer": "cupsfilter",
+  "kind": "english",
+  "pages": [
+   "Clinicle Medical Centre - Infection Control Policy 2026\nHand hygiene is required before and after every patient contact on the surgical ward.\nAlcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.\nStaff with chapped skin may ask occupational health for a fragrance-free emollient.\nGloves never replace washing; they are removed and discarded between two patients.\nThe infection control nurse audits compliance on a random weekday each month.\nPage 1 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nSterile instruments are packed in the central sterilisation unit on the basement level.\nEach tray carries a barcode label recording the autoclave cycle number and the operator initials.\nAn instrument dropped on the floor of theatre is sent back for reprocessing, never wiped.\nBiological indicators are incubated for 24 hours before the weekly load is released.\nA failed indicator triggers a recall of every tray from that autoclave since the last pass.\nPage 2 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nInsulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.\nOnce opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.\nTemperature excursions are logged on the yellow chart taped to the refrigerator door.\nThe pharmacist on call decides whether stock exposed to warmth may still be dispensed.\nExpired pens go into the purple sharps bin, not the general waste.\nPage 3 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nNight shift starts at seven in the evening and ends at seven the next morning.\nHandover takes place at the bedside using the SBAR format for every patient.\nA nurse may not work more than three consecutive night shifts without a rest day.\nAgency staff receive a badge from security that expires at the end of their shift.\nBreaks are covered by the floating nurse assigned on the roster.\nPage 4 of 5",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nPenicillin allergy must be recorded in the electronic record before any antibiotic is prescribed.\nA red wristband marks every patient with a documented severe allergy.\nAnaphylaxis kits are checked on Fridays by the ward sister and the seal number is written down.\nAdrenaline auto-injectors older than their printed date are returned to pharmacy.\nSuspected reactions are reported through the incident system within one working day.\nPage 5 of 5"
+  ],
+  "questions": [
+   {
+    "q": "Hand hygiene is required before and after every patient contact on the surgical ward.",
+    "page": 1
+   },
+   {
+    "q": "Alcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.",
+    "page": 1
+   },
+   {
+    "q": "Sterile instruments are packed in the central sterilisation unit on the basement level.",
+    "page": 2
+   },
+   {
+    "q": "Each tray carries a barcode label recording the autoclave cycle number and the operator initials.",
+    "page": 2
+   },
+   {
+    "q": "Insulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.",
+    "page": 3
+   },
+   {
+    "q": "Once opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.",
+    "page": 3
+   },
+   {
+    "q": "Night shift starts at seven in the evening and ends at seven the next morning.",
+    "page": 4
+   },
+   {
+    "q": "Handover takes place at the bedside using the SBAR format for every patient.",
+    "page": 4
+   },
+   {
+    "q": "Penicillin allergy must be recorded in the electronic record before any antibiotic is prescribed.",
+    "page": 5
+   },
+   {
+    "q": "A red wristband marks every patient with a documented severe allergy.",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "name": "en_policy_hand",
+  "producer": "hand-written",
+  "kind": "english",
+  "pages": [
+   "Clinicle Medical Centre - Infection Control Policy 2026\nHand hygiene is required before and after every patient contact on the surgical ward.\nAlcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.\nStaff with chapped skin may ask occupational health for a fragrance-free emollient.\nGloves never replace washing; they are removed and discarded between two patients.\nThe infection control nurse audits compliance on a random weekday each month.\nPage 1 of 3",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nSterile instruments are packed in the central sterilisation unit on the basement level.\nEach tray carries a barcode label recording the autoclave cycle number and the operator initials.\nAn instrument dropped on the floor of theatre is sent back for reprocessing, never wiped.\nBiological indicators are incubated for 24 hours before the weekly load is released.\nA failed indicator triggers a recall of every tray from that autoclave since the last pass.\nPage 2 of 3",
+   "Clinicle Medical Centre - Infection Control Policy 2026\nInsulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.\nOnce opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.\nTemperature excursions are logged on the yellow chart taped to the refrigerator door.\nThe pharmacist on call decides whether stock exposed to warmth may still be dispensed.\nExpired pens go into the purple sharps bin, not the general waste.\nPage 3 of 3"
+  ],
+  "questions": [
+   {
+    "q": "Hand hygiene is required before and after every patient contact on the surgical ward.",
+    "page": 1
+   },
+   {
+    "q": "Alcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.",
+    "page": 1
+   },
+   {
+    "q": "Sterile instruments are packed in the central sterilisation unit on the basement level.",
+    "page": 2
+   },
+   {
+    "q": "Each tray carries a barcode label recording the autoclave cycle number and the operator initials.",
+    "page": 2
+   },
+   {
+    "q": "Insulin pens are stored in the pharmacy refrigerator between 2 and 8 degrees Celsius.",
+    "page": 3
+   },
+   {
+    "q": "Once opened, a pen stays at room temperature for no longer than 28 days and is dated by hand.",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "name": "en_table_chrome",
+  "producer": "chromium",
+  "kind": "table",
+  "pages": [
+   "Department Extension Opening hours Manager\nRadiology 4410 07:00-22:00 Dr. Hana Saleh\nPhysiotherapy 4532 08:00-16:00 Omar Khalil\nDermatology 4671 09:00-17:00 Dr. Lina Farouk\nPaediatrics 4789 24 hours Dr. Sami Odeh\nOphthalmology 4815 08:30-15:30 Dr. Rania Aziz"
+  ],
+  "questions": []
+ },
+ {
+  "name": "en_table_weasy",
+  "producer": "weasyprint",
+  "kind": "table",
+  "pages": [
+   "Department Extension Opening hours Manager\nRadiology 4410 07:00-22:00 Dr. Hana Saleh\nPhysiotherapy 4532 08:00-16:00 Omar Khalil\nDermatology 4671 09:00-17:00 Dr. Lina Farouk\nPaediatrics 4789 24 hours Dr. Sami Odeh\nOphthalmology 4815 08:30-15:30 Dr. Rania Aziz"
+  ],
+  "questions": []
+ },
+ {
+  "name": "csv_grid_cups",
+  "producer": "cupsfilter",
+  "kind": "table",
+  "pages": [
+   "Code,Item,Dose,Unit,Stock\nAMX500,Amoxicillin capsules,500,mg,1200\nPCM1G,Paracetamol tablets,1000,mg,3400\nIBU400,Ibuprofen tablets,400,mg,860\nOMP20,Omeprazole capsules,20,mg,975\nMTF850,Metformin tablets,850,mg,2150"
+  ],
+  "questions": []
+ },
+ {
+  "name": "ar_table_chrome",
+  "producer": "chromium",
+  "kind": "arabic-table",
+  "pages": [
+   "الفرع الهاتف ساعات العمل المدير\nالرياض 0114567890 8:00-22:00 سارة العتيبي\nجدة 0126543210 9:00-23:00 خالد الحربي\nالدمام 0138765432 7:30-21:30 منى القحطاني"
+  ],
+  "questions": []
+ },
+ {
+  "name": "ar_policy_chrome_geeza",
+  "producer": "chromium",
+  "kind": "arabic",
+  "pages": [
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nخلال شهر رمضان تعمل جميع الفروع من الساعة 8 مساء حتى الساعة 2 صباحا، وتغلق يوم الجمعة.\nيجب على الممرضة غسل اليدين بالماء والصابون قبل كل زيارة للمريض.\nيتم تعقيم الأدوات الجراحية في وحدة التعقيم المركزية كل صباح.\nيحتفظ قسم الصيدلية بمخزون الأنسولين في ثلاجة مخصصة بدرجة حرارة بين 2 و 8 درجات.\nPage 1 of 3",
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nتبدأ مناوبة التمريض الليلية في الساعة السابعة مساء وتنتهي في السابعة صباحا.\nيمنع إدخال الطعام إلى غرفة العمليات تحت أي ظرف.\nيجب تسجيل حساسية المريض من البنسلين في الملف الطبي الإلكتروني.\nيستقبل فرع الرياض (Allure Riyadh) المراجعين من الأحد إلى الخميس.\nPage 2 of 3",
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nتجرى مراجعة سياسة مكافحة العدوى مرة كل سنة بإشراف مدير الجودة.\nرقم الطوارئ الداخلي هو 5555 ويعمل على مدار الساعة.\nيحصل الموظف الجديد على تدريب الإنعاش القلبي خلال أول 30 يوما من التعيين.\nتحفظ عينات الدم في المختبر لمدة 72 ساعة قبل التخلص منها.\nPage 3 of 3"
+  ],
+  "questions": [
+   {
+    "q": "خلال شهر رمضان تعمل جميع الفروع من الساعة 8 مساء حتى الساعة 2 صباحا، وتغلق يوم الجمعة.",
+    "page": 1
+   },
+   {
+    "q": "يجب على الممرضة غسل اليدين بالماء والصابون قبل كل زيارة للمريض.",
+    "page": 1
+   },
+   {
+    "q": "تبدأ مناوبة التمريض الليلية في الساعة السابعة مساء وتنتهي في السابعة صباحا.",
+    "page": 2
+   },
+   {
+    "q": "يمنع إدخال الطعام إلى غرفة العمليات تحت أي ظرف.",
+    "page": 2
+   },
+   {
+    "q": "تجرى مراجعة سياسة مكافحة العدوى مرة كل سنة بإشراف مدير الجودة.",
+    "page": 3
+   },
+   {
+    "q": "رقم الطوارئ الداخلي هو 5555 ويعمل على مدار الساعة.",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "name": "ar_policy_chrome_times",
+  "producer": "chromium",
+  "kind": "arabic",
+  "pages": [
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nخلال شهر رمضان تعمل جميع الفروع من الساعة 8 مساء حتى الساعة 2 صباحا، وتغلق يوم الجمعة.\nيجب على الممرضة غسل اليدين بالماء والصابون قبل كل زيارة للمريض.\nيتم تعقيم الأدوات الجراحية في وحدة التعقيم المركزية كل صباح.\nيحتفظ قسم الصيدلية بمخزون الأنسولين في ثلاجة مخصصة بدرجة حرارة بين 2 و 8 درجات.\nPage 1 of 3",
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nتبدأ مناوبة التمريض الليلية في الساعة السابعة مساء وتنتهي في السابعة صباحا.\nيمنع إدخال الطعام إلى غرفة العمليات تحت أي ظرف.\nيجب تسجيل حساسية المريض من البنسلين في الملف الطبي الإلكتروني.\nيستقبل فرع الرياض (Allure Riyadh) المراجعين من الأحد إلى الخميس.\nPage 2 of 3",
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nتجرى مراجعة سياسة مكافحة العدوى مرة كل سنة بإشراف مدير الجودة.\nرقم الطوارئ الداخلي هو 5555 ويعمل على مدار الساعة.\nيحصل الموظف الجديد على تدريب الإنعاش القلبي خلال أول 30 يوما من التعيين.\nتحفظ عينات الدم في المختبر لمدة 72 ساعة قبل التخلص منها.\nPage 3 of 3"
+  ],
+  "questions": [
+   {
+    "q": "خلال شهر رمضان تعمل جميع الفروع من الساعة 8 مساء حتى الساعة 2 صباحا، وتغلق يوم الجمعة.",
+    "page": 1
+   },
+   {
+    "q": "يجب على الممرضة غسل اليدين بالماء والصابون قبل كل زيارة للمريض.",
+    "page": 1
+   },
+   {
+    "q": "تبدأ مناوبة التمريض الليلية في الساعة السابعة مساء وتنتهي في السابعة صباحا.",
+    "page": 2
+   },
+   {
+    "q": "يمنع إدخال الطعام إلى غرفة العمليات تحت أي ظرف.",
+    "page": 2
+   },
+   {
+    "q": "تجرى مراجعة سياسة مكافحة العدوى مرة كل سنة بإشراف مدير الجودة.",
+    "page": 3
+   },
+   {
+    "q": "رقم الطوارئ الداخلي هو 5555 ويعمل على مدار الساعة.",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "name": "ar_policy_weasy",
+  "producer": "weasyprint",
+  "kind": "arabic",
+  "pages": [
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nخلال شهر رمضان تعمل جميع الفروع من الساعة 8 مساء حتى الساعة 2 صباحا، وتغلق يوم الجمعة.\nيجب على الممرضة غسل اليدين بالماء والصابون قبل كل زيارة للمريض.\nيتم تعقيم الأدوات الجراحية في وحدة التعقيم المركزية كل صباح.\nيحتفظ قسم الصيدلية بمخزون الأنسولين في ثلاجة مخصصة بدرجة حرارة بين 2 و 8 درجات.\nPage 1 of 3",
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nتبدأ مناوبة التمريض الليلية في الساعة السابعة مساء وتنتهي في السابعة صباحا.\nيمنع إدخال الطعام إلى غرفة العمليات تحت أي ظرف.\nيجب تسجيل حساسية المريض من البنسلين في الملف الطبي الإلكتروني.\nيستقبل فرع الرياض (Allure Riyadh) المراجعين من الأحد إلى الخميس.\nPage 2 of 3",
+   "مركز كلينيكل الطبي - دليل السياسات والإجراءات\nتجرى مراجعة سياسة مكافحة العدوى مرة كل سنة بإشراف مدير الجودة.\nرقم الطوارئ الداخلي هو 5555 ويعمل على مدار الساعة.\nيحصل الموظف الجديد على تدريب الإنعاش القلبي خلال أول 30 يوما من التعيين.\nتحفظ عينات الدم في المختبر لمدة 72 ساعة قبل التخلص منها.\nPage 3 of 3"
+  ],
+  "questions": [
+   {
+    "q": "خلال شهر رمضان تعمل جميع الفروع من الساعة 8 مساء حتى الساعة 2 صباحا، وتغلق يوم الجمعة.",
+    "page": 1
+   },
+   {
+    "q": "يجب على الممرضة غسل اليدين بالماء والصابون قبل كل زيارة للمريض.",
+    "page": 1
+   },
+   {
+    "q": "تبدأ مناوبة التمريض الليلية في الساعة السابعة مساء وتنتهي في السابعة صباحا.",
+    "page": 2
+   },
+   {
+    "q": "يمنع إدخال الطعام إلى غرفة العمليات تحت أي ظرف.",
+    "page": 2
+   },
+   {
+    "q": "تجرى مراجعة سياسة مكافحة العدوى مرة كل سنة بإشراف مدير الجودة.",
+    "page": 3
+   },
+   {
+    "q": "رقم الطوارئ الداخلي هو 5555 ويعمل على مدار الساعة.",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "name": "mixed_chrome",
+  "producer": "chromium",
+  "kind": "mixed",
+  "pages": [
+   "Clinic hours for the Jeddah branch are listed below in Arabic and English.\nيستقبل فرع جدة المراجعين من الساعة 9 صباحا حتى الساعة 10 مساء.\nThe dental clinic consultation fee is 250 SAR including the first x-ray.\nتبلغ رسوم الاستشارة في عيادة الأسنان 250 ريالا شاملة الأشعة الأولى.\nللحجز اتصل على الرقم 920012345 أو راسلنا عبر booking@clinicle.example",
+   "Patients parking closes at midnight; the barrier code changes every Sunday.\nيغلق موقف السيارات الخاص بالمرضى عند منتصف الليل ويتغير رمز البوابة كل أحد.\nAntibiotics are dispensed only against a prescription from a licensed doctor.\nيتم صرف المضادات الحيوية بوصفة طبية فقط من طبيب مرخص."
+  ],
+  "questions": [
+   {
+    "q": "يستقبل فرع جدة المراجعين من الساعة 9 صباحا حتى الساعة 10 مساء.",
+    "page": 1
+   },
+   {
+    "q": "The dental clinic consultation fee is 250 SAR including the first x-ray.",
+    "page": 1
+   },
+   {
+    "q": "يغلق موقف السيارات الخاص بالمرضى عند منتصف الليل ويتغير رمز البوابة كل أحد.",
+    "page": 2
+   },
+   {
+    "q": "Antibiotics are dispensed only against a prescription from a licensed doctor.",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "name": "mixed_weasy",
+  "producer": "weasyprint",
+  "kind": "mixed",
+  "pages": [
+   "Clinic hours for the Jeddah branch are listed below in Arabic and English.\nيستقبل فرع جدة المراجعين من الساعة 9 صباحا حتى الساعة 10 مساء.\nThe dental clinic consultation fee is 250 SAR including the first x-ray.\nتبلغ رسوم الاستشارة في عيادة الأسنان 250 ريالا شاملة الأشعة الأولى.\nللحجز اتصل على الرقم 920012345 أو راسلنا عبر booking@clinicle.example",
+   "Patients parking closes at midnight; the barrier code changes every Sunday.\nيغلق موقف السيارات الخاص بالمرضى عند منتصف الليل ويتغير رمز البوابة كل أحد.\nAntibiotics are dispensed only against a prescription from a licensed doctor.\nيتم صرف المضادات الحيوية بوصفة طبية فقط من طبيب مرخص."
+  ],
+  "questions": [
+   {
+    "q": "يستقبل فرع جدة المراجعين من الساعة 9 صباحا حتى الساعة 10 مساء.",
+    "page": 1
+   },
+   {
+    "q": "The dental clinic consultation fee is 250 SAR including the first x-ray.",
+    "page": 1
+   },
+   {
+    "q": "يغلق موقف السيارات الخاص بالمرضى عند منتصف الليل ويتغير رمز البوابة كل أحد.",
+    "page": 2
+   },
+   {
+    "q": "Antibiotics are dispensed only against a prescription from a licensed doctor.",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "name": "scanned_image",
+  "producer": "pillow",
+  "kind": "scanned",
+  "pages": [
+   "Hand hygiene is required before and after every patient contact on the surgical ward.\nAlcohol rub with at least 70 percent ethanol is placed beside each bed and refilled every Monday.\nStaff with chapped skin may ask occupational health for a fragrance-free emollient.\nGloves never replace washing; they are removed and discarded between two patients.\nThe infection control nurse audits compliance on a random weekday each month."
+  ],
+  "questions": []
+ }
+]

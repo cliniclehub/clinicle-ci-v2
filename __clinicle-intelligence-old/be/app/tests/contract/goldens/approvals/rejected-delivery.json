@@ -1,0 +1,20 @@
+{
+  "chips": [
+    {
+      "input": "{\n  \"path\": \"/fixture/readme.md\",\n  \"password\": \"«redacted 10 chars»\"\n}",
+      "name": "run",
+      "ok": true,
+      "output": "{\n  \"text\": \"fixture file content\",\n  \"api_key\": \"«redacted 10 chars»\"\n}",
+      "spoken": "running run"
+    },
+    {
+      "name": "error: Rejecting fixture offered no \"allow\" permission option — cancelling the request instead of guessing",
+      "ok": false
+    },
+    {
+      "name": "The provider rejected this action despite Full access.",
+      "ok": false
+    }
+  ],
+  "decisions": []
+}

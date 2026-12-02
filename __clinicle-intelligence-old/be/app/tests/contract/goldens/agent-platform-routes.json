@@ -1,0 +1,1324 @@
+[
+  {
+    "request": "GET /api/agent-platform/builder-policy",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "revision": 0,
+      "modes": {},
+      "canManage": true,
+      "canManageTemplates": true
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/capability-types",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "types": [
+        {
+          "key": "conversationMemory",
+          "memoryType": "A",
+          "title": "Conversation memory",
+          "description": "Recent messages and rolling summaries of this conversation."
+        },
+        {
+          "key": "longTermMemory",
+          "memoryType": "B",
+          "title": "Long-term memory",
+          "description": "Approved facts and preferences kept across conversations."
+        },
+        {
+          "key": "rag",
+          "memoryType": "C",
+          "title": "Document knowledge (RAG)",
+          "description": "Search of approved knowledge spaces, with citations."
+        },
+        {
+          "key": "sqlKnowledge",
+          "memoryType": "D",
+          "title": "SQL schema knowledge",
+          "description": "Approved views, columns, mappings and definitions."
+        },
+        {
+          "key": "sqlExecution",
+          "memoryType": "D",
+          "title": "Live SQL queries",
+          "description": "Read-only queries over approved views on a SQL Server connection."
+        },
+        {
+          "key": "workflowContext",
+          "memoryType": "E",
+          "title": "Workflow context",
+          "description": "Read access to the history of workflow runs."
+        },
+        {
+          "key": "episodicMemory",
+          "memoryType": "F",
+          "title": "Task history",
+          "description": "Approved outcomes of earlier tasks."
+        },
+        {
+          "key": "sharedTaskMemory",
+          "memoryType": "G",
+          "title": "Shared task memory",
+          "description": "Findings shared between agents in one authorized workflow."
+        },
+        {
+          "key": "taskExecution",
+          "memoryType": "-",
+          "title": "External task execution",
+          "description": "Approved actions through authorized task tools."
+        },
+        {
+          "key": "delegation",
+          "memoryType": "-",
+          "title": "Delegation",
+          "description": "Hand tasks to other published agents (orchestrators)."
+        }
+      ],
+      "defaults": {
+        "document": {
+          "schemaVersion": 1,
+          "botType": "document",
+          "orchestratorId": null,
+          "capabilities": {
+            "conversationMemory": {
+              "enabled": true,
+              "recentMessageLimit": 40,
+              "summaryStrategy": "rolling",
+              "retentionDays": null
+            },
+            "longTermMemory": {
+              "enabled": true,
+              "access": "read",
+              "scopes": [
+                "user"
+              ],
+              "collections": [],
+              "retentionDays": 365
+            },
+            "rag": {
+              "enabled": true,
+              "knowledgeSpaceIds": [],
+              "maxResults": 5,
+              "strategy": "hybrid",
+              "citations": "required"
+            },
+            "sqlKnowledge": {
+              "enabled": false,
+              "mappingSetIds": []
+            },
+            "sqlExecution": {
+              "enabled": false,
+              "connectorId": null,
+              "mappingSetIds": [],
+              "allowedObjects": [],
+              "access": "read_only",
+              "maxRows": 200,
+              "timeoutMs": 15000
+            },
+            "workflowContext": {
+              "enabled": false,
+              "history": "own"
+            },
+            "episodicMemory": {
+              "enabled": false,
+              "access": "read",
+              "scope": "own",
+              "retentionDays": 180
+            },
+            "sharedTaskMemory": {
+              "enabled": false,
+              "access": "read"
+            },
+            "taskExecution": {
+              "enabled": false,
+              "toolIds": []
+            },
+            "delegation": {
+              "enabled": false,
+              "agentIds": []
+            }
+          },
+          "access": {
+            "everyone": false,
+            "teams": [],
+            "people": []
+          }
+        },
+        "analytics": {
+          "schemaVersion": 1,
+          "botType": "analytics",
+          "orchestratorId": null,
+          "capabilities": {
+            "conversationMemory": {
+              "enabled": true,
+              "recentMessageLimit": 40,
+              "summaryStrategy": "rolling",
+              "retentionDays": null
+            },
+            "longTermMemory": {
+              "enabled": false,
+              "access": "read",
+              "scopes": [
+                "user"
+              ],
+              "collections": [],
+              "retentionDays": 365
+            },
+            "rag": {
+              "enabled": false,
+              "knowledgeSpaceIds": [],
+              "maxResults": 5,
+              "strategy": "hybrid",
+              "citations": "required"
+            },
+            "sqlKnowledge": {
+              "enabled": true,
+              "mappingSetIds": []
+            },
+            "sqlExecution": {
+              "enabled": true,
+              "connectorId": null,
+              "mappingSetIds": [],
+              "allowedObjects": [],
+              "access": "read_only",
+              "maxRows": 200,
+              "timeoutMs": 15000
+            },
+            "workflowContext": {
+              "enabled": false,
+              "history": "own"
+            },
+            "episodicMemory": {
+              "enabled": false,
+              "access": "read",
+              "scope": "own",
+              "retentionDays": 180
+            },
+            "sharedTaskMemory": {
+              "enabled": false,
+              "access": "read"
+            },
+            "taskExecution": {
+              "enabled": false,
+              "toolIds": []
+            },
+            "delegation": {
+              "enabled": false,
+              "agentIds": []
+            }
+          },
+          "access": {
+            "everyone": false,
+            "teams": [],
+            "people": []
+          }
+        },
+        "workflow": {
+          "schemaVersion": 1,
+          "botType": "workflow",
+          "orchestratorId": null,
+          "capabilities": {
+            "conversationMemory": {
+              "enabled": true,
+              "recentMessageLimit": 40,
+              "summaryStrategy": "rolling",
+              "retentionDays": null
+            },
+            "longTermMemory": {
+              "enabled": false,
+              "access": "read",
+              "scopes": [
+                "user"
+              ],
+              "collections": [],
+              "retentionDays": 365
+            },
+            "rag": {
+              "enabled": false,
+              "knowledgeSpaceIds": [],
+              "maxResults": 5,
+              "strategy": "hybrid",
+              "citations": "required"
+            },
+            "sqlKnowledge": {
+              "enabled": false,
+              "mappingSetIds": []
+            },
+            "sqlExecution": {
+              "enabled": false,
+              "connectorId": null,
+              "mappingSetIds": [],
+              "allowedObjects": [],
+              "access": "read_only",
+              "maxRows": 200,
+              "timeoutMs": 15000
+            },
+            "workflowContext": {
+              "enabled": true,
+              "history": "own"
+            },
+            "episodicMemory": {
+              "enabled": true,
+              "access": "read",
+              "scope": "own",
+              "retentionDays": 180
+            },
+            "sharedTaskMemory": {
+              "enabled": false,
+              "access": "read"
+            },
+            "taskExecution": {
+              "enabled": true,
+              "toolIds": []
+            },
+            "delegation": {
+              "enabled": false,
+              "agentIds": []
+            }
+          },
+          "access": {
+            "everyone": false,
+            "teams": [],
+            "people": []
+          }
+        },
+        "hybrid": {
+          "schemaVersion": 1,
+          "botType": "hybrid",
+          "orchestratorId": null,
+          "capabilities": {
+            "conversationMemory": {
+              "enabled": true,
+              "recentMessageLimit": 40,
+              "summaryStrategy": "rolling",
+              "retentionDays": null
+            },
+            "longTermMemory": {
+              "enabled": true,
+              "access": "read",
+              "scopes": [
+                "user"
+              ],
+              "collections": [],
+              "retentionDays": 365
+            },
+            "rag": {
+              "enabled": true,
+              "knowledgeSpaceIds": [],
+              "maxResults": 5,
+              "strategy": "hybrid",
+              "citations": "required"
+            },
+            "sqlKnowledge": {
+              "enabled": true,
+              "mappingSetIds": []
+            },
+            "sqlExecution": {
+              "enabled": true,
+              "connectorId": null,
+              "mappingSetIds": [],
+              "allowedObjects": [],
+              "access": "read_only",
+              "maxRows": 200,
+              "timeoutMs": 15000
+            },
+            "workflowContext": {
+              "enabled": true,
+              "history": "own"
+            },
+            "episodicMemory": {
+              "enabled": true,
+              "access": "read",
+              "scope": "own",
+              "retentionDays": 180
+            },
+            "sharedTaskMemory": {
+              "enabled": true,
+              "access": "read_publish"
+            },
+            "taskExecution": {
+              "enabled": true,
+              "toolIds": []
+            },
+            "delegation": {
+              "enabled": true,
+              "agentIds": []
+            }
+          },
+          "access": {
+            "everyone": false,
+            "teams": [],
+            "people": []
+          }
+        },
+        "orchestrator": {
+          "schemaVersion": 1,
+          "botType": "orchestrator",
+          "orchestratorId": null,
+          "capabilities": {
+            "conversationMemory": {
+              "enabled": true,
+              "recentMessageLimit": 40,
+              "summaryStrategy": "rolling",
+              "retentionDays": null
+            },
+            "longTermMemory": {
+              "enabled": false,
+              "access": "read",
+              "scopes": [
+                "user"
+              ],
+              "collections": [],
+              "retentionDays": 365
+            },
+            "rag": {
+              "enabled": false,
+              "knowledgeSpaceIds": [],
+              "maxResults": 5,
+              "strategy": "hybrid",
+              "citations": "required"
+            },
+            "sqlKnowledge": {
+              "enabled": false,
+              "mappingSetIds": []
+            },
+            "sqlExecution": {
+              "enabled": false,
+              "connectorId": null,
+              "mappingSetIds": [],
+              "allowedObjects": [],
+              "access": "read_only",
+              "maxRows": 200,
+              "timeoutMs": 15000
+            },
+            "workflowContext": {
+              "enabled": true,
+              "history": "own"
+            },
+            "episodicMemory": {
+              "enabled": false,
+              "access": "read",
+              "scope": "own",
+              "retentionDays": 180
+            },
+            "sharedTaskMemory": {
+              "enabled": true,
+              "access": "read_publish"
+            },
+            "taskExecution": {
+              "enabled": false,
+              "toolIds": []
+            },
+            "delegation": {
+              "enabled": true,
+              "agentIds": [],
+              "scope": "accessible"
+            }
+          },
+          "access": {
+            "everyone": false,
+            "teams": [],
+            "people": []
+          }
+        },
+        "custom": {
+          "schemaVersion": 1,
+          "botType": "custom",
+          "orchestratorId": null,
+          "capabilities": {
+            "conversationMemory": {
+              "enabled": true,
+              "recentMessageLimit": 40,
+              "summaryStrategy": "rolling",
+              "retentionDays": null
+            },
+            "longTermMemory": {
+              "enabled": false,
+              "access": "read",
+              "scopes": [
+                "user"
+              ],
+              "collections": [],
+              "retentionDays": 365
+            },
+            "rag": {
+              "enabled": false,
+              "knowledgeSpaceIds": [],
+              "maxResults": 5,
+              "strategy": "hybrid",
+              "citations": "required"
+            },
+            "sqlKnowledge": {
+              "enabled": false,
+              "mappingSetIds": []
+            },
+            "sqlExecution": {
+              "enabled": false,
+              "connectorId": null,
+              "mappingSetIds": [],
+              "allowedObjects": [],
+              "access": "read_only",
+              "maxRows": 200,
+              "timeoutMs": 15000
+            },
+            "workflowContext": {
+              "enabled": false,
+              "history": "own"
+            },
+            "episodicMemory": {
+              "enabled": false,
+              "access": "read",
+              "scope": "own",
+              "retentionDays": 180
+            },
+            "sharedTaskMemory": {
+              "enabled": false,
+              "access": "read"
+            },
+            "taskExecution": {
+              "enabled": false,
+              "toolIds": []
+            },
+            "delegation": {
+              "enabled": false,
+              "agentIds": []
+            }
+          },
+          "access": {
+            "everyone": false,
+            "teams": [],
+            "people": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": "PUT /api/agent-platform/builder-policy",
+    "status": 400,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "invalid JSON body"
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/overview",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "workspaceId": "ws_<id:1>",
+      "builderPolicy": {
+        "revision": 0,
+        "modes": {},
+        "canManage": true,
+        "canManageTemplates": true
+      },
+      "bots": [],
+      "spaces": [],
+      "connectors": [
+        {
+          "id": "<platform id>",
+          "name": "legacy",
+          "host": "legacy.clinic.test",
+          "port": 1433,
+          "database": "Old",
+          "username": "reader",
+          "hasCredential": true,
+          "encrypt": true,
+          "trustServerCertificate": false,
+          "maxRows": 500,
+          "timeoutMs": 30000,
+          "disabled": false,
+          "slug": "legacy",
+          "tier": "general"
+        }
+      ],
+      "mappingSets": [],
+      "tools": [],
+      "teams": [],
+      "people": [
+        {
+          "key": "owner",
+          "email": null,
+          "name": "This computer's owner",
+          "admin": true
+        }
+      ],
+      "libraries": []
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/people",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "people": [
+        {
+          "key": "owner",
+          "email": null,
+          "name": "This computer's owner",
+          "admin": true
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/nothing",
+    "status": 404,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "No such agent platform route."
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/teams",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "id": "<platform id>",
+      "name": "Operations",
+      "members": [
+        "alice@clinic.test"
+      ],
+      "description": "",
+      "color": null
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/teams",
+    "status": 400,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "Name the team, list its members by email address and keep the description under 500 characters.",
+      "issues": [
+        {
+          "path": "name",
+          "message": "Too small: expected string to have >=1 characters"
+        },
+        {
+          "path": "members",
+          "message": "Invalid input: expected array, received undefined"
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/teams",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "teams": [
+        {
+          "id": "<platform id>",
+          "name": "Operations",
+          "members": [
+            "alice@clinic.test"
+          ],
+          "description": "",
+          "color": null
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/sql/connectors",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "connectors": [
+        {
+          "id": "<platform id>",
+          "name": "legacy",
+          "host": "legacy.clinic.test",
+          "port": 1433,
+          "database": "Old",
+          "username": "reader",
+          "hasCredential": true,
+          "encrypt": true,
+          "trustServerCertificate": false,
+          "maxRows": 500,
+          "timeoutMs": 30000,
+          "disabled": false,
+          "slug": "legacy",
+          "tier": "general"
+        }
+      ]
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/tools",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "id": "<platform id>",
+      "name": "Follow-ups",
+      "description": "",
+      "kind": "follow_up",
+      "hasSigningSecret": false,
+      "disabled": false
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/tools",
+    "status": 400,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "Use an https:// URL."
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/tools",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "tools": [
+        {
+          "id": "<platform id>",
+          "name": "Follow-ups",
+          "description": "",
+          "kind": "follow_up",
+          "hasSigningSecret": false,
+          "disabled": false
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/knowledge-spaces",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "spaces": []
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/knowledge-spaces",
+    "status": 501,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "Knowledge spaces are not available in this version: governed document knowledge needs V1's Knowledge Base."
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/me/sql-agents",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "agents": []
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/me/memory",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "records": []
+    }
+  },
+  {
+    "request": "DELETE /api/agent-platform/me/memory/nothing",
+    "status": 404,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "No memory of yours has that id."
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/me/actions",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "actions": []
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/me/runs",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "runs": []
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/me/follow-ups",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "followUps": []
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/analytics/ask",
+    "status": 403,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "This bot may not answer data questions for you."
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/analytics/ask",
+    "status": 400,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "invalid JSON body"
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/analytics/settings",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "ollamaUrl": "http://127.0.0.1:11434",
+      "model": "",
+      "planner": "auto",
+      "timeoutMs": 120000,
+      "timezone": "UTC"
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/semantic/overview",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "roles": {
+        "stewards": {
+          "everyone": false,
+          "teams": [],
+          "people": []
+        },
+        "approvers": {
+          "everyone": false,
+          "teams": [],
+          "people": []
+        },
+        "fourEyes": false
+      },
+      "can": {
+        "answer": true,
+        "approve": true,
+        "manage": true
+      },
+      "definitions": [],
+      "clarifications": [],
+      "runs": [],
+      "examples": [],
+      "counts": {
+        "approved": 0,
+        "proposed": 0,
+        "pendingApproval": 0,
+        "blocked": 0,
+        "stale": 0,
+        "openClarifications": 0
+      },
+      "index": {
+        "store": "milvus",
+        "vectors": "off",
+        "model": null,
+        "collection": null,
+        "entries": 0,
+        "synced": 0,
+        "pending": 0,
+        "processing": 0,
+        "retryable": 0,
+        "failed": 0,
+        "problem": null,
+        "lastSyncedAt": null
+      }
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/runs",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "runs": []
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/actions",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "actions": []
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/access-map",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "revision": "<digest>",
+      "bots": [],
+      "teams": [
+        {
+          "id": "<platform id>",
+          "name": "Operations",
+          "members": [
+            "alice@clinic.test"
+          ],
+          "description": "",
+          "color": null
+        }
+      ],
+      "people": [],
+      "orchestratorOrder": [],
+      "layout": {}
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/access-map",
+    "status": 405,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "Use GET here."
+    }
+  },
+  {
+    "request": "POST /api/agent-platform/access-map/apply",
+    "status": 409,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "The map changed since you loaded it. Review the current map and publish again.",
+      "view": {
+        "revision": "<digest>",
+        "bots": [],
+        "teams": [
+          {
+            "id": "<platform id>",
+            "name": "Operations",
+            "members": [
+              "alice@clinic.test"
+            ],
+            "description": "",
+            "color": null
+          }
+        ],
+        "people": [],
+        "orchestratorOrder": [],
+        "layout": {}
+      }
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/me/managed-groups",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "rosters": []
+    }
+  },
+  {
+    "request": "GET /api/sqlserver-connections",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "connections": [
+        {
+          "id": "<platform id>",
+          "name": "legacy",
+          "displayName": "legacy",
+          "server": "legacy.clinic.test",
+          "port": 1433,
+          "database": "Old",
+          "user": "reader",
+          "hasPassword": true,
+          "encrypt": true,
+          "trustServerCertificate": false,
+          "maxRows": 500,
+          "timeoutSeconds": 30,
+          "disabled": false,
+          "tier": "general",
+          "usedBy": {
+            "mappingSets": 0,
+            "snapshots": 0,
+            "bots": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections",
+    "status": 201,
+    "cache-control": "private, no-store",
+    "body": {
+      "connection": {
+        "id": "<platform id>",
+        "name": "clinic",
+        "displayName": "clinic",
+        "server": "127.0.0.1",
+        "port": 9,
+        "database": "Clinic",
+        "user": "reader",
+        "hasPassword": true,
+        "encrypt": true,
+        "trustServerCertificate": false,
+        "maxRows": 500,
+        "timeoutSeconds": 1,
+        "disabled": false,
+        "tier": "general",
+        "usedBy": {
+          "mappingSets": 0,
+          "snapshots": 0,
+          "bots": 0
+        }
+      }
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections",
+    "status": 409,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "A connection named clinic already exists. Edit it instead.",
+      "field": "name"
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections",
+    "status": 400,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "Enter the password for this login.",
+      "field": "password"
+    }
+  },
+  {
+    "request": "PUT /api/sqlserver-connections/clinic",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "connection": {
+        "id": "<platform id>",
+        "name": "clinic",
+        "displayName": "clinic",
+        "server": "127.0.0.1",
+        "port": 9,
+        "database": "Clinic",
+        "user": "reader",
+        "hasPassword": true,
+        "encrypt": true,
+        "trustServerCertificate": false,
+        "maxRows": 500,
+        "timeoutSeconds": 1,
+        "disabled": false,
+        "tier": "general",
+        "usedBy": {
+          "mappingSets": 0,
+          "snapshots": 0,
+          "bots": 0
+        }
+      }
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections/clinic/schema",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "ok": false,
+      "error": "Schema discovery failed: Failed to connect to 127.0.0.1:9 - Could not connect (sequence)"
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections/clinic/disable",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "connection": {
+        "id": "<platform id>",
+        "name": "clinic",
+        "displayName": "clinic",
+        "server": "127.0.0.1",
+        "port": 9,
+        "database": "Clinic",
+        "user": "reader",
+        "hasPassword": true,
+        "encrypt": true,
+        "trustServerCertificate": false,
+        "maxRows": 500,
+        "timeoutSeconds": 1,
+        "disabled": true,
+        "tier": "general",
+        "usedBy": {
+          "mappingSets": 0,
+          "snapshots": 0,
+          "bots": 0
+        }
+      }
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections/clinic/schema",
+    "status": 409,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "This connection is turned off. Turn it on to test it or read its schema."
+    }
+  },
+  {
+    "request": "POST /api/sqlserver-connections/clinic/enable",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "connection": {
+        "id": "<platform id>",
+        "name": "clinic",
+        "displayName": "clinic",
+        "server": "127.0.0.1",
+        "port": 9,
+        "database": "Clinic",
+        "user": "reader",
+        "hasPassword": true,
+        "encrypt": true,
+        "trustServerCertificate": false,
+        "maxRows": 500,
+        "timeoutSeconds": 1,
+        "disabled": false,
+        "tier": "general",
+        "usedBy": {
+          "mappingSets": 0,
+          "snapshots": 0,
+          "bots": 0
+        }
+      }
+    }
+  },
+  {
+    "request": "PATCH /api/sqlserver-connections/clinic",
+    "status": 405,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "Use PUT or DELETE."
+    }
+  },
+  {
+    "request": "GET /api/sqlserver-connections",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "connections": [
+        {
+          "id": "<platform id>",
+          "name": "clinic",
+          "displayName": "clinic",
+          "server": "127.0.0.1",
+          "port": 9,
+          "database": "Clinic",
+          "user": "reader",
+          "hasPassword": true,
+          "encrypt": true,
+          "trustServerCertificate": false,
+          "maxRows": 500,
+          "timeoutSeconds": 1,
+          "disabled": false,
+          "tier": "general",
+          "usedBy": {
+            "mappingSets": 0,
+            "snapshots": 0,
+            "bots": 0
+          }
+        },
+        {
+          "id": "<platform id>",
+          "name": "legacy",
+          "displayName": "legacy",
+          "server": "legacy.clinic.test",
+          "port": 1433,
+          "database": "Old",
+          "user": "reader",
+          "hasPassword": true,
+          "encrypt": true,
+          "trustServerCertificate": false,
+          "maxRows": 500,
+          "timeoutSeconds": 30,
+          "disabled": false,
+          "tier": "general",
+          "usedBy": {
+            "mappingSets": 0,
+            "snapshots": 0,
+            "bots": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "request": "DELETE /api/sqlserver-connections/clinic",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "removed": "clinic"
+    }
+  },
+  {
+    "request": "GET /api/sqlserver-connections/nothing",
+    "status": 404,
+    "cache-control": "private, no-store",
+    "body": {
+      "error": "No connection named nothing."
+    }
+  },
+  {
+    "request": "GET /api/agent-platform/audit?limit=200",
+    "status": 200,
+    "cache-control": "private, no-store",
+    "body": {
+      "events": [
+        {
+          "id": 12,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "sql.connector.remove",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {
+            "host": "127.0.0.1",
+            "database": "Clinic"
+          }
+        },
+        {
+          "id": 11,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "sql.connector.enable",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {}
+        },
+        {
+          "id": 10,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "sql.connector.disable",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {}
+        },
+        {
+          "id": 9,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "sql.connector.discover",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "error",
+          "detail": {
+            "error": "Failed to connect to 127.0.0.1:9 - Could not connect (sequence)"
+          }
+        },
+        {
+          "id": 8,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "sql.connector.save",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {
+            "host": "127.0.0.1",
+            "database": "Clinic",
+            "credentialChanged": false,
+            "tier": "general"
+          }
+        },
+        {
+          "id": 7,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "sql.connector.save",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {
+            "host": "127.0.0.1",
+            "database": "Clinic",
+            "credentialChanged": true,
+            "tier": "general"
+          }
+        },
+        {
+          "id": 6,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "access_map.apply",
+          "targetKind": "access_map",
+          "targetId": "ws_<id:1>",
+          "outcome": "denied",
+          "detail": {
+            "changes": 0,
+            "status": 409
+          }
+        },
+        {
+          "id": 5,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "analytics.ask",
+          "targetKind": "bot",
+          "targetId": "nobot",
+          "outcome": "denied",
+          "detail": {
+            "reason": "no sql grant"
+          }
+        },
+        {
+          "id": 4,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "memory.delete",
+          "targetKind": "memory",
+          "targetId": "nothing",
+          "outcome": "denied",
+          "detail": {}
+        },
+        {
+          "id": 3,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "tool.save",
+          "targetKind": "task_tool",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {
+            "kind": "follow_up"
+          }
+        },
+        {
+          "id": 2,
+          "at": "<ms>",
+          "actor": "owner",
+          "action": "team.save",
+          "targetKind": "team",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {
+            "members": 1,
+            "color": null
+          }
+        },
+        {
+          "id": 1,
+          "at": "<ms>",
+          "actor": "system:sqlserver-migration",
+          "action": "sql.connector.save",
+          "targetKind": "sql_connector",
+          "targetId": "<platform id>",
+          "outcome": "allowed",
+          "detail": {
+            "host": "legacy.clinic.test",
+            "database": "Old",
+            "credentialChanged": true,
+            "tier": "general"
+          }
+        }
+      ]
+    }
+  }
+]

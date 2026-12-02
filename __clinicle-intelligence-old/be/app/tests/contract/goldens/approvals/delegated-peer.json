@@ -1,0 +1,223 @@
+{
+  "teammate": [
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"Bash\",\n  \"input\": {\n    \"command\": \"npm run synthetic-delegated\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "commandAllowlist": {
+          "command": "npm run synthetic-delegated",
+          "cwd": "<data>/task-workspaces/<bot>/<thread>",
+          "providerInstanceId": "claude"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:3>",
+        "requestType": "permission",
+        "subtitle": "npm run synthetic-delegated",
+        "title": "Approval needed",
+        "tool": "Bash"
+      },
+      "kind": "options",
+      "role": "bot"
+    },
+    {
+      "kind": "activity",
+      "role": "bot",
+      "tool": {
+        "input": "{\n  \"tool_name\": \"WebSearch\",\n  \"input\": {\n    \"query\": \"synthetic\"\n  }\n}",
+        "name": "approve",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"behavior\": \"deny\",\n      \"message\": \"Denied from Clinicle Intelligence Tell the person in one line what you did not do, offer the simplest other way (for a file: drag it into the chat or paste its text), and say what you will deliver once you have it.\"\n    }\n  }\n]",
+        "spoken": "running approve"
+      }
+    },
+    {
+      "card": {
+        "allowSession": true,
+        "answered": "deny",
+        "answeredBy": {
+          "kind": "loopback"
+        },
+        "dismissed": false,
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "requestId": "<id:4>",
+        "requestType": "permission",
+        "subtitle": "{\"query\":\"synthetic\"}",
+        "title": "Approval needed",
+        "tool": "WebSearch"
+      },
+      "kind": "options",
+      "role": "bot"
+    }
+  ],
+  "waited": [
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    },
+    {
+      "card": "Approval needed",
+      "activity": {
+        "bot": "waiting-on-you",
+        "conversation": "waiting-on-you"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "botId": "<bot>",
+      "botName": "Mate",
+      "decision": "card-shown",
+      "requestId": "<id:3>",
+      "source": "no-grant",
+      "summary": "npm run synthetic-delegated",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Mate",
+      "decision": "user-denied",
+      "requestId": "<id:3>",
+      "source": "user",
+      "summary": "npm run synthetic-delegated",
+      "threadId": "<thread>",
+      "tool": "Bash"
+    },
+    {
+      "botId": "<bot>",
+      "botName": "Mate",
+      "decision": "card-shown",
+      "requestId": "<id:4>",
+      "source": "no-grant",
+      "summary": "{\"query\":\"synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    },
+    {
+      "actor": {
+        "kind": "loopback"
+      },
+      "botId": "<bot>",
+      "botName": "Mate",
+      "decision": "user-denied",
+      "requestId": "<id:4>",
+      "source": "user",
+      "summary": "{\"query\":\"synthetic\"}",
+      "threadId": "<thread>",
+      "tool": "WebSearch"
+    }
+  ],
+  "waitingChips": [
+    {
+      "from": {
+        "botId": "<bot>",
+        "name": "Mate"
+      },
+      "kind": "activity",
+      "role": "bot",
+      "threadRef": {
+        "botId": "<bot>",
+        "threadId": "<thread>",
+        "title": "@Lead · work"
+      },
+      "tool": {
+        "name": "Waiting on your approval in @Mate",
+        "nameCode": "chat.notice.waitingApprovalElsewhere",
+        "nameParams": {
+          "name": "Mate"
+        }
+      }
+    },
+    {
+      "from": {
+        "botId": "<bot>",
+        "name": "Mate"
+      },
+      "kind": "activity",
+      "role": "bot",
+      "threadRef": {
+        "botId": "<bot>",
+        "threadId": "<thread>",
+        "title": "@Lead · work"
+      },
+      "tool": {
+        "name": "Waiting on your approval in @Mate",
+        "nameCode": "chat.notice.waitingApprovalElsewhere",
+        "nameParams": {
+          "name": "Mate"
+        }
+      }
+    }
+  ],
+  "senderAfter": [
+    {
+      "from": {
+        "botId": "<bot>",
+        "name": "Mate"
+      },
+      "kind": "activity",
+      "role": "bot",
+      "threadRef": {
+        "botId": "<bot>",
+        "threadId": "<thread>",
+        "title": "@Lead · work"
+      },
+      "tool": {
+        "name": "@Mate's request was denied",
+        "nameCode": "chat.notice.waitingApprovalElsewhere",
+        "nameParams": {
+          "name": "Mate"
+        },
+        "ok": false
+      }
+    },
+    {
+      "from": {
+        "botId": "<bot>",
+        "name": "Mate"
+      },
+      "kind": "activity",
+      "role": "bot",
+      "threadRef": {
+        "botId": "<bot>",
+        "threadId": "<thread>",
+        "title": "@Lead · work"
+      },
+      "tool": {
+        "name": "@Mate's request was denied",
+        "nameCode": "chat.notice.waitingApprovalElsewhere",
+        "nameParams": {
+          "name": "Mate"
+        },
+        "ok": false
+      }
+    }
+  ]
+}
