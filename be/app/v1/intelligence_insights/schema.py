@@ -80,9 +80,24 @@ class AlertRuleResponse(CamelModel):
     threshold_value: int
     comparison: str
     is_enabled: bool
+    last_fired_at: Optional[datetime] = None
+    last_metric_value: Optional[int] = None
+    fire_count: int = 0
     created_by: Optional[UUID] = None
     created_at: datetime
     updated_at: datetime
+
+
+class AlertFiringResponse(CamelModel):
+    id: int
+    organization_id: UUID
+    alert_rule_id: UUID
+    metric_key: str
+    metric_value: int
+    threshold_value: int
+    comparison: str
+    detail: Dict[str, Any]
+    created_at: datetime
 
 
 class TraceResponse(CamelModel):
@@ -96,6 +111,16 @@ class TraceResponse(CamelModel):
     created_at: datetime
 
 
+class UsageGroupBucket(CamelModel):
+    key: str
+    count: int
+
+
+class UsageGroupedResponse(CamelModel):
+    group_by: str
+    buckets: List[UsageGroupBucket]
+
+
 class AnalyticsSummaryResponse(CamelModel):
     usage_count: int
     ask_count: int
@@ -103,3 +128,4 @@ class AnalyticsSummaryResponse(CamelModel):
     automation_run_count: int
     open_alert_rule_count: int
     recent_event_types: List[str]
+    fired_alert_count: int = 0

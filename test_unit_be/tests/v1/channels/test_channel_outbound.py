@@ -32,16 +32,22 @@ def _q(row=None, *, count=0, rows=None):
 
 def test_post_slack_message_success():
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.headers["Authorization"] == "Bearer xoxb-test"
+        assert request.headers["Authorization"] == "Bearer xoxb-live"
         return httpx.Response(200, json={"ok": True, "ts": "1.2", "channel": "C1"})
 
     transport = httpx.MockTransport(handler)
     with httpx.Client(transport=transport) as client:
         result = post_slack_message(
-            bot_token="xoxb-test", channel_id="C1", text="hello", client=client
+            bot_token="xoxb-live", channel_id="C1", text="hello", client=client
         )
     assert result.status == "sent"
     assert result.target_ref == "C1"
+
+
+def test_post_slack_message_mock_token_short_circuits():
+    result = post_slack_message(bot_token="xoxb-mock-local", channel_id="C1", text="hello")
+    assert result.status == "sent"
+    assert result.detail["mock"] is True
 
 
 def test_post_slack_message_api_error():

@@ -61,3 +61,14 @@ async def list_runs(schedule_id: UUID, limit: Optional[int] = Query(50, ge=1, le
     assert_permission(current_user, ORG_AUTOMATION_READ)
     rows = AutomationService.list_runs(db, _require_org_id(current_user), schedule_id, limit=limit or 50)
     return success_response(data=[r.model_dump(by_alias=True) for r in rows], message=SuccessMessages.LISTED)
+
+
+@router.post("/schedules/{schedule_id}/run")
+async def run_schedule_now(
+    schedule_id: UUID,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_AUTOMATION_WRITE)
+    data = AutomationService.run_now(db, _require_org_id(current_user), schedule_id)
+    return success_response(data=data.model_dump(by_alias=True), message=SuccessMessages.OPERATION_COMPLETED)

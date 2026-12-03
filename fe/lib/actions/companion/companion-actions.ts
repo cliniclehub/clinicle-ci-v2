@@ -33,6 +33,21 @@ export async function deleteCompanionDevice(id: string): Promise<ApiResponse<nul
   return apiCaller.delete<null>(`${BASE_URL}/devices/${id}`, WRITE_AUTH)
 }
 
+export async function enqueueCompanionCommand<T = any>(
+  deviceId: string,
+  data: Record<string, unknown>
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/devices/${deviceId}/commands`, data, WRITE_AUTH)
+}
+
+export async function listCompanionCommands<T = any>(
+  deviceId: string,
+  status?: string
+): Promise<ApiResponse<T[]>> {
+  const query = status ? `?status=${encodeURIComponent(status)}` : ""
+  return apiCaller.get<T[]>(`${BASE_URL}/devices/${deviceId}/commands${query}`, READ_AUTH)
+}
+
 /** Device-facing pair (no user JWT). Used by the hosted phone/setup page. */
 export async function pairCompanionDevice<T = any>(data: {
   code: string

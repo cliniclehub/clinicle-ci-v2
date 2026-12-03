@@ -27,3 +27,25 @@ class CompanionDevice(Base):
     revoked_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
+class CompanionCommand(Base):
+    """Staff → device command inbox for hosted companion (poll on heartbeat / commands endpoint)."""
+
+    __tablename__ = "companion_commands"
+    __table_args__ = {"schema": SCHEMA}
+
+    id = Column(UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()"))
+    organization_id = Column(UUID(as_uuid=True), ForeignKey(ORG_ID_FK, ondelete="CASCADE"), nullable=False)
+    device_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey(f"{SCHEMA}.companion_devices.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    kind = Column(String(64), nullable=False)
+    payload = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    status = Column(String(16), nullable=False, server_default=text("'pending'"))
+    created_by = Column(UUID(as_uuid=True), ForeignKey(USER_ID_FK, ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    delivered_at = Column(DateTime(timezone=True), nullable=True)
+    acked_at = Column(DateTime(timezone=True), nullable=True)

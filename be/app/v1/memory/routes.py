@@ -90,6 +90,19 @@ async def run_upkeep(
     )
 
 
+@router.get("/tree")
+async def memory_tree(
+    agent_id: Optional[UUID] = Query(None, alias="agentId"),
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_READ)
+    data = MemoryService.tree(db, _org(current_user), agent_id=agent_id)
+    return success_response(
+        data=data.model_dump(by_alias=True, mode="json"), message=SuccessMessages.RETRIEVED
+    )
+
+
 @router.get("/{entry_id}")
 async def get_memory(
     entry_id: UUID,
@@ -109,8 +122,40 @@ async def update_memory(
     db: Session = Depends(get_db),
 ):
     assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
-    data = MemoryService.update(db, _org(current_user), entry_id, payload)
+    data = MemoryService.update(
+        db, _org(current_user), entry_id, payload, revised_by=current_user.id
+    )
     return success_response(data=data.model_dump(by_alias=True, mode="json"), message=SuccessMessages.UPDATED)
+
+
+@router.get("/{entry_id}/revisions")
+async def list_revisions(
+    entry_id: UUID,
+    limit: Optional[int] = Query(50, ge=1, le=200),
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_READ)
+    rows = MemoryService.list_revisions(db, _org(current_user), entry_id, limit=limit or 50)
+    return success_response(
+        data=[r.model_dump(by_alias=True, mode="json") for r in rows], message=SuccessMessages.LISTED
+    )
+
+
+@router.post("/{entry_id}/revisions/{revision_id}/revert")
+async def revert_memory(
+    entry_id: UUID,
+    revision_id: int,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = MemoryService.revert(
+        db, _org(current_user), entry_id, revision_id, revised_by=current_user.id
+    )
+    return success_response(
+        data=data.model_dump(by_alias=True, mode="json"), message=SuccessMessages.OPERATION_COMPLETED
+    )
 
 
 @router.delete("/{entry_id}")

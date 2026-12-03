@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import {
   getDataProtectionPolicy,
@@ -32,8 +33,29 @@ const logger = createClientLogger("DataProtectionSettings")
 type Policy = {
   knowledgeBaseAllowance: string
   conversationsAllowance: string
+  speechAllowance?: string
   deidentifyEnabled: boolean
+  refuseUnmasked?: boolean
+  approvedInstances?: string[]
+  phiMatrix?: Record<string, string>
+  adminOverlay?: {
+    bannerMessage?: string
+    showOnChat?: boolean
+    showOnKnowledgeAsk?: boolean
+    blockModelEgressUi?: boolean
+  }
 }
+
+const PHI_AREAS = [
+  "demographics",
+  "clinical_notes",
+  "medications",
+  "labs",
+  "billing",
+  "imaging",
+  "scheduling",
+] as const
+const PHI_LEVELS = ["hidden", "masked", "role", "full"] as const
 
 type AuditRow = {
   id: number
@@ -183,6 +205,44 @@ export function DataProtectionSettings() {
             </SelectContent>
           </Select>
         </div>
+        <div className="space-y-2">
+          <Label>Speech allowance</Label>
+          <Select
+            value={policy.speechAllowance || "local-only"}
+            onValueChange={(value) =>
+              setPolicy({ ...policy, speechAllowance: value })
+            }
+            disabled={!canWrite}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="local-only">local-only</SelectItem>
+              <SelectItem value="approved">approved</SelectItem>
+              <SelectItem value="any">any</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="approved-instances">Approved instances (comma-separated)</Label>
+          <Textarea
+            id="approved-instances"
+            rows={2}
+            disabled={!canWrite}
+            value={(policy.approvedInstances || []).join(", ")}
+            placeholder="openai, anthropic, local-stub"
+            onChange={(event) =>
+              setPolicy({
+                ...policy,
+                approvedInstances: event.target.value
+                  .split(",")
+                  .map((part) => part.trim())
+                  .filter(Boolean),
+              })
+            }
+          />
+        </div>
         <div className="flex items-center gap-2">
           <input
             id="deidentify"
@@ -195,6 +255,117 @@ export function DataProtectionSettings() {
           />
           <Label htmlFor="deidentify">De-identify text before model/use paths</Label>
         </div>
+        <div className="flex items-center gap-2">
+          <Switch
+            id="refuse-unmasked"
+            checked={Boolean(policy.refuseUnmasked)}
+            disabled={!canWrite}
+            onCheckedChange={(next) =>
+              setPolicy({ ...policy, refuseUnmasked: next })
+            }
+          />
+          <Label htmlFor="refuse-unmasked">
+            Refuse when identifiers are detected (do not send redacted text)
+          </Label>
+        </div>
+
+        <div className="space-y-3 rounded-md border p-4">
+          <div>
+            <h3 className="font-medium">PHI area matrix</h3>
+            <p className="text-sm text-muted-foreground">
+              AccessMap-style area levels used by the admin overlay and role review.
+            </p>
+          </div>
+          {PHI_AREAS.map((area) => (
+            <div key={area} className="flex items-center justify-between gap-3">
+              <Label className="capitalize">{area.replace("_", " ")}</Label>
+              <Select
+                value={(policy.phiMatrix || {})[area] || "masked"}
+                disabled={!canWrite}
+                onValueChange={(value) =>
+                  setPolicy({
+                    ...policy,
+                    phiMatrix: { ...(policy.phiMatrix || {}), [area]: value },
+                  })
+                }
+              >
+                <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {PHI_LEVELS.map((level) => (
+                    <SelectItem key={level} value={level}>{level}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-3 rounded-md border p-4">
+          <div>
+            <h3 className="font-medium">Admin overlay</h3>
+            <p className="text-sm text-muted-foreground">
+              Banner shown when model egress is refused in chat / knowledge ask.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <Label>Banner message</Label>
+            <Textarea
+              rows={2}
+              disabled={!canWrite}
+              value={policy.adminOverlay?.bannerMessage || ""}
+              placeholder="Hosted model egress is blocked by data-protection policy."
+              onChange={(event) =>
+                setPolicy({
+                  ...policy,
+                  adminOverlay: {
+                    ...(policy.adminOverlay || {}),
+                    bannerMessage: event.target.value,
+                  },
+                })
+              }
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <Switch
+              checked={policy.adminOverlay?.showOnChat !== false}
+              disabled={!canWrite}
+              onCheckedChange={(next) =>
+                setPolicy({
+                  ...policy,
+                  adminOverlay: { ...(policy.adminOverlay || {}), showOnChat: next },
+                })
+              }
+            />
+            <Label>Show on chat</Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <Switch
+              checked={policy.adminOverlay?.showOnKnowledgeAsk !== false}
+              disabled={!canWrite}
+              onCheckedChange={(next) =>
+                setPolicy({
+                  ...policy,
+                  adminOverlay: { ...(policy.adminOverlay || {}), showOnKnowledgeAsk: next },
+                })
+              }
+            />
+            <Label>Show on knowledge ask</Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <Switch
+              checked={Boolean(policy.adminOverlay?.blockModelEgressUi)}
+              disabled={!canWrite}
+              onCheckedChange={(next) =>
+                setPolicy({
+                  ...policy,
+                  adminOverlay: { ...(policy.adminOverlay || {}), blockModelEgressUi: next },
+                })
+              }
+            />
+            <Label>Highlight blocked model egress in UI</Label>
+          </div>
+        </div>
+
         {canWrite ? (
           <Button onClick={() => void onSave()} disabled={saving}>
             {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}

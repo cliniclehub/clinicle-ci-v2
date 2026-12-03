@@ -27,3 +27,35 @@ export async function createOrgGraphEdge<T = any>(
 ): Promise<ApiResponse<T>> {
   return apiCaller.post<T>(`${BASE_URL}/edges`, data, WRITE_AUTH)
 }
+
+export async function updateOrgGraphNode<T = any>(
+  id: string,
+  data: Record<string, unknown>
+): Promise<ApiResponse<T>> {
+  return apiCaller.patch<T>(`${BASE_URL}/nodes/${id}`, data, WRITE_AUTH)
+}
+
+export async function deleteOrgGraphEdge(id: number): Promise<ApiResponse<null>> {
+  return apiCaller.delete<null>(`${BASE_URL}/edges/${id}`, WRITE_AUTH)
+}
+
+export async function applyOrgGraphAuth<T = any>(
+  data: Record<string, unknown> = {}
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/apply-auth`, data, WRITE_AUTH)
+}
+
+export async function listOrgGraphAuthApplies<T = any>(): Promise<ApiResponse<T[]>> {
+  return apiCaller.get<T[]>(`${BASE_URL}/auth-applies`, READ_AUTH)
+}
+
+export async function previewOrgGraph<T = any>(params?: {
+  personUserId?: string
+  personNodeId?: string
+}): Promise<ApiResponse<T>> {
+  const query = new URLSearchParams()
+  if (params?.personUserId) query.set("personUserId", params.personUserId)
+  if (params?.personNodeId) query.set("personNodeId", params.personNodeId)
+  const suffix = query.toString() ? `?${query.toString()}` : ""
+  return apiCaller.get<T>(`${BASE_URL}/preview${suffix}`, READ_AUTH)
+}

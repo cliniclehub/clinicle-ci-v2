@@ -261,6 +261,8 @@ class DataRoomConfig(CamelModel):
     sync_pdfs: bool = True
     last_sync_at: Optional[str] = None
     last_sync_status: Optional[str] = None
+    last_sync_count: int = 0
+    knowledge_base_id: Optional[UUID] = None
 
     @field_validator("provider")
     @classmethod
@@ -273,6 +275,47 @@ class DataRoomConfig(CamelModel):
         if value and value.strip().startswith(_RAW_SECRET_PREFIXES):
             raise ValueError("apiKeyRef must name a vault entry, not contain a raw secret")
         return _slug(value, "apiKeyRef") if value and value.strip() else None
+
+
+VOICE_PROVIDERS = ("platform", "openai", "elevenlabs", "local")
+VOICE_REPLY_MODES = ("off", "push_to_talk", "auto_reply", "notes_only")
+
+
+class VoiceConfig(CamelModel):
+    """Hosted Voice & alerts section (no OS audio / Electron capture)."""
+
+    enabled: bool = False
+    tts_provider: str = "platform"
+    stt_provider: str = "platform"
+    voice_id: Optional[str] = Field(None, max_length=128)
+    reply_mode: str = "off"
+    speak_replies: bool = False
+    speak_alerts: bool = False
+    language: str = Field("en", max_length=16)
+
+    @field_validator("tts_provider", "stt_provider")
+    @classmethod
+    def _provider(cls, value: str) -> str:
+        cleaned = (value or "platform").strip().lower()
+        if cleaned not in VOICE_PROVIDERS:
+            raise ValueError(f"provider must be one of: {', '.join(VOICE_PROVIDERS)}")
+        return cleaned
+
+    @field_validator("reply_mode")
+    @classmethod
+    def _mode(cls, value: str) -> str:
+        cleaned = (value or "off").strip().lower()
+        if cleaned not in VOICE_REPLY_MODES:
+            raise ValueError(f"replyMode must be one of: {', '.join(VOICE_REPLY_MODES)}")
+        return cleaned
+
+    @field_validator("language")
+    @classmethod
+    def _lang(cls, value: str) -> str:
+        cleaned = (value or "en").strip().lower()
+        if not re.match(r"^[a-z]{2}(-[a-z0-9]{2,8})?$", cleaned):
+            raise ValueError("language must be a BCP-47-ish tag like en or en-us")
+        return cleaned
 
 
 def validate_cwd(value: Optional[str]) -> Optional[str]:

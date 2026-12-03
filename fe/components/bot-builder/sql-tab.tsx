@@ -30,11 +30,13 @@ import {
   listMappingSets,
   listSqlConnectors,
   retireMappingSet,
+  testSqlConnector,
   updateMappingSet,
   updateSqlConnector,
 } from "@/lib/actions/bot-builder/bot-builder-actions"
-import { Check, History, Loader2, Pencil, Plus, Power, Trash2, Undo2 } from "lucide-react"
+import { Check, History, Loader2, Pencil, Plus, Power, Trash2, Undo2, Wifi } from "lucide-react"
 import { useState, type ReactNode } from "react"
+import { toast } from "sonner"
 import {
   EmptyRow,
   IssueList,
@@ -165,6 +167,21 @@ function ConnectorsSection({ canWrite, canManage }: Props) {
     if (result.ok) await refresh()
   }
 
+  async function onTest(row: Connector) {
+    const result = await callApi(
+      () => testSqlConnector<{ ok: boolean; serverVersion?: string }>(row.id),
+      "SQL connection test failed"
+    )
+    if (result.ok) {
+      const { ok, serverVersion } = result.data
+      if (ok) {
+        toast.success(serverVersion ? `Connection OK · SQL Server ${serverVersion}` : "Connection OK")
+      } else {
+        toast.error("Connection checks reported failures — see Bot Builder Runs/Audit")
+      }
+    }
+  }
+
   return (
     <section className="space-y-3">
       <TabHeader
@@ -200,6 +217,16 @@ function ConnectorsSection({ canWrite, canManage }: Props) {
               </div>
               {canWrite ? (
                 <div className="flex items-center gap-1">
+                  {row.hasCredential && !row.disabled ? (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Test ${row.name}`}
+                      onClick={() => void onTest(row)}
+                    >
+                      <Wifi className="h-4 w-4" />
+                    </Button>
+                  ) : null}
                   <Button variant="ghost" size="icon" aria-label={`Edit ${row.name}`} onClick={() => openEdit(row)}>
                     <Pencil className="h-4 w-4" />
                   </Button>

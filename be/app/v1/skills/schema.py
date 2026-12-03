@@ -8,7 +8,7 @@ from pydantic import Field, field_validator
 from app.common.base_schema import CamelModel
 
 SKILL_STATUSES = ("draft", "in_review", "approved", "rejected", "archived")
-SKILL_SOURCES = ("authored", "imported", "learned")
+SKILL_SOURCES = ("authored", "imported", "learned", "builtin")
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
 
@@ -39,7 +39,7 @@ class SkillCreate(CamelModel):
     @classmethod
     def _source(cls, value: str) -> str:
         if value not in SKILL_SOURCES:
-            raise ValueError("source must be authored, imported, or learned")
+            raise ValueError("source must be authored, imported, learned, or builtin")
         return value
 
 
@@ -54,6 +54,13 @@ class SkillImport(CamelModel):
     """Import a SKILL.md document (optional YAML-ish frontmatter with name/description)."""
 
     markdown: str = Field(..., min_length=1, max_length=200000)
+    slug: Optional[str] = Field(None, max_length=96)
+
+
+class SkillImportUrl(CamelModel):
+    """Fetch a raw SKILL.md from an https URL (GitHub raw / gist / public docs)."""
+
+    url: str = Field(..., min_length=8, max_length=2000)
     slug: Optional[str] = Field(None, max_length=96)
 
 

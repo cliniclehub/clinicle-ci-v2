@@ -23,7 +23,11 @@ This document inventories the migrated HTTP surfaces.
 | POST | `/api/v1/data-protection/preview` | `org.data_protection.write` |
 | * | `/api/v1/agents/*` | `org.agents.read/write` |
 | * | `/api/v1/automation/schedules/*` | `org.automation.read/write` |
+| POST | `/api/v1/automation/schedules/{id}/run` | run-now dispatch (`agent_turn` / `workflow_run` / …) |
 | * | `/api/v1/insights/*` | `org.insights.read/write` |
+| GET | `/api/v1/insights/usage/grouped` | usage buckets by event/resource type |
+| POST | `/api/v1/insights/alerts/evaluate` | evaluate alert rules for org |
+| GET | `/api/v1/insights/alert-firings` | alert firing ledger |
 | * | `/api/v1/conversations/*` | `org.conversations.read/write` |
 | POST | `/api/v1/conversations/` | create direct or `mode=room` with `participantAgentIds` + `routingMode` |
 | PATCH | `/api/v1/conversations/{id}` | update participants / routing / channel hook |
@@ -38,28 +42,42 @@ This document inventories the migrated HTTP surfaces.
 | GET | `/api/v1/intelligence-runtime/tools` | `org.conversations.read` |
 | POST | `/api/v1/intelligence-runtime/turns` | `org.conversations.write` |
 | POST | `/api/v1/intelligence-runtime/turns/stream` | `org.conversations.write` |
-| * | `/api/v1/workflows/*` | `org.workflows.read/write` |
+| * | `/api/v1/workflows/*` | `org.workflows.read/write` (Python step runner on run) |
 | * | `/api/v1/memory/*` | `org.intelligence.read/write` |
+| GET/POST | `/api/v1/memory/{id}/revisions`, `/revisions/{revId}/revert` | memory revision history / revert |
 | * | `/api/v1/intelligence-teams/*` | `org.intelligence.read/write` |
+| DELETE | `/api/v1/intelligence-teams/{id}/members/{memberId}` | remove member |
 | * | `/api/v1/org-graph/*` | `org.intelligence.read/write` |
+| PATCH/DELETE | `/api/v1/org-graph/nodes/{id}`, `/edges/{id}` | node update / edge delete |
 | * | `/api/v1/meetings/*` | `org.intelligence.read/write` |
+| POST | `/api/v1/meetings/{id}/notes` | structured notes |
 | * | `/api/v1/task-board/*` | `org.intelligence.read/write` |
+| POST | `/api/v1/task-board/reorder` | batch status + sort_order |
 | * | `/api/v1/review-queue/*` | `org.intelligence.read/write` |
+| GET/POST | `/api/v1/review-queue/inbox`, `/sync-approvals` | unified inbox + tool-approval sync |
 | * | `/api/v1/pending-edits/*` | `org.intelligence.read/write` |
+| POST | `/api/v1/pending-edits/{id}/apply` | typed apply (agent/memory/KB) |
 | * | `/api/v1/worktrees/*` | `org.intelligence.read/write` |
 | * | `/api/v1/bot-builder/` (legacy artifacts) | `org.intelligence.read/write` |
 | GET/PUT | `/api/v1/bot-builder/overview`, `/policy`, `/runs`, `/audit`, `/teams` | `org.intelligence.read` / write for policy (org admin) |
 | * | `/api/v1/bot-builder/sql/*`, `/catalog/*`, `/meaning`, `/tools`, `/templates`, `/bots`, `/bot-types` | `org.intelligence.read/write` |
+| POST | `/api/v1/bot-builder/sql/connectors/{id}/test`, `/introspect`, `/query` | live SQL (vault credential; `org.intelligence.write`) |
+| POST | `/api/v1/bot-builder/catalog/snapshots/live` | live catalog snapshot from introspection |
+| POST | `/api/v1/bot-builder/tools/{id}/execute` | webhook tool execute / dry-run |
 | GET/PATCH | `/api/v1/intelligence-settings/` | `org.intelligence.read/write` |
 | GET | `/api/v1/intelligence-settings/catalog`, `/usage-summary`, `/export` | `org.intelligence.read` |
 | POST | `/api/v1/intelligence-settings/import` | `org.intelligence.write` |
+| POST | `/api/v1/intelligence-settings/usage-hooks/deliver?dryRun=` | usage webhook outbound |
 | GET | `/api/v1/companion/devices` | `org.intelligence.read` |
 | POST | `/api/v1/companion/pairings`, `/devices/{id}/pairing`, `/devices/{id}/revoke` | `org.intelligence.write` |
+| POST/GET | `/api/v1/companion/devices/{id}/commands` | staff enqueue / list command inbox |
 | PATCH/DELETE | `/api/v1/companion/devices/{id}` | `org.intelligence.write` |
 | POST | `/api/v1/companion/pair` | public (one-time code, throttled) |
 | POST | `/api/v1/companion/heartbeat` | device bearer token (`ccd_…`) |
+| GET/POST | `/api/v1/companion/commands`, `/commands/ack` | device poll / ack |
 | * | `/api/v1/computer/sessions/*` (start/stop/status/actions/artifacts) | `org.intelligence.read/write` |
-| * | `/api/v1/skills/*` (library, import, review/submit/approve/reject, `agent/{id}` assignment) | `org.intelligence.*`, `org.agents.*` for assignment |
+| * | `/api/v1/skills/*` (library, import, **import-url**, review/submit/approve/reject, `agent/{id}` assignment) | `org.intelligence.*`, `org.agents.*` for assignment |
+| PATCH/POST | `/api/v1/knowledge-base/{id}/documents/{docId}`, `/reindex` | document update + reindex |
 | GET | `/api/v1/agents/{id}/prompt-preview`, `/revisions`, `/usage` | `org.agents.read` |
 | POST | `/api/v1/agents/{id}/revisions/{revId}/restore` | `org.agents.write` |
 | * | `/api/v1/memory/*` (topics, journal, upkeep; org/agent scope) | `org.intelligence.read/write` |
@@ -84,3 +102,4 @@ This document inventories the migrated HTTP surfaces.
 12. Computer deepen (unit: `test_unit_be/tests/v1/computer/` with fake driver): `/status` + `/artifacts` after screenshot/extract; domain allow-list + private host rejection; action budget exhaustion; feature flag off → 400.
 13. P5 rooms/channels (unit: `test_unit_be/tests/v1/conversations/`, `tests/v1/channels/`; ST when DB up): create room with ≥2 agents; `@mention` routes to one member; round-robin advances `turn_cursor`; pin + search; channel hook create rejects raw `xoxb-` token; deliver with vault env ref; cross-tenant hook id → 404 (`011_rooms_channels.sql`).
 14. P7 closeout: focused offline units for intelligence_runtime / rooms routing / channels / agents / bot_builder (non-DB) / computer / skills are green. Live ST modules under `test_st_api/tests/{skills_agents,tool_approvals,intelligence_settings,companion}/` **skip or fail without** a running API, org-admin creds, and migrations through `011`. Dedicated `test_st_api/tests/rooms_channels/` module is still inventory-only (case 13) until DB is up — do not mark rooms/channels matrix row `done` on unit coverage alone.
+15. P8 must-close (unit: `test_mssql_driver`, `test_tool_execute`, `test_desktop_worker`, `test_usage_webhook`, channels mock token): SQL SELECT-only guard; injected driver test/query; webhook dry-run/execute; desktop hold blocks actions + screenshot evidence; usage webhook dry-run/post; `xoxb-mock-*` short-circuit. Live SQL/`pymssql`, Slack workspace, and migrations through `012` remain external blockers.

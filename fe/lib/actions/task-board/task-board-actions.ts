@@ -25,3 +25,9 @@ export async function updateItem<T = any>(id: string, data: Record<string, unkno
 export async function deleteItem(id: string): Promise<ApiResponse<null>> {
   return apiCaller.delete<null>(`${BASE_URL}/${id}`, WRITE_AUTH)
 }
+
+export async function reorderTasks<T = any>(
+  items: Array<{ id: string; status: string; sortOrder: number }>
+): Promise<ApiResponse<T[]>> {
+  return apiCaller.post<T[]>(`${BASE_URL}/reorder`, { items }, WRITE_AUTH)
+}

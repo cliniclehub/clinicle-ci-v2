@@ -25,6 +25,7 @@ import {
   createItem,
   deleteItem,
   listItems,
+  runWorktreeAction,
   updateItem,
 } from "@/lib/actions/worktrees/worktrees-actions"
 import { useRoles } from "@/lib/contexts/role-context"
@@ -133,7 +134,7 @@ export function WorktreesPage() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Worktrees</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Hosted worktree records (no local git harness).
+            Hosted metadata + actions only. Local git create/checkout/pull/push remain Electron-only.
           </p>
         </div>
         {canWrite ? (
@@ -169,6 +170,32 @@ export function WorktreesPage() {
               </div>
               {canWrite ? (
                 <div className="flex items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      void runWorktreeAction(row.id, { action: "checkpoint" }).then((res) => {
+                        if (handleApiErrorResponse(res, "Checkpoint failed")) return
+                        toast.success("Checkpoint recorded (hosted)")
+                        return refresh()
+                      })
+                    }
+                  >
+                    Checkpoint
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      void runWorktreeAction(row.id, { action: "archive" }).then((res) => {
+                        if (handleApiErrorResponse(res, "Archive failed")) return
+                        toast.success("Archived")
+                        return refresh()
+                      })
+                    }
+                  >
+                    Archive
+                  </Button>
                   <Button
                     variant="ghost"
                     size="icon"

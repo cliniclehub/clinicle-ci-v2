@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import List, Optional
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import and_, func, or_
 from sqlalchemy.exc import IntegrityError
@@ -23,7 +24,11 @@ from app.v1.knowledge_base.model_provider import (
     StubModelProvider,
     get_model_provider,
 )
+from app.v1.knowledge_base.embeddings import EmbeddingError, embed_batch, embed_one, embedding_model
+from app.v1.knowledge_base.ingest import embedding_hint_for, hybrid_score
 from app.v1.knowledge_base.schema import (
+    DataRoomSyncRequest,
+    DataRoomSyncResponse,
     KnowledgeAskCitation,
     KnowledgeAskRequest,
     KnowledgeAskResponse,
@@ -32,9 +37,17 @@ from app.v1.knowledge_base.schema import (
     KnowledgeBaseUpdate,
     KnowledgeDocumentCreate,
     KnowledgeDocumentResponse,
+    KnowledgeDocumentUpdate,
     KnowledgeSearchHit,
     KnowledgeSearchResponse,
     MAX_DOCUMENT_BYTES,
+)
+from app.v1.knowledge_base.vectors import (
+    VectorRow,
+    VectorStoreError,
+    collection_for,
+    get_vector_store,
+    vectors_enabled,
 )
 
 class_logger = get_logger(__name__)
@@ -191,6 +204,7 @@ class KnowledgeBaseService:
         knowledge_base_id: UUID,
     ) -> None:
         row = KnowledgeBaseService._get_base_or_404(db, organization_id, knowledge_base_id)
+        KnowledgeBaseService._delete_kb_vectors(organization_id, knowledge_base_id)
         db.delete(row)
         db.commit()
 
@@ -235,6 +249,9 @@ class KnowledgeBaseService:
             content_type=payload.content_type,
             content_text=content_text,
             size_bytes=size_bytes,
+            source=getattr(payload, "source", None) or "upload",
+            source_ref=getattr(payload, "source_ref", None),
+            doc_metadata=getattr(payload, "doc_metadata", None) or {},
             created_by=user_id,
         )
         db.add(document)
@@ -248,6 +265,7 @@ class KnowledgeBaseService:
                     organization_id=organization_id,
                     chunk_index=index,
                     content=content,
+                    embedding_hint=embedding_hint_for(content),
                 )
             )
 
@@ -260,6 +278,14 @@ class KnowledgeBaseService:
                 "knowledge_base_id": str(knowledge_base_id),
             })
             raise BadRequestError("Failed to create knowledge document") from exc
+
+        stored_chunks = (
+            db.query(KnowledgeChunk)
+            .filter(KnowledgeChunk.document_id == document.id)
+            .order_by(KnowledgeChunk.chunk_index.asc())
+            .all()
+        )
+        KnowledgeBaseService._sync_document_vectors(stored_chunks)
 
         method_logger.info(
             "Created knowledge document",
@@ -305,6 +331,74 @@ class KnowledgeBaseService:
         return KnowledgeBaseService._to_document_response(row, include_content=True)
 
     @staticmethod
+    def update_document(
+        db: Session,
+        organization_id: UUID,
+        user_id: UUID,
+        knowledge_base_id: UUID,
+        document_id: UUID,
+        payload: KnowledgeDocumentUpdate,
+    ) -> KnowledgeDocumentResponse:
+        row = KnowledgeBaseService._get_document_or_404(
+            db, organization_id, knowledge_base_id, document_id
+        )
+        if payload.title is not None:
+            row.title = payload.title
+        if payload.content_text is not None:
+            protected = DataProtectionService.protect_text(
+                db,
+                organization_id,
+                text=payload.content_text,
+                purpose="knowledge-base",
+                actor_user_id=user_id,
+                resource_type="knowledge_document",
+                resource_id=document_id,
+                commit=False,
+            )
+            row.content_text = protected.text
+            row.size_bytes = len(protected.text.encode("utf-8"))
+            KnowledgeBaseService._reindex_document(db, row)
+        db.commit()
+        db.refresh(row)
+        if payload.content_text is not None:
+            stored_chunks = (
+                db.query(KnowledgeChunk)
+                .filter(KnowledgeChunk.document_id == row.id)
+                .order_by(KnowledgeChunk.chunk_index.asc())
+                .all()
+            )
+            KnowledgeBaseService._sync_document_vectors(
+                stored_chunks,
+                replace_document=(organization_id, knowledge_base_id, document_id),
+            )
+        return KnowledgeBaseService._to_document_response(row, include_content=True)
+
+    @staticmethod
+    def reindex_document(
+        db: Session,
+        organization_id: UUID,
+        knowledge_base_id: UUID,
+        document_id: UUID,
+    ) -> KnowledgeDocumentResponse:
+        row = KnowledgeBaseService._get_document_or_404(
+            db, organization_id, knowledge_base_id, document_id
+        )
+        KnowledgeBaseService._reindex_document(db, row)
+        db.commit()
+        db.refresh(row)
+        stored_chunks = (
+            db.query(KnowledgeChunk)
+            .filter(KnowledgeChunk.document_id == row.id)
+            .order_by(KnowledgeChunk.chunk_index.asc())
+            .all()
+        )
+        KnowledgeBaseService._sync_document_vectors(
+            stored_chunks,
+            replace_document=(organization_id, knowledge_base_id, document_id),
+        )
+        return KnowledgeBaseService._to_document_response(row, include_content=True)
+
+    @staticmethod
     def delete_document(
         db: Session,
         organization_id: UUID,
@@ -313,6 +407,9 @@ class KnowledgeBaseService:
     ) -> None:
         row = KnowledgeBaseService._get_document_or_404(
             db, organization_id, knowledge_base_id, document_id
+        )
+        KnowledgeBaseService._delete_document_vectors(
+            organization_id, knowledge_base_id, document_id
         )
         db.delete(row)
         db.commit()
@@ -342,12 +439,16 @@ class KnowledgeBaseService:
             commit=False,
         )
 
+        ask_mode = "semantic" if vectors_enabled() else "lexical"
         search = KnowledgeBaseService.search(
             db,
             organization_id,
             knowledge_base_id,
             protected.text,
             limit=payload.limit or 5,
+            only_document_ids=payload.only_document_ids,
+            except_document_ids=payload.except_document_ids,
+            mode=ask_mode,
         )
         citations = [
             KnowledgeAskCitation(
@@ -440,18 +541,50 @@ class KnowledgeBaseService:
         knowledge_base_id: UUID,
         query: str,
         limit: int = MAX_SEARCH_HITS,
+        *,
+        only_document_ids: Optional[List[UUID]] = None,
+        except_document_ids: Optional[List[UUID]] = None,
+        mode: str = "lexical",
     ) -> KnowledgeSearchResponse:
         cleaned = query.strip()
         if not cleaned:
             raise BadRequestError("query cannot be empty")
+        search_mode = (mode or "lexical").strip().lower()
+        if search_mode not in {"lexical", "hybrid", "semantic"}:
+            raise BadRequestError("mode must be lexical, hybrid, or semantic")
 
         KnowledgeBaseService._get_base_or_404(db, organization_id, knowledge_base_id)
+
+        if search_mode == "semantic":
+            semantic_hits = KnowledgeBaseService._semantic_search(
+                db,
+                organization_id,
+                knowledge_base_id,
+                cleaned,
+                limit=limit,
+                only_document_ids=only_document_ids,
+                except_document_ids=except_document_ids,
+            )
+            if semantic_hits is not None:
+                return KnowledgeSearchResponse(
+                    query=cleaned,
+                    hits=semantic_hits,
+                    mode=search_mode,
+                )
+            # Vectors disabled, unreachable, or embed failure → hybrid fallback.
+            effective_mode = "hybrid"
+        else:
+            effective_mode = search_mode
 
         tokens = [token for token in cleaned.split() if token]
         filters = [
             KnowledgeChunk.organization_id == organization_id,
             KnowledgeChunk.knowledge_base_id == knowledge_base_id,
         ]
+        if only_document_ids:
+            filters.append(KnowledgeChunk.document_id.in_(list(only_document_ids)))
+        if except_document_ids:
+            filters.append(~KnowledgeChunk.document_id.in_(list(except_document_ids)))
         if tokens:
             token_filters = [
                 KnowledgeChunk.content.ilike(f"%{token}%") for token in tokens
@@ -473,7 +606,11 @@ class KnowledgeBaseService:
 
         scored: List[KnowledgeSearchHit] = []
         for chunk, document in rows:
-            score = _score_chunk(cleaned, chunk.content)
+            hint = getattr(chunk, "embedding_hint", None) or {}
+            if effective_mode == "hybrid":
+                score = hybrid_score(cleaned, chunk.content, hint if isinstance(hint, dict) else None)
+            else:
+                score = _score_chunk(cleaned, chunk.content)
             if score <= 0:
                 continue
             scored.append(
@@ -483,15 +620,331 @@ class KnowledgeBaseService:
                     chunk_index=chunk.chunk_index,
                     content=chunk.content,
                     score=score,
+                    mode=search_mode,
                 )
             )
 
         scored.sort(key=lambda hit: (-hit.score, hit.document_title, hit.chunk_index))
-        return KnowledgeSearchResponse(query=cleaned, hits=scored[: max(1, min(limit, MAX_SEARCH_HITS))])
+        return KnowledgeSearchResponse(
+            query=cleaned,
+            hits=scored[: max(1, min(limit, MAX_SEARCH_HITS))],
+            mode=search_mode,
+        )
+
+    @staticmethod
+    def sync_data_room(
+        db: Session,
+        organization_id: UUID,
+        user_id: UUID,
+        knowledge_base_id: UUID,
+        payload: DataRoomSyncRequest,
+    ) -> DataRoomSyncResponse:
+        """Ingest Data Room documents into a KB. External provider fetch is stubbed."""
+        KnowledgeBaseService._get_base_or_404(db, organization_id, knowledge_base_id)
+        docs = list(payload.documents or [])
+        if not docs:
+            # Hosted stub sample so the product flow is exercisable without ConeShare.
+            folder = (payload.folder or "inbox").strip() or "inbox"
+            docs = [
+                {
+                    "title": f"{folder} policy excerpt",
+                    "filename": f"{folder}/policy.txt",
+                    "contentType": "text/plain",
+                    "contentText": (
+                        f"Data Room folder '{folder}' sync stub. "
+                        "Replace with ConeShare documents when the provider key is configured."
+                    ),
+                    "sourceRef": f"stub://{folder}/policy.txt",
+                }
+            ]
+            if payload.sync_pdfs:
+                docs.append(
+                    {
+                        "title": f"{folder} intake PDF (extracted)",
+                        "filename": f"{folder}/intake.pdf",
+                        "contentType": "application/pdf",
+                        "contentText": (
+                            "Extracted PDF text placeholder from hosted Data Room sync. "
+                            "Binary PDF bytes are not stored; only extracted text is indexed."
+                        ),
+                        "sourceRef": f"stub://{folder}/intake.pdf",
+                    }
+                )
+
+        created_rows: List[KnowledgeDocumentResponse] = []
+        skipped = 0
+        for item in docs[:50]:
+            title = str(item.get("title") or "").strip()
+            filename = str(item.get("filename") or title or "document.txt").strip()
+            content = str(item.get("contentText") or item.get("content_text") or "").strip()
+            if not title or not content:
+                skipped += 1
+                continue
+            source_ref = str(item.get("sourceRef") or item.get("source_ref") or "").strip() or None
+            if source_ref:
+                existing = (
+                    db.query(KnowledgeDocument)
+                    .filter(
+                        KnowledgeDocument.organization_id == organization_id,
+                        KnowledgeDocument.knowledge_base_id == knowledge_base_id,
+                        KnowledgeDocument.source_ref == source_ref,
+                    )
+                    .first()
+                )
+                if existing:
+                    skipped += 1
+                    continue
+            if payload.dry_run:
+                now = datetime.now(timezone.utc)
+                created_rows.append(
+                    KnowledgeDocumentResponse(
+                        id=uuid4(),
+                        knowledge_base_id=knowledge_base_id,
+                        organization_id=organization_id,
+                        title=title[:255],
+                        filename=filename[:255],
+                        content_type=str(item.get("contentType") or "text/plain"),
+                        size_bytes=len(content.encode("utf-8")),
+                        content_text=None,
+                        source="data-room",
+                        source_ref=source_ref,
+                        doc_metadata={"dryRun": True},
+                        created_by=user_id,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                )
+                continue
+            row = KnowledgeBaseService.create_document(
+                db,
+                organization_id,
+                user_id,
+                knowledge_base_id,
+                KnowledgeDocumentCreate(
+                    title=title[:255],
+                    filename=filename[:255],
+                    content_type=str(item.get("contentType") or item.get("content_type") or "text/plain"),
+                    content_text=content,
+                    source="data-room",
+                    source_ref=source_ref,
+                    doc_metadata={"folder": payload.folder},
+                ),
+            )
+            created_rows.append(row)
+
+        return DataRoomSyncResponse(
+            created=0 if payload.dry_run else len(created_rows),
+            skipped=skipped,
+            dry_run=payload.dry_run,
+            documents=created_rows,
+            note=(
+                "Dry-run only; no documents written."
+                if payload.dry_run
+                else "External ConeShare fetch is stubbed; provided/stub documents were ingested."
+            ),
+        )
 
     #---------------------------------
     # Helpers
     #---------------------------------
+    @staticmethod
+    def _sync_document_vectors(
+        chunks: List[KnowledgeChunk],
+        *,
+        replace_document: Optional[tuple] = None,
+    ) -> None:
+        """Best-effort upsert of chunk vectors. No-op when vectors disabled or embed unavailable."""
+        if not vectors_enabled() or not chunks:
+            return
+        method_logger = class_logger.get_method_logger("_sync_document_vectors")
+        try:
+            model = embedding_model()
+            collection = collection_for(model)
+            store = get_vector_store()
+            if replace_document is not None:
+                org_id, kb_id, doc_id = replace_document
+                store.delete_by_document(
+                    collection,
+                    organization_id=org_id,
+                    knowledge_base_id=kb_id,
+                    document_id=doc_id,
+                )
+            texts = [chunk.content for chunk in chunks]
+            vectors = embed_batch(texts, model=model)
+            if vectors is None:
+                method_logger.info("Skipping vector upsert; embedding API key not configured")
+                return
+            rows = [
+                VectorRow(
+                    id=str(chunk.id),
+                    organization_id=str(chunk.organization_id),
+                    knowledge_base_id=str(chunk.knowledge_base_id),
+                    document_id=str(chunk.document_id),
+                    vector=vector,
+                    text=chunk.content,
+                )
+                for chunk, vector in zip(chunks, vectors)
+            ]
+            store.upsert(collection, rows)
+        except (EmbeddingError, VectorStoreError, Exception) as exc:
+            method_logger.warning(
+                "Vector sync failed; Postgres chunks remain searchable via hybrid/lexical",
+                extra={"error": str(exc)},
+            )
+
+    @staticmethod
+    def _delete_document_vectors(
+        organization_id: UUID,
+        knowledge_base_id: UUID,
+        document_id: UUID,
+    ) -> None:
+        if not vectors_enabled():
+            return
+        method_logger = class_logger.get_method_logger("_delete_document_vectors")
+        try:
+            store = get_vector_store()
+            store.delete_by_document(
+                collection_for(embedding_model()),
+                organization_id=organization_id,
+                knowledge_base_id=knowledge_base_id,
+                document_id=document_id,
+            )
+        except (VectorStoreError, Exception) as exc:
+            method_logger.warning("Vector delete failed", extra={"error": str(exc)})
+
+    @staticmethod
+    def _delete_kb_vectors(organization_id: UUID, knowledge_base_id: UUID) -> None:
+        if not vectors_enabled():
+            return
+        method_logger = class_logger.get_method_logger("_delete_kb_vectors")
+        try:
+            store = get_vector_store()
+            store.delete_by_knowledge_base(
+                collection_for(embedding_model()),
+                organization_id=organization_id,
+                knowledge_base_id=knowledge_base_id,
+            )
+        except (VectorStoreError, Exception) as exc:
+            method_logger.warning("KB vector delete failed", extra={"error": str(exc)})
+
+    @staticmethod
+    def _semantic_search(
+        db: Session,
+        organization_id: UUID,
+        knowledge_base_id: UUID,
+        query: str,
+        *,
+        limit: int,
+        only_document_ids: Optional[List[UUID]] = None,
+        except_document_ids: Optional[List[UUID]] = None,
+    ) -> Optional[List[KnowledgeSearchHit]]:
+        """Return Milvus-ranked hits, or None to signal hybrid fallback."""
+        if not vectors_enabled():
+            return None
+        method_logger = class_logger.get_method_logger("_semantic_search")
+        try:
+            model = embedding_model()
+            query_vector = embed_one(query, model=model)
+            if query_vector is None:
+                return None
+            store = get_vector_store()
+            hits = store.search(
+                collection_for(model),
+                query_vector,
+                organization_id=organization_id,
+                knowledge_base_id=knowledge_base_id,
+                limit=max(1, min(limit, MAX_SEARCH_HITS)),
+                only_document_ids=only_document_ids,
+                except_document_ids=except_document_ids,
+            )
+            if not hits:
+                return []
+
+            # Chunk PKs are BigInteger; Milvus stores them as VarChar ids.
+            chunk_ids: List[int] = []
+            distance_by_id: dict = {}
+            for hit in hits:
+                raw_id = hit.get("id")
+                if raw_id is None:
+                    continue
+                try:
+                    chunk_id = int(str(raw_id))
+                except (TypeError, ValueError):
+                    continue
+                chunk_ids.append(chunk_id)
+                distance = hit.get("distance")
+                try:
+                    distance_by_id[chunk_id] = float(distance) if distance is not None else 0.0
+                except (TypeError, ValueError):
+                    distance_by_id[chunk_id] = 0.0
+
+            if not chunk_ids:
+                return []
+
+            rows = (
+                db.query(KnowledgeChunk, KnowledgeDocument)
+                .join(
+                    KnowledgeDocument,
+                    KnowledgeDocument.id == KnowledgeChunk.document_id,
+                )
+                .filter(
+                    KnowledgeChunk.organization_id == organization_id,
+                    KnowledgeChunk.knowledge_base_id == knowledge_base_id,
+                    KnowledgeChunk.id.in_(chunk_ids),
+                )
+                .all()
+            )
+            by_id = {int(chunk.id): (chunk, document) for chunk, document in rows}
+            scored: List[KnowledgeSearchHit] = []
+            for chunk_id in chunk_ids:
+                pair = by_id.get(chunk_id)
+                if not pair:
+                    continue
+                chunk, document = pair
+                # IP similarity on unit vectors is ~[-1, 1]; scale to int scores for the API.
+                similarity = distance_by_id.get(chunk_id, 0.0)
+                score = max(0, int(round(similarity * 1000)))
+                if score <= 0:
+                    continue
+                scored.append(
+                    KnowledgeSearchHit(
+                        document_id=document.id,
+                        document_title=document.title,
+                        chunk_index=chunk.chunk_index,
+                        content=chunk.content,
+                        score=score,
+                        mode="semantic",
+                    )
+                )
+            return scored[: max(1, min(limit, MAX_SEARCH_HITS))]
+        except (EmbeddingError, VectorStoreError, Exception) as exc:
+            method_logger.warning(
+                "Semantic search failed; falling back to hybrid",
+                extra={"error": str(exc)},
+            )
+            return None
+
+    @staticmethod
+    def _reindex_document(db: Session, document: KnowledgeDocument) -> int:
+        db.query(KnowledgeChunk).filter(KnowledgeChunk.document_id == document.id).delete(
+            synchronize_session=False
+        )
+        chunks = _chunk_text(document.content_text or "")
+        if not chunks:
+            raise BadRequestError("document content produced no searchable chunks")
+        for index, content in enumerate(chunks):
+            db.add(
+                KnowledgeChunk(
+                    document_id=document.id,
+                    knowledge_base_id=document.knowledge_base_id,
+                    organization_id=document.organization_id,
+                    chunk_index=index,
+                    content=content,
+                    embedding_hint=embedding_hint_for(content),
+                )
+            )
+        return len(chunks)
+
     @staticmethod
     def _get_base_or_404(
         db: Session,
@@ -567,6 +1020,9 @@ class KnowledgeBaseService:
             content_type=row.content_type,
             size_bytes=row.size_bytes,
             content_text=row.content_text if include_content else None,
+            source=getattr(row, "source", None) or "upload",
+            source_ref=getattr(row, "source_ref", None),
+            doc_metadata=getattr(row, "doc_metadata", None) or {},
             created_by=row.created_by,
             created_at=row.created_at,
             updated_at=row.updated_at,

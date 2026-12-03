@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from app.cron.runner import JOB_REGISTRY, register_job
 from app.scheduler import (
+    run_alert_evaluation_once,
     run_auth_cleanup_once,
     run_automation_schedules_once,
     run_cron_history_cleanup_once,
@@ -20,6 +21,7 @@ _DEFAULT_JOBS = {
     "notification-reconcile": run_notification_reconcile_once,
     "cron-history-cleanup": run_cron_history_cleanup_once,
     "automation-schedules": run_automation_schedules_once,
+    "alert-evaluation": run_alert_evaluation_once,
 }
 
 

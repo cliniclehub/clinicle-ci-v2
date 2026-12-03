@@ -20,6 +20,11 @@ from app.intelligence_runtime.browser.policy import (
     browser_feature_enabled,
     validate_url,
 )
+from app.intelligence_runtime.desktop.worker import (
+    DesktopEngineUnavailable,
+    desktop_feature_enabled,
+    desktop_registry,
+)
 from app.v1.computer.model import ComputerArtifact, ComputerSession
 from app.v1.computer.schema import (
     ArtifactResponse,
@@ -84,6 +89,7 @@ class ComputerSessionService:
         if payload.status is not None:
             if row.status == "running" and payload.status != "running":
                 registry.stop(row.id)
+                desktop_registry.stop(row.id)
             row.status = payload.status
         if payload.metadata is not None:
             row.session_metadata = payload.metadata
@@ -95,6 +101,7 @@ class ComputerSessionService:
     def delete(db: Session, organization_id: UUID, session_id: UUID) -> None:
         row = ComputerSessionService._get(db, organization_id, session_id)
         registry.stop(row.id)
+        desktop_registry.stop(row.id)
         db.delete(row)
         db.commit()
 
@@ -110,11 +117,23 @@ class ComputerSessionService:
             raise ConflictError("Session is already running")
         profile_id = payload.profile_id or row.profile_id
         if row.session_type == "computer":
+            max_actions = ComputerSessionService._desktop_max_actions(db, organization_id, profile_id)
+            try:
+                live = desktop_registry.start(row.id, organization_id, max_actions=max_actions)
+            except DesktopEngineUnavailable as exc:
+                row.status = "error"
+                row.engine = "none"
+                row.last_error = str(exc)[:1000]
+                db.commit()
+                raise BadRequestError(str(exc)) from exc
+            row.profile_id = profile_id
             row.status = "running"
-            row.engine = "none"
+            row.engine = "hosted_desktop"
             row.started_at = _now()
             row.stopped_at = None
             row.last_error = None
+            row.step_count = 0
+            live.actions = 0
             db.commit()
             db.refresh(row)
             return ComputerSessionService._to(row)
@@ -153,6 +172,7 @@ class ComputerSessionService:
     def stop(db: Session, organization_id: UUID, session_id: UUID) -> SessionResponse:
         row = ComputerSessionService._get(db, organization_id, session_id)
         registry.stop(row.id)
+        desktop_registry.stop(row.id)
         row.status = "stopped"
         row.stopped_at = _now()
         db.commit()
@@ -162,17 +182,27 @@ class ComputerSessionService:
     @staticmethod
     def status(db: Session, organization_id: UUID, session_id: UUID) -> SessionStatusResponse:
         row = ComputerSessionService._get(db, organization_id, session_id)
-        live = registry.get(row.id)
-        if row.status == "running" and row.session_type == "browser" and live is None:
-            # Worker restarted or session was lost; do not report a phantom running session.
+        browser_live = registry.get(row.id)
+        desktop_live = desktop_registry.get(row.id)
+        if row.status == "running" and row.session_type == "browser" and browser_live is None:
             row.status = "error"
             row.last_error = "Browser session is no longer live on this worker"
             db.commit()
-        remaining = max(live.policy.max_actions - live.actions, 0) if live else None
+        if row.status == "running" and row.session_type == "computer" and desktop_live is None:
+            row.status = "error"
+            row.last_error = "Desktop session is no longer live on this worker"
+            db.commit()
+        remaining = None
+        desktop_status = None
+        if browser_live:
+            remaining = max(browser_live.policy.max_actions - browser_live.actions, 0)
+        if desktop_live:
+            remaining = max(desktop_live.max_actions - desktop_live.actions, 0)
+            desktop_status = desktop_live.status_dict()
         return SessionStatusResponse(
             session_id=row.id,
             status=row.status,
-            live=live is not None,
+            live=(browser_live is not None) or (desktop_live is not None),
             engine=row.engine or "none",
             current_url=row.current_url,
             current_title=row.current_title,
@@ -181,6 +211,8 @@ class ComputerSessionService:
             last_action_at=row.last_action_at,
             last_error=row.last_error,
             browser_feature_enabled=browser_feature_enabled(),
+            desktop_feature_enabled=desktop_feature_enabled(),
+            desktop=desktop_status,
         )
 
     #---------------------------------
@@ -191,12 +223,61 @@ class ComputerSessionService:
         db: Session, organization_id: UUID, session_id: UUID, payload: SessionActionRequest
     ) -> Dict[str, Any]:
         row = ComputerSessionService._get(db, organization_id, session_id)
+        if row.session_type == "computer":
+            return ComputerSessionService._run_desktop(db, row, payload.action, payload.args or {})
         if row.session_type != "browser":
-            raise BadRequestError("Computer-use actions require a desktop worker, which is not configured")
+            raise BadRequestError("Unsupported session type for actions")
         live = registry.get(row.id)
         if row.status != "running" or live is None:
             raise BadRequestError("Session is not running")
+        if payload.action not in ("navigate", "click", "type", "screenshot", "extract_text"):
+            raise BadRequestError(f"Unsupported browser action '{payload.action}'")
         return ComputerSessionService._run_on_live(db, row, live, payload.action, payload.args or {})
+
+    @staticmethod
+    def _run_desktop(
+        db: Session, row: ComputerSession, action: str, args: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        if row.status != "running" or desktop_registry.get(row.id) is None:
+            raise BadRequestError("Session is not running")
+        if action == "hold":
+            live = desktop_registry.hold(row.id)
+            row.last_action_at = _now()
+            db.commit()
+            return {"ok": True, "action": "hold", "status": live.status_dict()}
+        if action == "release":
+            live = desktop_registry.release(row.id)
+            row.last_action_at = _now()
+            db.commit()
+            return {"ok": True, "action": "release", "status": live.status_dict()}
+
+        result = desktop_registry.execute(row.id, action, args)
+        png = result.pop("png", None)
+        mime = result.pop("mime", None)
+        row.step_count = (row.step_count or 0) + 1
+        row.last_action_at = _now()
+        row.last_error = None
+        if png is not None:
+            artifact = ComputerSessionService._store_artifact(
+                db, row, "screenshot", f"desktop-step-{row.step_count}.png", mime or "image/png", png, action,
+                detail={"note": result.get("note"), "engine": "hosted_desktop"},
+            )
+            result["artifactId"] = str(artifact.id)
+            result["sizeBytes"] = artifact.size_bytes
+        else:
+            ComputerSessionService._store_artifact(
+                db,
+                row,
+                "step",
+                f"desktop-step-{row.step_count}.json",
+                "application/json",
+                b"{}",
+                action,
+                detail={k: v for k, v in result.items() if k not in ("status",)},
+            )
+        db.commit()
+        result["step"] = row.step_count
+        return result
 
     @staticmethod
     def _run_on_live(
@@ -334,6 +415,26 @@ class ComputerSessionService:
     #---------------------------------
     # Policy resolution (desktops profile from Intelligence Settings)
     #---------------------------------
+    @staticmethod
+    def _desktop_max_actions(db: Session, organization_id: UUID, profile_id: Optional[str]) -> int:
+        from app.v1.intelligence_settings.model import IntelligenceSettings
+
+        settings = (
+            db.query(IntelligenceSettings).filter(IntelligenceSettings.organization_id == organization_id).first()
+        )
+        desktops: Dict[str, Any] = settings.desktops if settings and isinstance(settings.desktops, dict) else {}
+        profiles = desktops.get("profiles") if isinstance(desktops.get("profiles"), list) else []
+        wanted = profile_id or desktops.get("defaultProfileId") or desktops.get("default_profile_id")
+        for item in profiles:
+            if isinstance(item, dict) and (wanted is None or item.get("id") == wanted):
+                if item.get("kind", "browser") in ("computer", "desktop"):
+                    return int(item.get("maxActions") or item.get("max_actions") or 50)
+        # Fall back to any profile max, then default.
+        for item in profiles:
+            if isinstance(item, dict):
+                return int(item.get("maxActions") or item.get("max_actions") or 50)
+        return 50
+
     @staticmethod
     def resolve_policy(db: Session, organization_id: UUID, profile_id: Optional[str]) -> BrowserPolicy:
         if not browser_feature_enabled():

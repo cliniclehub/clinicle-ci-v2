@@ -6,7 +6,7 @@ from pydantic import Field, field_validator
 
 from app.common.base_schema import CamelModel
 
-MEMORY_KINDS = ("note", "topic", "journal")
+MEMORY_KINDS = ("note", "topic", "journal", "team")
 
 
 def _clean_topic(value: Optional[str]) -> Optional[str]:
@@ -38,7 +38,7 @@ class MemoryCreate(CamelModel):
     @classmethod
     def validate_kind(cls, value: str) -> str:
         if value not in MEMORY_KINDS:
-            raise ValueError("kind must be note, topic, or journal")
+            raise ValueError("kind must be note, topic, journal, or team")
         return value
 
     @field_validator("topic")
@@ -105,3 +105,31 @@ class MemoryUpkeepReport(CamelModel):
     journal_entries_compacted: int
     topic_summaries_written: int
     dry_run: bool
+
+
+class MemoryRevisionResponse(CamelModel):
+    id: int
+    organization_id: UUID
+    entry_id: UUID
+    title: str
+    content: str
+    topic: Optional[str] = None
+    kind: str
+    revised_by: Optional[UUID] = None
+    created_at: datetime
+
+
+class MemoryTreeNode(CamelModel):
+    """Hosted MEMORY.md-style tree node (topic/kind folders + entries)."""
+
+    id: str
+    label: str
+    kind: str
+    path: str
+    entry_id: Optional[UUID] = None
+    children: List["MemoryTreeNode"] = Field(default_factory=list)
+
+
+class MemoryTreeResponse(CamelModel):
+    roots: List[MemoryTreeNode] = Field(default_factory=list)
+    entry_count: int = 0

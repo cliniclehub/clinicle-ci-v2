@@ -20,13 +20,14 @@ import {
   deleteSchedule,
   listScheduleRuns,
   listSchedules,
+  runScheduleNow,
   updateSchedule,
 } from "@/lib/actions/automation/automation-actions"
 import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_AUTOMATION_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
 import { createClientLogger } from "@/lib/utils/logger-client"
-import { History, Loader2, Pencil, Plus, Trash2 } from "lucide-react"
+import { History, Loader2, Pencil, Play, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -189,6 +190,19 @@ export function ScheduledPage() {
     }
   }
 
+  async function onRunNow(row: ScheduleRow) {
+    try {
+      const response = await runScheduleNow(row.id)
+      if (handleApiErrorResponse(response, "Failed to run schedule")) return
+      toast.success("Schedule run started")
+      await refresh()
+      await onShowRuns(row)
+    } catch (error) {
+      logger.forMethod("onRunNow").error("Run now failed", error as Error)
+      toast.error("Failed to run schedule")
+    }
+  }
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-start justify-between gap-4">
@@ -254,6 +268,14 @@ export function ScheduledPage() {
                 </Button>
                 {canWrite ? (
                   <>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Run ${row.name} now`}
+                      onClick={() => void onRunNow(row)}
+                    >
+                      <Play className="h-4 w-4" />
+                    </Button>
                     <Button
                       variant="ghost"
                       size="icon"
@@ -328,10 +350,21 @@ export function ScheduledPage() {
               <Label htmlFor="schedule-action-type">Action type</Label>
               <Input
                 id="schedule-action-type"
+                list="schedule-action-types"
                 value={actionType}
                 maxLength={64}
                 onChange={(event) => setActionType(event.target.value)}
               />
+              <datalist id="schedule-action-types">
+                <option value="record_run" />
+                <option value="agent_turn" />
+                <option value="workflow_run" />
+                <option value="webhook_ping" />
+              </datalist>
+              <p className="text-xs text-muted-foreground">
+                agent_turn needs agentId+prompt; workflow_run needs workflowId; webhook_ping needs
+                url.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="schedule-action-payload">Action payload (JSON)</Label>

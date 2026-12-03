@@ -26,6 +26,7 @@ import {
   getSessionStatus,
   listSessionArtifacts,
   listSessions,
+  sessionArtifactDownloadUrl,
   startSession,
   stopSession,
 } from "@/lib/actions/computer/computer-actions"
@@ -33,7 +34,7 @@ import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_INTELLIGENCE_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
 import { createClientLogger } from "@/lib/utils/logger-client"
-import { Loader2, Plus, RefreshCw, Trash2 } from "lucide-react"
+import { Download, Loader2, Plus, RefreshCw, Trash2 } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -342,15 +343,28 @@ export function ComputerPage() {
             ) : (
               <ul className="divide-y rounded-md border">
                 {artifacts.map((artifact) => (
-                  <li key={artifact.id} className="p-3 text-sm">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium">{artifact.name}</span>
-                      <Badge variant="outline">{artifact.kind}</Badge>
+                  <li key={artifact.id} className="flex items-start justify-between gap-3 p-3 text-sm">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-medium">{artifact.name}</span>
+                        <Badge variant="outline">{artifact.kind}</Badge>
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        step {artifact.stepIndex} · {artifact.mimeType} · {artifact.sizeBytes} bytes ·{" "}
+                        {new Date(artifact.createdAt).toLocaleString()}
+                      </div>
                     </div>
-                    <div className="text-xs text-muted-foreground">
-                      step {artifact.stepIndex} · {artifact.mimeType} · {artifact.sizeBytes} bytes ·{" "}
-                      {new Date(artifact.createdAt).toLocaleString()} · id {artifact.id}
-                    </div>
+                    {selectedId ? (
+                      <Button variant="outline" size="sm" asChild>
+                        <a
+                          href={sessionArtifactDownloadUrl(selectedId, artifact.id)}
+                          download={artifact.name}
+                        >
+                          <Download className="mr-1 h-3.5 w-3.5" />
+                          Download
+                        </a>
+                      </Button>
+                    ) : null}
                   </li>
                 ))}
               </ul>

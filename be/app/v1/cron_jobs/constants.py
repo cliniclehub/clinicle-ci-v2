@@ -10,6 +10,7 @@ NOTIFICATION_DISPATCH_INTERVAL_SECONDS = 300
 NOTIFICATION_RECONCILE_INTERVAL_SECONDS = 86400
 CRON_HISTORY_CLEANUP_INTERVAL_SECONDS = 86400
 AUTOMATION_SCHEDULES_INTERVAL_SECONDS = 60
+ALERT_EVALUATION_INTERVAL_SECONDS = 120
 
 DISPATCH_TICK_SECONDS = 300
 
@@ -44,6 +45,11 @@ CRON_JOB_DEFINITIONS: dict[str, dict[str, Any]] = {
         "description": "Runs due organization automation schedules and records run history.",
         "default_interval_seconds": AUTOMATION_SCHEDULES_INTERVAL_SECONDS,
     },
+    "alert-evaluation": {
+        "display_name": "Alert evaluation",
+        "description": "Evaluates intelligence alert rules against live metrics and records firings.",
+        "default_interval_seconds": ALERT_EVALUATION_INTERVAL_SECONDS,
+    },
 }
 
 DISPATCH_JOB_ORDER: tuple[str, ...] = tuple(CRON_JOB_DEFINITIONS.keys())
@@ -76,5 +82,8 @@ def job_had_work(job_name: str, summary: dict[str, Any]) -> bool:
 
     if job_name == "automation-schedules":
         return (summary.get("processed") or 0) > 0 or (summary.get("errors") or 0) > 0
+
+    if job_name == "alert-evaluation":
+        return (summary.get("fired") or 0) > 0 or (summary.get("checked") or 0) > 0
 
     return True

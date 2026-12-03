@@ -83,3 +83,35 @@ class HeartbeatResponse(CamelModel):
     status: str
     server_time: datetime
     config: Dict[str, Any] = Field(default_factory=dict)
+    pending_commands: int = 0
+
+
+COMMAND_KINDS = ("ping", "refresh_config", "open_chat", "show_notification", "request_location")
+
+
+class CommandCreate(CamelModel):
+    kind: str = Field(..., min_length=1, max_length=64)
+    payload: Dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("kind")
+    @classmethod
+    def _kind(cls, v: str) -> str:
+        value = v.strip().lower()
+        if value not in COMMAND_KINDS:
+            raise ValueError(f"kind must be one of: {', '.join(COMMAND_KINDS)}")
+        return value
+
+
+class CommandResponse(CamelModel):
+    id: UUID
+    device_id: UUID
+    kind: str
+    payload: Dict[str, Any] = Field(default_factory=dict)
+    status: str
+    created_at: Optional[datetime] = None
+    delivered_at: Optional[datetime] = None
+    acked_at: Optional[datetime] = None
+
+
+class CommandAckRequest(CamelModel):
+    command_ids: list[UUID] = Field(default_factory=list, max_length=50)

@@ -36,6 +36,24 @@ export async function importSkillMarkdown<T = any>(
   return apiCaller.post<T>(`${BASE_URL}/import`, data, WRITE_AUTH)
 }
 
+export async function importSkillUrl<T = any>(
+  data: Record<string, unknown>
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/import-url`, data, WRITE_AUTH)
+}
+
+export async function listBuiltinSkills<T = any>(): Promise<ApiResponse<T[]>> {
+  return apiCaller.get<T[]>(`${BASE_URL}/builtins`, READ_AUTH)
+}
+
+export async function importBuiltinSkill<T = any>(slug: string): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/builtins/import`, { slug }, WRITE_AUTH)
+}
+
+export async function getSkillReviewFlags<T = any>(id: string): Promise<ApiResponse<T>> {
+  return apiCaller.get<T>(`${BASE_URL}/${id}/review`, READ_AUTH)
+}
+
 export async function updateSkill<T = any>(
   id: string,
   data: Record<string, unknown>

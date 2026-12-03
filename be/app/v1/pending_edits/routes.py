@@ -32,6 +32,18 @@ async def update_edit(edit_id: UUID, payload: PendingEditUpdate, current_user: U
     data = PendingEditService.update(db, _org(current_user), edit_id, payload)
     return success_response(data=data.model_dump(by_alias=True), message=SuccessMessages.UPDATED)
 
+
+@router.post("/{edit_id}/apply")
+async def apply_edit(
+    edit_id: UUID,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = PendingEditService.apply(db, _org(current_user), edit_id)
+    return success_response(data=data.model_dump(by_alias=True), message=SuccessMessages.OPERATION_COMPLETED)
+
+
 @router.delete("/{edit_id}")
 async def delete_edit(edit_id: UUID, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
     assert_permission(current_user, ORG_INTELLIGENCE_WRITE)

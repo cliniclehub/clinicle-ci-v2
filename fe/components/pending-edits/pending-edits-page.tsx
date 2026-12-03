@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import {
+  applyItem,
   createItem,
   deleteItem,
   listItems,
@@ -108,7 +109,10 @@ export function PendingEditsPage() {
   async function onDecide(row: PendingEditRow, status: "applied" | "dismissed") {
     setDecidingId(row.id)
     try {
-      const response = await updateItem(row.id, { status })
+      const response =
+        status === "applied"
+          ? await applyItem(row.id)
+          : await updateItem(row.id, { status })
       if (handleApiErrorResponse(response, `Failed to mark edit ${status}`)) return
       toast.success(status === "applied" ? "Edit applied" : "Edit dismissed")
       await refresh()

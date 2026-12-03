@@ -1,5 +1,5 @@
 from sqlalchemy import BigInteger, Boolean, Column, DateTime, ForeignKey, Integer, String
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.sql import func, text
 
 from app.common.database_pool import Base
@@ -14,7 +14,12 @@ class DataProtectionPolicy(Base):
     organization_id = Column(UUID(as_uuid=True), ForeignKey(ORG_ID_FK, ondelete="CASCADE"), nullable=False, unique=True)
     knowledge_base_allowance = Column(String(32), nullable=False, server_default=text("'local-only'"))
     conversations_allowance = Column(String(32), nullable=False, server_default=text("'local-only'"))
+    speech_allowance = Column(String(32), nullable=False, server_default=text("'local-only'"))
     deidentify_enabled = Column(Boolean, nullable=False, server_default=text("TRUE"))
+    refuse_unmasked = Column(Boolean, nullable=False, server_default=text("FALSE"))
+    approved_instances = Column(JSONB, nullable=False, server_default=text("'[]'::jsonb"))
+    phi_matrix = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    admin_overlay = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
 

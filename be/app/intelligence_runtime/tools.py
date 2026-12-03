@@ -236,6 +236,55 @@ def _http_webhook(args: Dict[str, Any], _ctx: ToolContext) -> Dict[str, Any]:
     }
 
 
+def _todo_write(args: Dict[str, Any], ctx: ToolContext) -> Dict[str, Any]:
+    from app.v1.task_board.schema import TaskCreate
+    from app.v1.task_board.services import TaskBoardService
+
+    if ctx.db is None or ctx.organization_id is None or ctx.user_id is None:
+        return {"ok": False, "error": "Task board is unavailable"}
+    title = str(args.get("title") or "").strip()
+    if not title:
+        return {"ok": False, "error": "title is required"}
+    status = str(args.get("status") or "todo").strip().lower()
+    if status not in {"todo", "in_progress", "blocked", "done"}:
+        status = "todo"
+    row = TaskBoardService.create(
+        ctx.db,
+        ctx.organization_id,
+        ctx.user_id,
+        TaskCreate(
+            title=title[:255],
+            description=str(args.get("description") or "").strip() or None,
+            status=status,
+            sort_order=int(args.get("sortOrder") or 0),
+        ),
+    )
+    return {"ok": True, "id": str(row.id), "title": row.title, "status": row.status}
+
+
+def _todo_update(args: Dict[str, Any], ctx: ToolContext) -> Dict[str, Any]:
+    from app.v1.task_board.schema import TaskUpdate
+    from app.v1.task_board.services import TaskBoardService
+
+    if ctx.db is None or ctx.organization_id is None:
+        return {"ok": False, "error": "Task board is unavailable"}
+    task_id = str(args.get("id") or "").strip()
+    if not task_id:
+        return {"ok": False, "error": "id is required"}
+    try:
+        tid = UUID(task_id)
+    except ValueError:
+        return {"ok": False, "error": "id must be a UUID"}
+    payload = TaskUpdate(
+        title=str(args["title"]).strip()[:255] if args.get("title") else None,
+        description=str(args.get("description")).strip() if args.get("description") is not None else None,
+        status=str(args.get("status")).strip().lower() if args.get("status") else None,
+        sort_order=int(args["sortOrder"]) if args.get("sortOrder") is not None else None,
+    )
+    row = TaskBoardService.update(ctx.db, ctx.organization_id, tid, payload)
+    return {"ok": True, "id": str(row.id), "title": row.title, "status": row.status}
+
+
 TOOL_REGISTRY: List[ToolSpec] = [
     ToolSpec(
         name="echo",
@@ -346,6 +395,39 @@ TOOL_REGISTRY: List[ToolSpec] = [
                 "body": {"type": "object"},
             },
             "required": ["url"],
+        },
+    ),
+    ToolSpec(
+        name="todo_write",
+        description="Create a task-board item (agent todo sync).",
+        handler=_todo_write,
+        risk=RISK_WRITE,
+        parameters={
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "status": {"type": "string", "enum": ["todo", "in_progress", "blocked", "done"]},
+                "sortOrder": {"type": "integer"},
+            },
+            "required": ["title"],
+        },
+    ),
+    ToolSpec(
+        name="todo_update",
+        description="Update a task-board item by id.",
+        handler=_todo_update,
+        risk=RISK_WRITE,
+        parameters={
+            "type": "object",
+            "properties": {
+                "id": {"type": "string"},
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "status": {"type": "string", "enum": ["todo", "in_progress", "blocked", "done"]},
+                "sortOrder": {"type": "integer"},
+            },
+            "required": ["id"],
         },
     ),
 ]

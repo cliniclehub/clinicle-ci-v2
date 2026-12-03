@@ -14,14 +14,21 @@ from app.v1.auth.permissions import (
     ORG_INTELLIGENCE_READ,
     ORG_INTELLIGENCE_WRITE,
 )
+from pydantic import BaseModel, Field
+
 from app.v1.skills.schema import (
     AgentSkillAssign,
     SkillCreate,
     SkillImport,
+    SkillImportUrl,
     SkillReview,
     SkillUpdate,
 )
 from app.v1.skills.services import SkillService
+
+
+class BuiltinImport(BaseModel):
+    slug: str = Field(..., min_length=1, max_length=64)
 
 router = APIRouter(prefix="/skills", tags=["Skills"])
 
@@ -55,6 +62,38 @@ async def create_skill(payload: SkillCreate, current_user: UserTokenInfo = Depen
 async def import_skill(payload: SkillImport, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
     assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
     return _ok(SkillService.import_markdown(db, _org(current_user), current_user.id, payload), SuccessMessages.CREATED)
+
+
+@router.post("/import-url")
+async def import_skill_url(
+    payload: SkillImportUrl,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    return _ok(
+        SkillService.import_from_url(db, _org(current_user), current_user.id, payload.url, payload.slug),
+        SuccessMessages.CREATED,
+    )
+
+
+@router.get("/builtins")
+async def list_builtin_skills(current_user: UserTokenInfo = Depends(get_current_user)):
+    assert_permission(current_user, ORG_INTELLIGENCE_READ)
+    return success_response(data=SkillService.list_builtins(), message=SuccessMessages.LISTED)
+
+
+@router.post("/builtins/import")
+async def import_builtin_skill(
+    payload: BuiltinImport,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    return _ok(
+        SkillService.import_builtin(db, _org(current_user), current_user.id, payload.slug),
+        SuccessMessages.CREATED,
+    )
 
 
 @router.get("/")

@@ -27,7 +27,11 @@ from .memory.routes import router as memory_router
 from .notifications.routes import router as notifications_router
 from .org_graph.routes import router as org_graph_router
 from .organizations.routes import router as organizations_router
+from .orchestrator.routes import router as orchestrator_router
 from .pending_edits.routes import router as pending_edits_router
+from .published_apps.routes import router as published_apps_router
+from .intelligence_files.routes import router as intelligence_files_router
+from .calendar_calls.routes import router as calendar_calls_router
 from .review_queue.routes import router as review_queue_router
 from .roles.routes import router as roles_router
 from .skills.routes import router as skills_router
@@ -70,6 +74,10 @@ router.include_router(memory_router)
 router.include_router(skills_router)
 router.include_router(intelligence_teams_router)
 router.include_router(org_graph_router)
+router.include_router(orchestrator_router)
+router.include_router(published_apps_router)
+router.include_router(intelligence_files_router)
+router.include_router(calendar_calls_router)
 router.include_router(meetings_router)
 router.include_router(task_board_router)
 router.include_router(review_queue_router)

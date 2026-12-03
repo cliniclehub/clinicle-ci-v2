@@ -1,7 +1,13 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
+import { deliverUsageWebhook } from "@/lib/actions/intelligence-settings/intelligence-settings-actions"
+import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
+import { Loader2, Send } from "lucide-react"
+import { useState } from "react"
+import { toast } from "sonner"
 import { Field, OptionSelect, SectionCard } from "./settings-fields"
 import {
   parseList,
@@ -23,6 +29,23 @@ export function UsageSection({ value, vault, summary, readOnly, onChange }: Prop
   const patch = (next: Partial<UsageHooks>) => onChange({ ...value, ...next })
   const secretOptions = vault.secrets.map((s) => ({ value: s.ref, label: `${s.label} (${s.ref})` }))
   const eventTypes = summary ? Object.entries(summary.byEventType) : []
+  const [delivering, setDelivering] = useState(false)
+
+  async function onDeliver(dryRun: boolean) {
+    setDelivering(true)
+    try {
+      const res = await deliverUsageWebhook<{ status: string; httpStatus?: number }>(dryRun)
+      if (handleApiErrorResponse(res, dryRun ? "Dry-run failed" : "Usage webhook delivery failed")) return
+      const status = res.data?.status
+      if (status === "sent" || status === "dry_run") {
+        toast.success(dryRun ? "Dry-run payload ready" : "Usage webhook delivered")
+      } else {
+        toast.error(`Delivery ${status || "failed"}`)
+      }
+    } finally {
+      setDelivering(false)
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -112,6 +135,18 @@ export function UsageSection({ value, vault, summary, readOnly, onChange }: Prop
             />
           </Field>
         </div>
+        {!readOnly && value.webhookUrl ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" disabled={delivering} onClick={() => void onDeliver(true)}>
+              {delivering ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : null}
+              Dry-run
+            </Button>
+            <Button size="sm" disabled={delivering || !value.trackUsage} onClick={() => void onDeliver(false)}>
+              {delivering ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : <Send className="mr-1 h-3.5 w-3.5" />}
+              Deliver now
+            </Button>
+          </div>
+        ) : null}
       </SectionCard>
 
       <SectionCard

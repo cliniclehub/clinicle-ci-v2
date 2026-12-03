@@ -1,5 +1,6 @@
 "use client"
 
+import { TeamMapCanvas } from "@/components/intelligence-teams/team-map-canvas"
 import { useMountOnceList } from "@/components/intelligence/use-mount-once-list"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -20,8 +21,13 @@ import {
   deleteTeam,
   listTeamMembers,
   listTeams,
+  removeTeamMember,
   updateTeam,
 } from "@/lib/actions/intelligence-teams/intelligence-teams-actions"
+import {
+  exportTeamPackage,
+  importTeamPackage,
+} from "@/lib/actions/intelligence-teams/team-package-actions"
 import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_INTELLIGENCE_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
@@ -40,6 +46,7 @@ type TeamRow = {
   name: string
   description?: string | null
   memberCount?: number
+  agentCount?: number
 }
 
 type MemberRow = {
@@ -69,6 +76,49 @@ export function TeamsPage() {
   const [userId, setUserId] = useState("")
   const [roleLabel, setRoleLabel] = useState("member")
   const [addingMember, setAddingMember] = useState(false)
+  const [mapRefreshKey, setMapRefreshKey] = useState(0)
+  const [importJson, setImportJson] = useState("")
+  const [packageBusy, setPackageBusy] = useState(false)
+
+  async function onExport(teamId?: string) {
+    setPackageBusy(true)
+    try {
+      const res = await exportTeamPackage<{ document: unknown; filename: string }>({
+        teamId: teamId || undefined,
+        format: "package",
+      })
+      if (handleApiErrorResponse(res, "Export failed")) return
+      const blob = new Blob([JSON.stringify(res.data?.document ?? {}, null, 2)], {
+        type: "application/json",
+      })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = res.data?.filename || "team.json"
+      a.click()
+      URL.revokeObjectURL(url)
+      toast.success("Team package exported")
+    } finally {
+      setPackageBusy(false)
+    }
+  }
+
+  async function onImport() {
+    setPackageBusy(true)
+    try {
+      const document = JSON.parse(importJson)
+      const res = await importTeamPackage({ document })
+      if (handleApiErrorResponse(res, "Import failed")) return
+      toast.success("Team package imported")
+      setImportJson("")
+      await refresh()
+      setMapRefreshKey((k) => k + 1)
+    } catch {
+      toast.error("Import JSON is invalid")
+    } finally {
+      setPackageBusy(false)
+    }
+  }
 
   function openCreate() {
     setEditingId(null)
@@ -105,6 +155,7 @@ export function TeamsPage() {
       toast.success(editingId ? "Team updated" : "Team created")
       setOpen(false)
       await refresh()
+      setMapRefreshKey((value) => value + 1)
     } catch (error) {
       logger.forMethod("onSave").error("Save failed", error as Error)
       toast.error("Save failed")
@@ -119,6 +170,7 @@ export function TeamsPage() {
       if (handleApiErrorResponse(response, "Failed to delete team")) return
       toast.success("Deleted")
       await refresh()
+      setMapRefreshKey((value) => value + 1)
     } catch (error) {
       logger.forMethod("onDelete").error("Delete failed", error as Error)
       toast.error("Delete failed")
@@ -174,13 +226,27 @@ export function TeamsPage() {
     }
   }
 
+  async function onRemoveMember(memberId: number) {
+    if (!membersFor) return
+    try {
+      const response = await removeTeamMember(membersFor.id, memberId)
+      if (handleApiErrorResponse(response, "Failed to remove member")) return
+      toast.success("Member removed")
+      await loadMembers(membersFor)
+      await refresh()
+    } catch (error) {
+      logger.forMethod("onRemoveMember").error("Remove member failed", error as Error)
+      toast.error("Failed to remove member")
+    }
+  }
+
   return (
-    <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="flex-1 space-y-6 p-8 pt-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Teams</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Intelligence teams and membership records.
+            TeamMap canvas for agents, plus human membership records.
           </p>
         </div>
         {canWrite ? (
@@ -191,6 +257,36 @@ export function TeamsPage() {
         ) : null}
       </div>
 
+      <TeamMapCanvas
+        refreshKey={mapRefreshKey}
+        onTeamsChanged={() => void refresh()}
+      />
+
+      <div className="grid gap-3 rounded-md border p-4 max-w-3xl">
+        <h3 className="text-lg font-semibold tracking-tight">Import / export</h3>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" disabled={packageBusy} onClick={() => void onExport()}>
+            Export all teams
+          </Button>
+        </div>
+        {canWrite ? (
+          <>
+            <Textarea
+              placeholder='Paste team package JSON…'
+              value={importJson}
+              onChange={(e) => setImportJson(e.target.value)}
+              className="min-h-28 font-mono text-xs"
+            />
+            <Button disabled={packageBusy || !importJson.trim()} onClick={() => void onImport()}>
+              {packageBusy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              Import package
+            </Button>
+          </>
+        ) : null}
+      </div>
+
+      <div>
+        <h3 className="text-lg font-semibold tracking-tight mb-2">Team directory</h3>
       {loading ? (
         <div className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -203,9 +299,10 @@ export function TeamsPage() {
           {rows.map((row) => (
             <li key={row.id} className="flex items-start justify-between gap-4 p-4">
               <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-medium">{row.name}</span>
-                  <Badge variant="secondary">Members: {row.memberCount ?? 0}</Badge>
+                  <Badge variant="secondary">People: {row.memberCount ?? 0}</Badge>
+                  <Badge variant="outline">Agents: {row.agentCount ?? 0}</Badge>
                 </div>
                 {row.description ? (
                   <div className="text-sm text-muted-foreground line-clamp-2">
@@ -214,6 +311,14 @@ export function TeamsPage() {
                 ) : null}
               </div>
               <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Export ${row.name}`}
+                  onClick={() => void onExport(row.id)}
+                >
+                  Export
+                </Button>
                 <Button
                   variant="ghost"
                   size="icon"
@@ -247,6 +352,7 @@ export function TeamsPage() {
           ))}
         </ul>
       )}
+      </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
@@ -303,7 +409,20 @@ export function TeamsPage() {
               {members.map((member) => (
                 <li key={member.id} className="flex items-center justify-between gap-2 p-3">
                   <span className="font-mono text-xs break-all">{member.userId}</span>
-                  <Badge variant="secondary">{member.roleLabel}</Badge>
+                  <div className="flex items-center gap-1">
+                    <Badge variant="secondary">{member.roleLabel}</Badge>
+                    {canWrite ? (
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        className="h-7 w-7"
+                        aria-label="Remove member"
+                        onClick={() => void onRemoveMember(member.id)}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    ) : null}
+                  </div>
                 </li>
               ))}
             </ul>

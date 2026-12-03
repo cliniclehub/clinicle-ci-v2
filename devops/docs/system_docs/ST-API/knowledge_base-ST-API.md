@@ -12,7 +12,8 @@ Last updated: 2026-12-02
 
 QA-owned HTTP/API system tests for the `knowledge_base` backend surface. Suites
 should prove contracts, authorization (`org.knowledge_base.*`), tenant isolation,
-document limits, and lexical search.
+document limits, lexical/hybrid search, and semantic search when
+`INTELLIGENCE_VECTORS=1` (Milvus + embeddings); otherwise semantic→hybrid fallback.
 
 ## Requirement coverage
 
@@ -23,7 +24,8 @@ document limits, and lexical search.
 ## Spec inventory (planned)
 
 - `test_crud.py` — knowledge base and document create/list/get/delete
-- `test_search.py` — lexical search hits and empty query rejection
+- `test_search.py` — lexical/hybrid search hits and empty query rejection
+- `test_semantic_search.py` — semantic mode with vectors enabled (org/kb filter) and hybrid fallback when flag off
 - `test_auth_and_isolation.py` — permission gates and cross-org 404
 
 ## Known gaps

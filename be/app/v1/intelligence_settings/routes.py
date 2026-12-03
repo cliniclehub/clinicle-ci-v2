@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.common.api_response_schema import SuccessMessages, success_response
@@ -60,3 +60,15 @@ async def import_settings(payload: SettingsImportPayload, current_user: UserToke
     assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
     data = IntelligenceSettingsService.update(db, _org(current_user), payload.settings)
     return success_response(data=data.model_dump(by_alias=True, mode="json"), message=SuccessMessages.UPDATED)
+
+
+@router.post("/usage-hooks/deliver")
+def deliver_usage_webhook(
+    dry_run: bool = Query(False, alias="dryRun"),
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Deliver (or dry-run) the usage summary to the configured usage webhook."""
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = IntelligenceSettingsService.deliver_usage_webhook(db, _org(current_user), dry_run=dry_run)
+    return success_response(data=data, message=SuccessMessages.OPERATION_COMPLETED)

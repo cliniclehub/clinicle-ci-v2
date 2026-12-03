@@ -31,3 +31,7 @@ export async function updateSchedule<T = any>(
 export async function listScheduleRuns<T = any>(id: string): Promise<ApiResponse<T[]>> {
   return apiCaller.get<T[]>(`${BASE_URL}/${id}/runs`, READ_AUTH)
 }
+
+export async function runScheduleNow<T = any>(id: string): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/${id}/run`, {}, WRITE_AUTH)
+}

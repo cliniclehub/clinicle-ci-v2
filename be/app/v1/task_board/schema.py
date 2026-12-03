@@ -47,3 +47,20 @@ class TaskResponse(CamelModel):
     created_by: Optional[UUID] = None
     created_at: datetime
     updated_at: datetime
+
+
+class TaskReorderItem(CamelModel):
+    id: UUID
+    status: str
+    sort_order: int
+
+    @field_validator("status")
+    @classmethod
+    def validate_status(cls, value: str) -> str:
+        if value not in STATUSES:
+            raise ValueError("invalid status")
+        return value
+
+
+class TaskReorderRequest(CamelModel):
+    items: list[TaskReorderItem] = Field(..., min_length=1, max_length=200)

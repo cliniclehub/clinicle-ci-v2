@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Deque, Dict, List, Optional, Tuple
 from uuid import UUID
 
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -20,8 +21,10 @@ from app.common.business_exceptions import (
     RateLimitError,
     ValidationError,
 )
-from app.v1.companion.model import CompanionDevice
+from app.v1.companion.model import CompanionCommand, CompanionDevice
 from app.v1.companion.schema import (
+    CommandCreate,
+    CommandResponse,
     DeviceResponse,
     HeartbeatResponse,
     PairingCreate,
@@ -293,6 +296,16 @@ class CompanionService:
     @staticmethod
     def heartbeat(db: Session, device: CompanionDevice) -> HeartbeatResponse:
         device.last_seen_at = _now()
+        pending = (
+            db.query(func.count(CompanionCommand.id))
+            .filter(
+                CompanionCommand.device_id == device.id,
+                CompanionCommand.organization_id == device.organization_id,
+                CompanionCommand.status == "pending",
+            )
+            .scalar()
+            or 0
+        )
         db.commit()
         settings = IntelligenceSettingsService.get(db, device.organization_id)
         return HeartbeatResponse(
@@ -305,5 +318,103 @@ class CompanionService:
                 "defaultEngineId": settings.bot_defaults.default_engine_id or settings.engines.default_engine_id,
                 "defaultDesktopProfileId": settings.desktops.default_profile_id,
                 "desktopsEnabled": settings.desktops.enabled,
+                "companionCommands": True,
             },
+            pending_commands=int(pending),
         )
+
+    #---------------------------------
+    # Command inbox (staff → device)
+    #---------------------------------
+    @staticmethod
+    def _command_response(row: CompanionCommand) -> CommandResponse:
+        return CommandResponse(
+            id=row.id,
+            device_id=row.device_id,
+            kind=row.kind,
+            payload=row.payload or {},
+            status=row.status,
+            created_at=row.created_at,
+            delivered_at=row.delivered_at,
+            acked_at=row.acked_at,
+        )
+
+    @staticmethod
+    def enqueue_command(
+        db: Session, organization_id: UUID, user_id: UUID, device_id: UUID, payload: CommandCreate
+    ) -> CommandResponse:
+        device = CompanionService._get_or_404(db, organization_id, device_id)
+        if effective_status(device) != "paired":
+            raise ValidationError("Commands can only be sent to a paired device")
+        row = CompanionCommand(
+            organization_id=organization_id,
+            device_id=device.id,
+            kind=payload.kind,
+            payload=payload.payload or {},
+            status="pending",
+            created_by=user_id,
+        )
+        db.add(row)
+        db.commit()
+        db.refresh(row)
+        return CompanionService._command_response(row)
+
+    @staticmethod
+    def list_commands(
+        db: Session, organization_id: UUID, device_id: UUID, *, status: Optional[str] = None
+    ) -> List[CommandResponse]:
+        CompanionService._get_or_404(db, organization_id, device_id)
+        query = db.query(CompanionCommand).filter(
+            CompanionCommand.organization_id == organization_id,
+            CompanionCommand.device_id == device_id,
+        )
+        if status:
+            query = query.filter(CompanionCommand.status == status)
+        rows = query.order_by(CompanionCommand.created_at.desc()).limit(100).all()
+        return [CompanionService._command_response(r) for r in rows]
+
+    @staticmethod
+    def poll_commands(db: Session, device: CompanionDevice) -> List[CommandResponse]:
+        """Device pulls pending commands and marks them delivered."""
+        rows = (
+            db.query(CompanionCommand)
+            .filter(
+                CompanionCommand.organization_id == device.organization_id,
+                CompanionCommand.device_id == device.id,
+                CompanionCommand.status == "pending",
+            )
+            .order_by(CompanionCommand.created_at.asc())
+            .limit(20)
+            .all()
+        )
+        now = _now()
+        device.last_seen_at = now
+        for row in rows:
+            row.status = "delivered"
+            row.delivered_at = now
+        db.commit()
+        return [CompanionService._command_response(r) for r in rows]
+
+    @staticmethod
+    def ack_commands(db: Session, device: CompanionDevice, command_ids: List[UUID]) -> int:
+        if not command_ids:
+            return 0
+        now = _now()
+        rows = (
+            db.query(CompanionCommand)
+            .filter(
+                CompanionCommand.organization_id == device.organization_id,
+                CompanionCommand.device_id == device.id,
+                CompanionCommand.id.in_(command_ids),
+                CompanionCommand.status.in_(("pending", "delivered")),
+            )
+            .all()
+        )
+        for row in rows:
+            row.status = "acked"
+            row.acked_at = now
+            if row.delivered_at is None:
+                row.delivered_at = now
+        device.last_seen_at = now
+        db.commit()
+        return len(rows)

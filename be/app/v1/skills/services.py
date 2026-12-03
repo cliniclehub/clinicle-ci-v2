@@ -66,6 +66,44 @@ def scan_skill_content(content: str) -> List[Dict[str, str]]:
 
 class SkillService:
     #---------------------------------
+    # Builtins catalog (hosted skill folders)
+    #---------------------------------
+    @staticmethod
+    def list_builtins() -> List[Dict[str, Any]]:
+        from app.v1.skills.builtins import list_builtins
+
+        return list_builtins()
+
+    @staticmethod
+    def import_builtin(
+        db: Session, organization_id: UUID, user_id: Optional[UUID], slug: str
+    ) -> SkillResponse:
+        from app.v1.skills.builtins import get_builtin
+
+        item = get_builtin(slug)
+        if not item:
+            raise NotFoundError("Builtin skill not found")
+        existing = (
+            db.query(Skill)
+            .filter(Skill.organization_id == organization_id, Skill.slug == item["slug"])
+            .first()
+        )
+        if existing:
+            return SkillService._to(existing)
+        return SkillService.create(
+            db,
+            organization_id,
+            user_id,
+            SkillCreate(
+                name=item["name"],
+                slug=item["slug"],
+                description=item.get("description"),
+                content=item.get("content") or "",
+                source="builtin",
+            ),
+        )
+
+    #---------------------------------
     # Library CRUD
     #---------------------------------
     @staticmethod
@@ -115,6 +153,43 @@ class SkillService:
                 content=body,
                 source="imported",
             ),
+        )
+
+    @staticmethod
+    def import_from_url(
+        db: Session, organization_id: UUID, user_id: Optional[UUID], url: str, slug: Optional[str] = None
+    ) -> SkillResponse:
+        import urllib.error
+        import urllib.request
+        from urllib.parse import urlparse
+
+        cleaned = (url or "").strip()
+        parsed = urlparse(cleaned)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise BadRequestError("Skill import URL must be https")
+        host = parsed.netloc.lower()
+        # Allowlist common raw hosts; block private/local targets.
+        if host in {"localhost", "127.0.0.1", "0.0.0.0"} or host.endswith(".local"):
+            raise BadRequestError("Skill import URL host is not allowed")
+        if host.startswith("10.") or host.startswith("192.168.") or host.startswith("172."):
+            raise BadRequestError("Skill import URL host is not allowed")
+        req = urllib.request.Request(
+            cleaned,
+            headers={"User-Agent": "clinicle-intelligence-skill-import/1.0", "Accept": "text/plain,*/*"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310 — host checks above
+                raw = resp.read(200_000 + 1)
+        except urllib.error.URLError as exc:
+            raise BadRequestError(f"Failed to fetch skill URL: {exc.reason}") from exc
+        if len(raw) > 200_000:
+            raise BadRequestError("Remote skill markdown exceeds 200KB")
+        markdown = raw.decode("utf-8", errors="replace")
+        from app.v1.skills.schema import SkillImport
+
+        return SkillService.import_markdown(
+            db, organization_id, user_id, SkillImport(markdown=markdown, slug=slug)
         )
 
     @staticmethod

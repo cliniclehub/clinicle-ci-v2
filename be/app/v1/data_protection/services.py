@@ -55,8 +55,18 @@ class DataProtectionService:
             row.knowledge_base_allowance = payload.knowledge_base_allowance
         if payload.conversations_allowance is not None:
             row.conversations_allowance = payload.conversations_allowance
+        if payload.speech_allowance is not None:
+            row.speech_allowance = payload.speech_allowance
         if payload.deidentify_enabled is not None:
             row.deidentify_enabled = payload.deidentify_enabled
+        if payload.refuse_unmasked is not None:
+            row.refuse_unmasked = payload.refuse_unmasked
+        if payload.approved_instances is not None:
+            row.approved_instances = payload.approved_instances
+        if payload.phi_matrix is not None:
+            row.phi_matrix = payload.phi_matrix
+        if payload.admin_overlay is not None:
+            row.admin_overlay = payload.admin_overlay
 
         db.commit()
         db.refresh(row)
@@ -92,7 +102,9 @@ class DataProtectionService:
         actor_user_id: Optional[UUID] = None,
         resource_type: Optional[str] = None,
         resource_id: Optional[UUID] = None,
+        destination: Optional[str] = None,
         commit: bool = True,
+        raise_on_refuse: bool = False,
     ) -> DeidentifyPreviewResponse:
         """Apply policy + optional de-identification; write content-free audit."""
         policy = (
@@ -105,16 +117,15 @@ class DataProtectionService:
             db.add(policy)
             db.flush()
 
-        allowance = (
-            policy.knowledge_base_allowance
-            if purpose == "knowledge-base"
-            else policy.conversations_allowance
-        )
+        allowance = DataProtectionService._allowance_for(policy, purpose)
         if allowance == "local-only":
-            # Hosted outbound model calls are blocked; local processing still allowed.
             decision = "allow-local"
         elif allowance == "approved":
-            decision = "allow-approved"
+            approved = list(policy.approved_instances or [])
+            if destination and approved and destination not in approved:
+                decision = "refuse-not-approved"
+            else:
+                decision = "allow-approved"
         else:
             decision = "allow-any"
 
@@ -124,6 +135,9 @@ class DataProtectionService:
             result = deidentify_text(text)
             out_text = result.text
             redaction_count = result.redaction_count
+            if policy.refuse_unmasked and redaction_count > 0:
+                # Identifiers were present in source text; refuse egress rather than send redacted.
+                decision = "refuse-unmasked"
 
         event = DataProtectionAuditEvent(
             organization_id=organization_id,
@@ -139,6 +153,11 @@ class DataProtectionService:
             db.commit()
         else:
             db.flush()
+
+        if raise_on_refuse and decision.startswith("refuse"):
+            raise AuthorizationError(
+                f"Data-protection policy refused this request ({decision})"
+            )
 
         return DeidentifyPreviewResponse(
             text=out_text,
@@ -169,28 +188,60 @@ class DataProtectionService:
         )
 
     @staticmethod
-    def assert_model_egress_allowed(db: Session, organization_id: UUID, purpose: str) -> str:
+    def assert_model_egress_allowed(
+        db: Session,
+        organization_id: UUID,
+        purpose: str,
+        *,
+        destination: Optional[str] = None,
+    ) -> str:
         """Raise if policy forbids hosted model egress for this purpose."""
         policy_resp = DataProtectionService.get_or_create_policy(db, organization_id)
-        allowance = (
-            policy_resp.knowledge_base_allowance
-            if purpose == "knowledge-base"
-            else policy_resp.conversations_allowance
-        )
+        allowance = DataProtectionService._allowance_from_response(policy_resp, purpose)
         if allowance == "local-only":
             raise AuthorizationError(
                 "Data-protection policy blocks hosted model egress for this purpose"
             )
+        if allowance == "approved":
+            approved = policy_resp.approved_instances or []
+            if destination and approved and destination not in approved:
+                raise AuthorizationError(
+                    "Data-protection policy blocks unapproved model destination"
+                )
         return allowance
 
     @staticmethod
+    def _allowance_for(policy: DataProtectionPolicy, purpose: str) -> str:
+        if purpose == "knowledge-base":
+            return policy.knowledge_base_allowance
+        if purpose == "speech":
+            return getattr(policy, "speech_allowance", None) or "local-only"
+        return policy.conversations_allowance
+
+    @staticmethod
+    def _allowance_from_response(policy: DataProtectionPolicyResponse, purpose: str) -> str:
+        if purpose == "knowledge-base":
+            return policy.knowledge_base_allowance
+        if purpose == "speech":
+            return policy.speech_allowance
+        return policy.conversations_allowance
+
+    @staticmethod
     def _to_policy(row: DataProtectionPolicy) -> DataProtectionPolicyResponse:
+        instances = row.approved_instances if isinstance(row.approved_instances, list) else []
+        phi = getattr(row, "phi_matrix", None)
+        overlay = getattr(row, "admin_overlay", None)
         return DataProtectionPolicyResponse(
             id=row.id,
             organization_id=row.organization_id,
             knowledge_base_allowance=row.knowledge_base_allowance,
             conversations_allowance=row.conversations_allowance,
+            speech_allowance=getattr(row, "speech_allowance", None) or "local-only",
             deidentify_enabled=row.deidentify_enabled,
+            refuse_unmasked=bool(getattr(row, "refuse_unmasked", False)),
+            approved_instances=[str(x) for x in instances],
+            phi_matrix=phi if isinstance(phi, dict) else {},
+            admin_overlay=overlay if isinstance(overlay, dict) else {},
             created_at=row.created_at,
             updated_at=row.updated_at,
         )

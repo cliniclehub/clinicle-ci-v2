@@ -24,6 +24,7 @@ import {
   createItem,
   deleteItem,
   listItems,
+  reorderTasks,
   updateItem,
 } from "@/lib/actions/task-board/task-board-actions"
 import { useRoles } from "@/lib/contexts/role-context"
@@ -39,7 +40,6 @@ const logger = createClientLogger("TaskBoardPage")
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-// Mirrors be/app/v1/task_board/schema.py STATUSES.
 const STATUSES = [
   { value: "todo", label: "To do" },
   { value: "in_progress", label: "In progress" },
@@ -71,6 +71,7 @@ export function TaskBoardPage() {
   const [status, setStatus] = useState("todo")
   const [assignee, setAssignee] = useState("")
   const [sortOrderText, setSortOrderText] = useState("0")
+  const [draggingId, setDraggingId] = useState<string | null>(null)
 
   function openCreate() {
     setEditingId(null)
@@ -106,12 +107,10 @@ export function TaskBoardPage() {
     try {
       const payload: Record<string, unknown> = {
         title: title.trim(),
-        // PATCH ignores null, so send "" on edit to allow clearing the description.
         description: editingId ? description.trim() : description.trim() || null,
         status,
         sortOrder,
       }
-      // Optional assignee: only sent when set (BE PATCH cannot unassign via null).
       if (assignee.trim()) payload.assigneeUserId = assignee.trim()
       const response = editingId
         ? await updateItem(editingId, payload)
@@ -128,17 +127,6 @@ export function TaskBoardPage() {
     }
   }
 
-  async function onStatusChange(row: TaskRow, next: string) {
-    try {
-      const response = await updateItem(row.id, { status: next })
-      if (handleApiErrorResponse(response, "Failed to update status")) return
-      await refresh()
-    } catch (error) {
-      logger.forMethod("onStatusChange").error("Status change failed", error as Error)
-      toast.error("Failed to update status")
-    }
-  }
-
   async function onDelete(id: string) {
     try {
       const response = await deleteItem(id)
@@ -151,12 +139,44 @@ export function TaskBoardPage() {
     }
   }
 
+  async function moveTask(taskId: string, nextStatus: string) {
+    if (!canWrite) return
+    const targetRows = rows
+      .filter((row) => row.status === nextStatus && row.id !== taskId)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+    const moved = rows.find((row) => row.id === taskId)
+    if (!moved) return
+    const items = [
+      ...targetRows.map((row, index) => ({
+        id: row.id,
+        status: nextStatus,
+        sortOrder: index,
+      })),
+      { id: taskId, status: nextStatus, sortOrder: targetRows.length },
+    ]
+    // Also keep other columns stable so reorder API can batch-update.
+    for (const column of STATUSES) {
+      if (column.value === nextStatus) continue
+      const columnRows = rows
+        .filter((row) => row.status === column.value && row.id !== taskId)
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+      columnRows.forEach((row, index) => {
+        items.push({ id: row.id, status: column.value, sortOrder: index })
+      })
+    }
+    const response = await reorderTasks(items)
+    if (handleApiErrorResponse(response, "Failed to reorder tasks")) return
+    await refresh()
+  }
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Task board</h2>
-          <p className="text-sm text-muted-foreground mt-1">Org-scoped task board items.</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            Drag cards between columns. Agents can sync via todo_write / todo_update tools.
+          </p>
         </div>
         {canWrite ? (
           <Button onClick={openCreate}>
@@ -171,66 +191,95 @@ export function TaskBoardPage() {
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading…
         </div>
-      ) : rows.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No tasks yet.</p>
       ) : (
-        <ul className="divide-y rounded-md border">
-          {rows.map((row) => (
-            <li key={row.id} className="flex items-start justify-between gap-4 p-4">
-              <div className="min-w-0 space-y-1">
-                <div className="font-medium">{row.title}</div>
-                {row.description ? (
-                  <div className="text-sm text-muted-foreground line-clamp-2">
-                    {row.description}
-                  </div>
-                ) : null}
-                {row.assigneeUserId ? (
-                  <div className="text-xs text-muted-foreground">
-                    Assignee: <span className="font-mono">{row.assigneeUserId}</span>
-                  </div>
-                ) : null}
-              </div>
-              <div className="flex items-center gap-1">
-                <Select
-                  value={row.status}
-                  disabled={!canWrite}
-                  onValueChange={(next) => void onStatusChange(row, next)}
-                >
-                  <SelectTrigger className="w-[150px]" aria-label={`Status for ${row.title}`}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {STATUSES.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-testid="task-board-columns">
+          {STATUSES.map((column) => {
+            const columnRows = rows
+              .filter((row) => row.status === column.value)
+              .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title))
+            return (
+              <section
+                key={column.value}
+                className="space-y-2 rounded-md border bg-muted/20 p-3 min-h-[180px]"
+                onDragOver={(event) => {
+                  if (!canWrite) return
+                  event.preventDefault()
+                }}
+                onDrop={(event) => {
+                  if (!canWrite || !draggingId) return
+                  event.preventDefault()
+                  void moveTask(draggingId, column.value)
+                  setDraggingId(null)
+                }}
+              >
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <h3 className="text-sm font-medium">{column.label}</h3>
+                  <span className="text-xs text-muted-foreground">{columnRows.length}</span>
+                </div>
+                {columnRows.length === 0 ? (
+                  <p className="px-1 text-xs text-muted-foreground">Drop tasks here</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {columnRows.map((row) => (
+                      <li
+                        key={row.id}
+                        draggable={canWrite}
+                        onDragStart={() => setDraggingId(row.id)}
+                        onDragEnd={() => setDraggingId(null)}
+                        className="space-y-2 rounded-md border bg-background p-3 cursor-grab active:cursor-grabbing"
+                      >
+                        <div className="font-medium text-sm">{row.title}</div>
+                        {row.description ? (
+                          <div className="text-xs text-muted-foreground line-clamp-3">
+                            {row.description}
+                          </div>
+                        ) : null}
+                        <div className="flex items-center gap-1">
+                          <Select
+                            value={row.status}
+                            disabled={!canWrite}
+                            onValueChange={(next) => void moveTask(row.id, next)}
+                          >
+                            <SelectTrigger className="h-8 w-full text-xs" aria-label={`Status for ${row.title}`}>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {STATUSES.map((option) => (
+                                <SelectItem key={option.value} value={option.value}>
+                                  {option.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          {canWrite ? (
+                            <>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={`Edit ${row.title}`}
+                                onClick={() => openEdit(row)}
+                              >
+                                <Pencil className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={`Delete ${row.title}`}
+                                onClick={() => void onDelete(row.id)}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </>
+                          ) : null}
+                        </div>
+                      </li>
                     ))}
-                  </SelectContent>
-                </Select>
-                {canWrite ? (
-                  <>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Edit ${row.title}`}
-                      onClick={() => openEdit(row)}
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Delete ${row.title}`}
-                      onClick={() => void onDelete(row.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ul>
+                  </ul>
+                )}
+              </section>
+            )
+          })}
+        </div>
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>

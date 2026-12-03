@@ -1,0 +1,4 @@
+# Milvus local/dev: no login. Reachable via compose network or published 127.0.0.1:19530.
+common:
+  security:
+    authorizationEnabled: false

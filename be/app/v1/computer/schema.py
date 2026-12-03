@@ -9,6 +9,23 @@ from app.common.base_schema import CamelModel
 SESSION_TYPES = frozenset({"browser", "computer"})
 STATUSES = frozenset({"idle", "running", "stopped", "error"})
 BROWSER_ACTIONS = ("navigate", "click", "type", "screenshot", "extract_text")
+DESKTOP_ACTIONS = (
+    "screenshot",
+    "get_screen_size",
+    "get_cursor_position",
+    "click",
+    "double_click",
+    "right_click",
+    "type_text",
+    "press_key",
+    "hotkey",
+    "scroll",
+    "drag",
+    "wait",
+    "hold",
+    "release",
+)
+ALL_ACTIONS = frozenset(BROWSER_ACTIONS) | frozenset(DESKTOP_ACTIONS)
 
 
 class SessionCreate(CamelModel):
@@ -89,6 +106,8 @@ class SessionStatusResponse(CamelModel):
     last_action_at: Optional[datetime] = None
     last_error: Optional[str] = None
     browser_feature_enabled: bool
+    desktop_feature_enabled: bool = False
+    desktop: Optional[Dict[str, Any]] = None
 
 
 class SessionStartRequest(CamelModel):
@@ -103,8 +122,8 @@ class SessionActionRequest(CamelModel):
     @field_validator("action")
     @classmethod
     def validate_action(cls, value: str) -> str:
-        if value not in BROWSER_ACTIONS:
-            raise ValueError(f"action must be one of: {', '.join(BROWSER_ACTIONS)}")
+        if value not in ALL_ACTIONS:
+            raise ValueError(f"unsupported action '{value}'")
         return value
 
 

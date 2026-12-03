@@ -37,6 +37,7 @@ from app.v1.bot_builder.capabilities import (
     policy_issues,
     validate_capability_config,
 )
+from app.intelligence_runtime.providers import _settings_sections, resolve_secret
 from app.v1.bot_builder.engine_schema import (
     BotDetail,
     BotSummary,
@@ -55,6 +56,8 @@ from app.v1.bot_builder.engine_schema import (
     TemplateResponse,
     TemplateUpdate,
     ToolCreate,
+    ToolExecuteRequest,
+    ToolExecuteResponse,
     ToolResponse,
     ToolUpdate,
 )
@@ -238,6 +241,96 @@ class ToolService:
             raise ConflictError("A task tool with that name already exists") from exc
         db.refresh(row)
         return ToolService._to_response(row)
+
+    @staticmethod
+    def execute(
+        db: Session,
+        organization_id: UUID,
+        actor_id: UUID,
+        tool_id: UUID,
+        payload: ToolExecuteRequest,
+        *,
+        client=None,
+    ) -> ToolExecuteResponse:
+        """Execute a registered webhook tool (or dry-run). Follow-up tools are not HTTP-callable here."""
+        import httpx
+
+        started = time.monotonic()
+        row = ToolService._get(db, organization_id, tool_id)
+        if row.status == "disabled":
+            raise BadRequestError("This task tool is turned off")
+        if row.kind != "webhook":
+            raise BadRequestError("Only a webhook tool can be executed over HTTP")
+        if not row.url:
+            raise BadRequestError("This webhook tool has no URL")
+        assert_public_webhook_url(row.url)
+
+        secret = None
+        if row.signing_secret_ref:
+            sections = _settings_sections(db, organization_id)
+            secret = resolve_secret(sections.get("vault") or {}, row.signing_secret_ref)
+            if not secret:
+                raise BadRequestError(
+                    f"Signing secret '{row.signing_secret_ref}' could not be resolved from the vault"
+                )
+
+        body = {
+            "title": payload.title,
+            "detail": payload.detail,
+            "payload": payload.payload or {},
+            "toolId": str(row.id),
+            "toolName": row.name,
+        }
+        if payload.dry_run:
+            BuilderAuditService.record(
+                db, organization_id, actor_id, "tool.execute", "task_tool", row.id,
+                detail={"dryRun": True, "title": payload.title},
+            )
+            BuilderRunService.record(
+                db, organization_id, actor_id, "tool_execute", "task_tool", row.id,
+                summary={"dryRun": True, "title": payload.title},
+                duration_ms=int((time.monotonic() - started) * 1000),
+            )
+            db.commit()
+            return ToolExecuteResponse(status="dry_run", detail={"url": row.url, "bodyKeys": sorted(body.keys())})
+
+        headers = {"Content-Type": "application/json", "User-Agent": "Clinicle-Intelligence-BotBuilder/1.0"}
+        if secret:
+            headers["X-Webhook-Secret"] = secret
+            headers["X-Signing-Secret"] = secret
+
+        owns = client is None
+        http = client or httpx.Client(timeout=20.0)
+        try:
+            response = http.post(row.url, headers=headers, json=body)
+            status = "sent" if response.status_code < 400 else "failed"
+            result = ToolExecuteResponse(
+                status=status,
+                http_status=response.status_code,
+                detail={"urlHost": urlparse(row.url).hostname},
+            )
+            BuilderAuditService.record(
+                db, organization_id, actor_id, "tool.execute", "task_tool", row.id,
+                outcome="allowed" if status == "sent" else "error",
+                detail={"httpStatus": response.status_code, "title": payload.title},
+            )
+            BuilderRunService.record(
+                db, organization_id, actor_id, "tool_execute", "task_tool", row.id,
+                summary={"httpStatus": response.status_code, "title": payload.title, "status": status},
+                duration_ms=int((time.monotonic() - started) * 1000),
+                status="succeeded" if status == "sent" else "failed",
+            )
+            db.commit()
+            return result
+        except httpx.HTTPError as exc:
+            BuilderAuditService.record(
+                db, organization_id, actor_id, "tool.execute", "task_tool", row.id,
+                outcome="error", detail={"error": type(exc).__name__, "title": payload.title}, commit=True,
+            )
+            return ToolExecuteResponse(status="failed", detail={"error": type(exc).__name__})
+        finally:
+            if owns:
+                http.close()
 
     @staticmethod
     def delete(db: Session, organization_id: UUID, actor_id: UUID, tool_id: UUID) -> None:

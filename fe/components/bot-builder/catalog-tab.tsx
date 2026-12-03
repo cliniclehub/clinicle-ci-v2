@@ -24,13 +24,14 @@ import { Textarea } from "@/components/ui/textarea"
 import {
   acceptCatalogProposal,
   createCatalogSnapshot,
+  createLiveCatalogSnapshot,
   listCatalogProposals,
   listCatalogSnapshots,
   listMappingSets,
   listSqlConnectors,
   rejectCatalogProposal,
 } from "@/lib/actions/bot-builder/bot-builder-actions"
-import { Check, ScanSearch, X } from "lucide-react"
+import { Check, Database, ScanSearch, X } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import {
@@ -89,8 +90,10 @@ export function CatalogTab({ canWrite }: { canWrite: boolean }) {
 
   const [scanOpen, setScanOpen] = useState(false)
   const [scanning, setScanning] = useState(false)
+  const [liveScanning, setLiveScanning] = useState(false)
   const [connectorId, setConnectorId] = useState("")
   const [objectsText, setObjectsText] = useState(SAMPLE)
+  const [scanMode, setScanMode] = useState<"live" | "paste">("live")
   const [acceptTarget, setAcceptTarget] = useState<Proposal | null>(null)
   const [targetSet, setTargetSet] = useState(NEW_SET)
   const [newName, setNewName] = useState("")
@@ -107,7 +110,25 @@ export function CatalogTab({ canWrite }: { canWrite: boolean }) {
   }
 
   async function onScan() {
-    if (!objects || !connectorId) return
+    if (!connectorId) return
+    if (scanMode === "live") {
+      setLiveScanning(true)
+      const result = await callApi(
+        () => createLiveCatalogSnapshot<{ proposalsCreated: number; changed: boolean; objectCount: number }>(connectorId),
+        "Live SQL introspection failed"
+      )
+      setLiveScanning(false)
+      if (result.ok) {
+        const { proposalsCreated, changed, objectCount } = result.data
+        toast.success(
+          `Live snapshot: ${objectCount} object(s), ${proposalsCreated} new proposal(s)${changed ? "" : " (schema unchanged)"}`
+        )
+        setScanOpen(false)
+        await refreshAll()
+      }
+      return
+    }
+    if (!objects) return
     setScanning(true)
     const result = await callApi(
       () => createCatalogSnapshot<{ proposalsCreated: number; changed: boolean }>({ connectorId, objects }),
@@ -250,7 +271,10 @@ export function CatalogTab({ canWrite }: { canWrite: boolean }) {
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Record schema snapshot</DialogTitle>
-            <DialogDescription>Paste the objects and columns read from the connection (names and types only, never row data).</DialogDescription>
+            <DialogDescription>
+              Prefer live introspection against SQL Server (vault credential). Paste JSON only as a fallback when the
+              driver cannot reach the host.
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
@@ -269,26 +293,45 @@ export function CatalogTab({ canWrite }: { canWrite: boolean }) {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="snapshot-objects">Objects (JSON array)</Label>
-              <Textarea
-                id="snapshot-objects"
-                className="min-h-[220px] font-mono text-xs"
-                spellCheck={false}
-                value={objectsText}
-                onChange={(e) => setObjectsText(e.target.value)}
-              />
-              {!objects ? (
-                <p className="text-xs text-destructive">Provide a non-empty array of {"{ name, columns: [{ name, type }] }"}.</p>
-              ) : null}
+              <Label>Source</Label>
+              <Select value={scanMode} onValueChange={(v) => setScanMode(v as "live" | "paste")}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="live">Live SQL Server introspection</SelectItem>
+                  <SelectItem value="paste">Paste JSON (offline fallback)</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
+            {scanMode === "paste" ? (
+              <div className="space-y-2">
+                <Label htmlFor="snapshot-objects">Objects (JSON array)</Label>
+                <Textarea
+                  id="snapshot-objects"
+                  className="min-h-[220px] font-mono text-xs"
+                  spellCheck={false}
+                  value={objectsText}
+                  onChange={(e) => setObjectsText(e.target.value)}
+                />
+                {!objects ? (
+                  <p className="text-xs text-destructive">Provide a non-empty array of {"{ name, columns: [{ name, type }] }"}.</p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="flex items-start gap-2 text-sm text-muted-foreground">
+                <Database className="mt-0.5 h-4 w-4 shrink-0" />
+                Reads INFORMATION_SCHEMA over the connector&apos;s vault credential (read-only login required).
+              </p>
+            )}
             <FormFooter
               sticky={false}
               onCancel={() => setScanOpen(false)}
               onSave={() => void onScan()}
-              saveLabel="Record"
-              isSaving={scanning}
-              isDirty={Boolean(objects && connectorId)}
-              isValid={Boolean(objects && connectorId)}
+              saveLabel={scanMode === "live" ? "Introspect & record" : "Record"}
+              isSaving={scanning || liveScanning}
+              isDirty={Boolean(connectorId) && (scanMode === "live" || Boolean(objects))}
+              isValid={Boolean(connectorId) && (scanMode === "live" || Boolean(objects))}
             />
           </div>
         </DialogContent>

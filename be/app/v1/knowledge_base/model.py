@@ -1,5 +1,5 @@
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func, text
 
@@ -52,9 +52,12 @@ class KnowledgeDocument(Base):
     organization_id = Column(UUID(as_uuid=True), ForeignKey(ORG_ID_FK, ondelete="CASCADE"), nullable=False)
     title = Column(String(255), nullable=False)
     filename = Column(String(255), nullable=False)
-    content_type = Column(String(64), nullable=False)
+    content_type = Column(String(128), nullable=False)
     content_text = Column(Text, nullable=False)
     size_bytes = Column(Integer, nullable=False)
+    source = Column(String(32), nullable=False, server_default=text("'upload'"))
+    source_ref = Column(Text, nullable=True)
+    doc_metadata = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_by = Column(UUID(as_uuid=True), ForeignKey(USER_ID_FK, ondelete="SET NULL"), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at = Column(
@@ -98,6 +101,7 @@ class KnowledgeChunk(Base):
     organization_id = Column(UUID(as_uuid=True), ForeignKey(ORG_ID_FK, ondelete="CASCADE"), nullable=False)
     chunk_index = Column(Integer, nullable=False)
     content = Column(Text, nullable=False)
+    embedding_hint = Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
     document = relationship("KnowledgeDocument", back_populates="chunks")

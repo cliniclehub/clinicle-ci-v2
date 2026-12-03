@@ -31,7 +31,7 @@ from app.v1.bot_builder.model import (
     BotBuilderTool,
 )
 from app.v1.channels.model import ChannelDelivery, ChannelHook
-from app.v1.companion.model import CompanionDevice
+from app.v1.companion.model import CompanionCommand, CompanionDevice
 from app.v1.computer.model import ComputerArtifact, ComputerSession
 from app.v1.conversations.model import Conversation, ConversationMessage
 from app.v1.cron_jobs.model import CronJobRun, CronJobSetting
@@ -45,7 +45,7 @@ from app.v1.intelligence_insights.model import (
     IntelligenceUsageEvent,
 )
 from app.v1.intelligence_settings.model import IntelligenceSettings
-from app.v1.intelligence_teams.model import IntelligenceTeam, IntelligenceTeamMember
+from app.v1.intelligence_teams.model import IntelligenceTeam, IntelligenceTeamAgent, IntelligenceTeamMember
 from app.v1.knowledge_base.model import KnowledgeBase, KnowledgeChunk, KnowledgeDocument
 from app.v1.media.media_asset_model import MediaAsset
 from app.v1.meetings.model import Meeting
@@ -55,9 +55,18 @@ from app.v1.notifications.model import (
     NotificationRuleDefinition,
     NotificationSchedule,
 )
-from app.v1.org_graph.model import OrgGraphEdge, OrgGraphNode
+from app.v1.org_graph.model import (
+    OrgGraphAuthApply,
+    OrgGraphEdge,
+    OrgGraphLayout,
+    OrgGraphNode,
+    OrgGraphOrchestrator,
+)
 from app.v1.organizations.model import Organization
 from app.v1.pending_edits.model import PendingEdit
+from app.v1.published_apps.model import PublishedApp
+from app.v1.intelligence_files.model import IntelligenceFile
+from app.v1.calendar_calls.model import CalendarCall
 from app.v1.review_queue.model import ReviewQueueItem
 from app.v1.roles.model import Permission, Role, RolePermission, UserRole
 from app.v1.skills.model import AgentSkill, Skill
@@ -103,8 +112,15 @@ __all__ = [
     "AgentSkill",
     "IntelligenceTeam",
     "IntelligenceTeamMember",
+    "IntelligenceTeamAgent",
     "OrgGraphNode",
     "OrgGraphEdge",
+    "OrgGraphAuthApply",
+    "OrgGraphLayout",
+    "OrgGraphOrchestrator",
+    "PublishedApp",
+    "IntelligenceFile",
+    "CalendarCall",
     "Meeting",
     "TaskBoardItem",
     "ReviewQueueItem",
@@ -128,6 +144,7 @@ __all__ = [
     "IntelligenceSettings",
     "ComputerSession",
     "ComputerArtifact",
+    "CompanionCommand",
     "CompanionDevice",
     "ChannelHook",
     "ChannelDelivery",

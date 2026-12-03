@@ -367,8 +367,12 @@ function buildIntelligenceMenuItems(options?: {
         { titleKey: "common.menuTaskBoard", href: "/task-board", icon: Network },
         { titleKey: "common.menuTeams", href: "/teams", icon: UsersRound },
         { titleKey: "common.menuOrgGraph", href: "/org-graph", icon: FolderTree },
+        { titleKey: "common.menuOrchestrator", href: "/orchestrator", icon: Network },
         { titleKey: "common.menuMeetings", href: "/meetings", icon: SquareUser },
+        { titleKey: "common.menuCalendarCalls", href: "/calendar-calls", icon: Clock },
         { titleKey: "common.menuScheduled", href: "/scheduled", icon: Clock },
+        { titleKey: "common.menuFiles", href: "/files", icon: FolderTree },
+        { titleKey: "common.menuPublishedApps", href: "/published-apps", icon: LayoutGrid },
       ],
     },
     {

@@ -6,7 +6,14 @@ from app.common.auth_helper import assert_permission, get_current_user, UserToke
 from app.common.business_exceptions import NotFoundError
 from app.common.database_pool import get_db
 from app.v1.auth.permissions import ORG_INTELLIGENCE_READ, ORG_INTELLIGENCE_WRITE
-from app.v1.meetings.schema import MeetingCreate, MeetingUpdate
+from app.v1.meetings.schema import (
+    MeetingCardCreate,
+    MeetingCreate,
+    MeetingJoinRequest,
+    MeetingNotesPayload,
+    MeetingTranscribeRequest,
+    MeetingUpdate,
+)
 from app.v1.meetings.services import MeetingService
 
 router = APIRouter(prefix="/meetings", tags=["Meetings"])
@@ -32,6 +39,64 @@ async def update_meeting(meeting_id: UUID, payload: MeetingUpdate, current_user:
     assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
     data = MeetingService.update(db, _org(current_user), meeting_id, payload)
     return success_response(data=data.model_dump(by_alias=True), message=SuccessMessages.UPDATED)
+
+
+@router.post("/{meeting_id}/notes")
+async def save_meeting_notes(
+    meeting_id: UUID,
+    payload: MeetingNotesPayload,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = MeetingService.save_structured_notes(db, _org(current_user), meeting_id, payload)
+    return success_response(data=data.model_dump(by_alias=True), message=SuccessMessages.UPDATED)
+
+
+@router.post("/{meeting_id}/join")
+async def join_meeting(
+    meeting_id: UUID,
+    payload: MeetingJoinRequest,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = MeetingService.join(db, _org(current_user), meeting_id, payload)
+    return success_response(
+        data=data.model_dump(by_alias=True, mode="json"),
+        message=SuccessMessages.OPERATION_COMPLETED,
+    )
+
+
+@router.post("/{meeting_id}/transcribe")
+async def transcribe_meeting(
+    meeting_id: UUID,
+    payload: MeetingTranscribeRequest,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = MeetingService.transcribe(db, _org(current_user), meeting_id, payload)
+    return success_response(
+        data=data.model_dump(by_alias=True, mode="json"),
+        message=SuccessMessages.OPERATION_COMPLETED,
+    )
+
+
+@router.post("/{meeting_id}/cards")
+async def add_meeting_card(
+    meeting_id: UUID,
+    payload: MeetingCardCreate,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = MeetingService.add_card(db, _org(current_user), meeting_id, payload)
+    return success_response(
+        data=data.model_dump(by_alias=True, mode="json"),
+        message=SuccessMessages.CREATED,
+    )
+
 
 @router.delete("/{meeting_id}")
 async def delete_meeting(meeting_id: UUID, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):

@@ -27,22 +27,22 @@ Design: [`10-intelligence-workspace-SDD.md`](../SDD/10-intelligence-workspace-SD
 
 - Priority: High
 - Preconditions: org_admin; migrations applied; permissions synced
-- Steps: create KB → add document → search → Ask
+- Steps: create KB → add document (incl. PDF/extracted) → search with hybrid mode → Ask → optional Data Room sync
 - Expected: answer + citations; unauthorized redirected
 
 ### INT-ST-003 — Data protection settings + preview
 
-- Open `/data-protection`, update allowance, run de-id preview, confirm audit list loads
+- Open `/data-protection`, update KB/conversations/**speech** allowances, toggle refuse-unmasked, set approved instances, edit **PHI matrix** + **admin overlay**, run de-id preview, confirm audit list loads
 
 ### INT-ST-004 — Collaboration and automation records
 
-- Create/edit/delete on `/scheduled` (cron fields + runs), `/alerts` (metric/threshold), `/memory` (tags), `/task-board` (status), `/review-queue` (approve/reject), `/pending-edits` (apply/dismiss), `/worktrees`, `/meetings`, `/teams` (members), `/org-graph` (edges)
+- Create/edit/delete on `/scheduled` (cron fields + **Run now** + action types `agent_turn`/`workflow_run`/`record_run`), `/alerts` (**Evaluate now** + firings), `/analytics` (grouped usage + traces), `/memory` (tree + team kind + tidy), `/task-board` (**DnD reorder**), `/review-queue` (approve/reject + **Sync approvals**), `/pending-edits` (**Apply** executes typed targets), `/worktrees` (hosted checkpoint/archive; no git), `/meetings` (join/transcribe/live cards), `/teams` (add/remove members), `/org-graph` (canvas + **Apply auth**), `/skills` (builtins + URL import + review flags)
 
 ### INT-ST-005 — Agent settings depth
 
 - Create agent on `/agents` → open `/agents/{id}`
-- Edit identity, soul, model, approval, browser/memory/voice, visibility, knowledge base
-- Save and reload; values persist
+- Edit identity, soul, model, approval, browser, **embedded Memory/Knowledge/Data Room/Voice**, visibility
+- Save and reload; values persist; Data Room Sync / Memory Tidy / KB Search work from settings
 
 ### INT-ST-006 — Chat with agent + KB binding
 
@@ -80,7 +80,9 @@ Design: [`10-intelligence-workspace-SDD.md`](../SDD/10-intelligence-workspace-SD
 - Steps: Start a browser session with flag off → expect clear error; enable flag + profile → Start succeeds (or unavailable if Chromium missing); navigate/screenshot via agent tools only when agent browser is enabled
 - Expected: private hosts blocked unless `INTELLIGENCE_BROWSER_ALLOW_PRIVATE`; action budget enforced
 
-### P7 live-run notes
+### P7/P9/P10 live-run notes
 
-- Cases INT-ST-006b / INT-ST-007 / INT-ST-008 need local Postgres with migrations through `011_rooms_channels.sql`, FE+BE running, and an org-admin session.
+- Cases INT-ST-006b / INT-ST-007 / INT-ST-008 need local Postgres with migrations through `013_ui_domain_depth.sql` **and** `050_ui_domain_parity_depth.sql`, FE+BE running, and an org-admin session.
 - If Docker Desktop is down or ST credentials are unset, skip live ST and rely on offline unit suites + this inventory; do not record a green live ST result.
+- Electron-only leftovers (do not fake done): live meetbot guest join, local git worktree harness, ConeShare binary fetch.
+- Semantic KB search: with `INTELLIGENCE_VECTORS=1` + Milvus + embedding API, search `mode=semantic` uses vectors; otherwise hybrid fallback (still report mode=semantic).

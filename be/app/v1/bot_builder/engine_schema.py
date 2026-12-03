@@ -287,6 +287,44 @@ class ToolResponse(CamelModel):
     updated_at: datetime
 
 
+class ToolExecuteRequest(CamelModel):
+    """Outbound webhook execution payload (title/detail for audit; body for the HTTP POST)."""
+
+    title: str = Field(..., min_length=1, max_length=200)
+    detail: str = Field("", max_length=4000)
+    payload: Dict[str, Any] = Field(default_factory=dict)
+    dry_run: bool = False
+
+
+class ToolExecuteResponse(CamelModel):
+    status: str  # sent | dry_run | failed | skipped
+    http_status: Optional[int] = None
+    detail: Dict[str, Any] = Field(default_factory=dict)
+
+
+class ConnectorTestResponse(CamelModel):
+    server_version: Optional[str] = None
+    checks: List[Dict[str, str]] = Field(default_factory=list)
+    ok: bool = False
+
+
+class ConnectorQueryRequest(CamelModel):
+    sql: str = Field(..., min_length=1, max_length=20_000)
+    parameters: Dict[str, Any] = Field(default_factory=dict)
+    max_rows: Optional[int] = Field(None, ge=1, le=5000)
+
+
+class ConnectorQueryResponse(CamelModel):
+    columns: List[str] = Field(default_factory=list)
+    rows: List[List[Any]] = Field(default_factory=list)
+    truncated: bool = False
+    row_count: int = 0
+
+
+class LiveSnapshotRequest(CamelModel):
+    connector_id: UUID
+
+
 #---------------------------------
 # Bots
 #---------------------------------

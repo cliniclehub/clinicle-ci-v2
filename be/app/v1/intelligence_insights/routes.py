@@ -35,6 +35,20 @@ async def list_usage(limit: Optional[int] = Query(50, ge=1, le=200), current_use
     return success_response(data=[r.model_dump(by_alias=True) for r in rows], message=SuccessMessages.LISTED)
 
 
+@router.get("/usage/grouped")
+async def usage_grouped(
+    group_by: str = Query("event_type", alias="groupBy"),
+    limit: Optional[int] = Query(50, ge=1, le=100),
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INSIGHTS_READ)
+    data = InsightsService.usage_grouped(
+        db, _require_org_id(current_user), group_by=group_by, limit=limit or 50
+    )
+    return success_response(data=data.model_dump(by_alias=True), message=SuccessMessages.LISTED)
+
+
 @router.post("/usage")
 async def create_usage(payload: UsageEventCreate, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
     assert_permission(current_user, ORG_INSIGHTS_WRITE)
@@ -68,6 +82,27 @@ async def delete_alert(alert_id: UUID, current_user: UserTokenInfo = Depends(get
     assert_permission(current_user, ORG_INSIGHTS_WRITE)
     InsightsService.delete_alert(db, _require_org_id(current_user), alert_id)
     return success_response(data=None, message=SuccessMessages.DELETED)
+
+
+@router.post("/alerts/evaluate")
+async def evaluate_alerts(
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INSIGHTS_WRITE)
+    summary = InsightsService.evaluate_alerts(db, organization_id=_require_org_id(current_user))
+    return success_response(data=summary, message=SuccessMessages.OPERATION_COMPLETED)
+
+
+@router.get("/alert-firings")
+async def list_alert_firings(
+    limit: Optional[int] = Query(50, ge=1, le=200),
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INSIGHTS_READ)
+    rows = InsightsService.list_firings(db, _require_org_id(current_user), limit=limit or 50)
+    return success_response(data=[r.model_dump(by_alias=True) for r in rows], message=SuccessMessages.LISTED)
 
 
 @router.get("/traces")

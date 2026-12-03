@@ -23,6 +23,7 @@ import {
 import {
   createCompanionPairing,
   deleteCompanionDevice,
+  enqueueCompanionCommand,
   listCompanionDevices,
   regenerateCompanionPairing,
   revokeCompanionDevice,
@@ -31,7 +32,7 @@ import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_INTELLIGENCE_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
 import { createClientLogger } from "@/lib/utils/logger-client"
-import { Loader2, Plus, RefreshCw, ShieldOff, Smartphone, Trash2 } from "lucide-react"
+import { Bell, Loader2, Plus, RefreshCw, ShieldOff, Smartphone, Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -207,6 +208,20 @@ export function CompanionPage() {
     }
   }
 
+  async function onPing(id: string, label: string) {
+    try {
+      const response = await enqueueCompanionCommand(id, {
+        kind: "show_notification",
+        payload: { title: "Hello from Clinicle", body: `Ping for ${label}` },
+      })
+      if (handleApiErrorResponse(response, "Failed to queue command")) return
+      toast.success("Notification queued for the device")
+    } catch (error) {
+      logger.forMethod("onPing").error("Enqueue failed", error as Error)
+      toast.error("Failed to queue command")
+    }
+  }
+
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-start justify-between gap-4">
@@ -267,14 +282,24 @@ export function CompanionPage() {
                     <RefreshCw className="h-4 w-4" />
                   </Button>
                   {row.status === "paired" ? (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Revoke ${row.label}`}
-                      onClick={() => void onRevoke(row.id)}
-                    >
-                      <ShieldOff className="h-4 w-4" />
-                    </Button>
+                    <>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Notify ${row.label}`}
+                        onClick={() => void onPing(row.id, row.label)}
+                      >
+                        <Bell className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Revoke ${row.label}`}
+                        onClick={() => void onRevoke(row.id)}
+                      >
+                        <ShieldOff className="h-4 w-4" />
+                      </Button>
+                    </>
                   ) : null}
                   <Button
                     variant="ghost"

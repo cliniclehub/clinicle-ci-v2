@@ -19,8 +19,37 @@ services:
       timeout: 10s
       retries: 3
 
+  # Optional vector store for KB semantic search (INTELLIGENCE_VECTORS=1).
+  # Host BE: MILVUS_URL=http://127.0.0.1:19530
+  # Compose-run BE: MILVUS_URL=http://milvus:19530
+  milvus:
+    image: ${MILVUS_IMAGE:-milvusdb/milvus:v2.5.4}
+    container_name: ci_milvus
+    command: ["milvus", "run", "standalone"]
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    ports:
+      - "127.0.0.1:19530:19530"
+    volumes:
+      - milvusdata:/var/lib/milvus
+      - ./deploy/milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+      - ./deploy/milvus/user.yaml:/milvus/configs/user.yaml:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9091/healthz"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+
 volumes:
   pgdata:
+  milvusdata:
 
 networks:
   default:

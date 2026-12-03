@@ -20,7 +20,11 @@ import {
   archiveSkill,
   createSkill,
   deleteSkill,
+  getSkillReviewFlags,
+  importBuiltinSkill,
   importSkillMarkdown,
+  importSkillUrl,
+  listBuiltinSkills,
   listSkills,
   rejectSkill,
   submitSkill,
@@ -35,7 +39,7 @@ import {
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
 import { createClientLogger } from "@/lib/utils/logger-client"
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
 const logger = createClientLogger("SkillsPage")
@@ -51,6 +55,9 @@ type SkillRow = {
   version?: number
 }
 
+type BuiltinRow = { slug: string; name: string; description?: string; origin?: string }
+type ReviewFlag = { severity?: string; code?: string; message?: string }
+
 export function SkillsPage() {
   const { permissions } = useRoles()
   const canWrite = hasPermission(permissions, ORG_INTELLIGENCE_WRITE)
@@ -64,6 +71,15 @@ export function SkillsPage() {
   const [description, setDescription] = useState("")
   const [content, setContent] = useState("")
   const [markdown, setMarkdown] = useState("")
+  const [importUrl, setImportUrl] = useState("")
+  const [builtins, setBuiltins] = useState<BuiltinRow[]>([])
+  const [reviewFlags, setReviewFlags] = useState<Record<string, ReviewFlag[]>>({})
+
+  useEffect(() => {
+    void listBuiltinSkills<BuiltinRow>().then((res) => {
+      if (res.status === "success") setBuiltins(res.data || [])
+    })
+  }, [])
 
   function openCreate() {
     setEditingId(null)
@@ -153,7 +169,7 @@ export function SkillsPage() {
         {canWrite ? (
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setImportOpen(true)}>
-              Import markdown
+              Import markdown / URL
             </Button>
             <Button onClick={openCreate}>
               <Plus className="mr-2 h-4 w-4" />
@@ -162,6 +178,43 @@ export function SkillsPage() {
           </div>
         ) : null}
       </div>
+
+      {builtins.length > 0 ? (
+        <div className="rounded-md border p-4 space-y-3">
+          <div>
+            <h3 className="font-medium">Builtins catalog</h3>
+            <p className="text-sm text-muted-foreground">
+              Hosted equivalent of desktop native skill folders. Import into the org library as draft.
+            </p>
+          </div>
+          <ul className="grid gap-2 md:grid-cols-2">
+            {builtins.map((item) => (
+              <li key={item.slug} className="flex items-start justify-between gap-2 rounded border p-3 text-sm">
+                <div>
+                  <div className="font-medium">{item.name}</div>
+                  <p className="text-muted-foreground">{item.description}</p>
+                  <span className="text-xs font-mono text-muted-foreground">{item.slug}</span>
+                </div>
+                {canWrite ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      void runAction(
+                        () => importBuiltinSkill(item.slug),
+                        "Builtin imported",
+                        "Import failed"
+                      )
+                    }
+                  >
+                    Import
+                  </Button>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="rounded-md border">
         {loading ? (
@@ -184,6 +237,15 @@ export function SkillsPage() {
                   {row.description ? (
                     <p className="text-sm text-muted-foreground">{row.description}</p>
                   ) : null}
+                  {reviewFlags[row.id]?.length ? (
+                    <ul className="text-xs text-amber-700 space-y-0.5">
+                      {reviewFlags[row.id].map((flag, idx) => (
+                        <li key={`${flag.code}-${idx}`}>
+                          [{flag.severity || "warn"}] {flag.message || flag.code}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {canWrite && row.status === "draft" ? (
@@ -203,6 +265,25 @@ export function SkillsPage() {
                   ) : null}
                   {canReview && row.status === "in_review" ? (
                     <>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          void getSkillReviewFlags<{ flags?: ReviewFlag[] } | ReviewFlag[]>(row.id).then((res) => {
+                            if (handleApiErrorResponse(res, "Failed to load review flags")) return
+                            const data = res.data
+                            const flags = Array.isArray(data)
+                              ? data
+                              : Array.isArray((data as { flags?: ReviewFlag[] })?.flags)
+                                ? (data as { flags: ReviewFlag[] }).flags
+                                : []
+                            setReviewFlags((prev) => ({ ...prev, [row.id]: flags }))
+                            toast.message(flags.length ? `${flags.length} review flag(s)` : "No review flags")
+                          })
+                        }
+                      >
+                        Flags
+                      </Button>
                       <Button
                         size="sm"
                         onClick={() =>
@@ -305,11 +386,39 @@ export function SkillsPage() {
           <DialogHeader>
             <DialogTitle>Import SKILL.md</DialogTitle>
             <DialogDescription>
-              Optional frontmatter with name/description, then the procedure body.
+              Paste markdown or import from an HTTPS URL (SSRF host guard on the API).
             </DialogDescription>
           </DialogHeader>
+          <div className="space-y-2">
+            <Label>HTTPS URL (optional)</Label>
+            <div className="flex gap-2">
+              <Input
+                value={importUrl}
+                onChange={(e) => setImportUrl(e.target.value)}
+                placeholder="https://raw.githubusercontent.com/.../SKILL.md"
+              />
+              <Button
+                variant="outline"
+                disabled={!canWrite || !importUrl.trim() || saving}
+                onClick={() => {
+                  setSaving(true)
+                  void importSkillUrl({ url: importUrl.trim() })
+                    .then((res) => {
+                      if (handleApiErrorResponse(res, "URL import failed")) return
+                      toast.success("Imported from URL as draft")
+                      setImportOpen(false)
+                      setImportUrl("")
+                      return refresh()
+                    })
+                    .finally(() => setSaving(false))
+                }}
+              >
+                Import URL
+              </Button>
+            </div>
+          </div>
           <Textarea
-            className="min-h-[260px] font-mono text-sm"
+            className="min-h-[220px] font-mono text-sm"
             value={markdown}
             onChange={(e) => setMarkdown(e.target.value)}
             placeholder={"---\nname: Example\ndescription: How to…\n---\n\n# Steps\n…"}
@@ -318,7 +427,7 @@ export function SkillsPage() {
             sticky={false}
             onCancel={() => setImportOpen(false)}
             onSave={() => void onImport()}
-            saveLabel="Import"
+            saveLabel="Import markdown"
             isSaving={saving}
             isDirty={Boolean(markdown.trim()) && canWrite}
             isValid={Boolean(markdown.trim()) && canWrite}

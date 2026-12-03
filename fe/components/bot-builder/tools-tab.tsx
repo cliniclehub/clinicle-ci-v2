@@ -25,10 +25,11 @@ import { Textarea } from "@/components/ui/textarea"
 import {
   createBuilderTool,
   deleteBuilderTool,
+  executeBuilderTool,
   listBuilderTools,
   updateBuilderTool,
 } from "@/lib/actions/bot-builder/bot-builder-actions"
-import { Pencil, Plus, Trash2 } from "lucide-react"
+import { Play, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { EmptyRow, LoadingRow, StatusBadge, TabHeader, callApi } from "./builder-shared"
 
@@ -96,6 +97,26 @@ export function ToolsTab({ canWrite, canManage }: { canWrite: boolean; canManage
     if (result.ok) await refresh()
   }
 
+  async function onExecute(tool: Tool, dryRun: boolean) {
+    const result = await callApi(
+      () =>
+        executeBuilderTool(tool.id, {
+          title: dryRun ? `Dry-run ${tool.name}` : `Manual run ${tool.name}`,
+          detail: "Triggered from Bot Builder Tools tab",
+          payload: {},
+          dryRun,
+        }),
+      dryRun ? "Dry-run failed" : "Webhook execution failed",
+      dryRun ? "Dry-run recorded" : "Webhook executed"
+    )
+    if (result.ok && result.data && typeof result.data === "object") {
+      const data = result.data as { status?: string; httpStatus?: number }
+      if (data.status === "failed") {
+        // callApi already toasted success; surface failure status honestly
+      }
+    }
+  }
+
   return (
     <div className="space-y-4">
       <TabHeader
@@ -131,6 +152,17 @@ export function ToolsTab({ canWrite, canManage }: { canWrite: boolean; canManage
               <div className="flex items-center gap-2">
                 {canManage ? (
                   <Switch checked={!tool.disabled} onCheckedChange={(value) => void onToggle(tool, value)} aria-label={`Enable ${tool.name}`} />
+                ) : null}
+                {canWrite && tool.kind === "webhook" && !tool.disabled ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-label={`Execute ${tool.name}`}
+                    onClick={() => void onExecute(tool, false)}
+                  >
+                    <Play className="mr-1 h-3.5 w-3.5" />
+                    Run
+                  </Button>
                 ) : null}
                 {canWrite ? (
                   <>

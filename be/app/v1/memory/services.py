@@ -9,12 +9,15 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from app.common.business_exceptions import NotFoundError
-from app.v1.memory.model import MemoryEntry
+from app.v1.memory.model import MemoryEntry, MemoryRevision
 from app.v1.memory.schema import (
     MemoryCreate,
     MemoryJournalCreate,
     MemoryResponse,
+    MemoryRevisionResponse,
     MemoryTopicSummary,
+    MemoryTreeNode,
+    MemoryTreeResponse,
     MemoryUpdate,
     MemoryUpkeepReport,
     MemoryUpkeepRequest,
@@ -78,12 +81,92 @@ class MemoryService:
         return MemoryService._to(MemoryService._get(db, organization_id, entry_id))
 
     @staticmethod
-    def update(db: Session, organization_id: UUID, entry_id: UUID, payload: MemoryUpdate) -> MemoryResponse:
+    def update(
+        db: Session,
+        organization_id: UUID,
+        entry_id: UUID,
+        payload: MemoryUpdate,
+        *,
+        revised_by: Optional[UUID] = None,
+    ) -> MemoryResponse:
         row = MemoryService._get(db, organization_id, entry_id)
         data = payload.model_dump(exclude_unset=True)
+        will_change_content = any(
+            field in data and data[field] is not None and getattr(row, field) != data[field]
+            for field in ("title", "content", "topic")
+        )
+        if will_change_content:
+            db.add(
+                MemoryRevision(
+                    organization_id=organization_id,
+                    entry_id=row.id,
+                    title=row.title,
+                    content=row.content,
+                    topic=row.topic,
+                    kind=row.kind or "note",
+                    revised_by=revised_by,
+                )
+            )
         for field in ("title", "content", "tags", "topic", "pinned"):
             if field in data and data[field] is not None:
                 setattr(row, field, data[field])
+        db.commit()
+        db.refresh(row)
+        return MemoryService._to(row)
+
+    @staticmethod
+    def list_revisions(
+        db: Session, organization_id: UUID, entry_id: UUID, *, limit: int = 50
+    ) -> List[MemoryRevisionResponse]:
+        MemoryService._get(db, organization_id, entry_id)
+        rows = (
+            db.query(MemoryRevision)
+            .filter(
+                MemoryRevision.organization_id == organization_id,
+                MemoryRevision.entry_id == entry_id,
+            )
+            .order_by(MemoryRevision.id.desc())
+            .limit(max(1, min(limit, 200)))
+            .all()
+        )
+        return [MemoryService._to_revision(r) for r in rows]
+
+    @staticmethod
+    def revert(
+        db: Session,
+        organization_id: UUID,
+        entry_id: UUID,
+        revision_id: int,
+        *,
+        revised_by: Optional[UUID] = None,
+    ) -> MemoryResponse:
+        row = MemoryService._get(db, organization_id, entry_id)
+        revision = (
+            db.query(MemoryRevision)
+            .filter(
+                MemoryRevision.id == revision_id,
+                MemoryRevision.entry_id == entry_id,
+                MemoryRevision.organization_id == organization_id,
+            )
+            .first()
+        )
+        if not revision:
+            raise NotFoundError("Memory revision not found")
+        db.add(
+            MemoryRevision(
+                organization_id=organization_id,
+                entry_id=row.id,
+                title=row.title,
+                content=row.content,
+                topic=row.topic,
+                kind=row.kind or "note",
+                revised_by=revised_by,
+            )
+        )
+        row.title = revision.title
+        row.content = revision.content
+        row.topic = revision.topic
+        row.kind = revision.kind
         db.commit()
         db.refresh(row)
         return MemoryService._to(row)
@@ -127,6 +210,61 @@ class MemoryService:
                 entry_date=day,
             ),
         )
+
+    #---------------------------------
+    # MEMORY.md-style tree overview
+    #---------------------------------
+    @staticmethod
+    def tree(
+        db: Session,
+        organization_id: UUID,
+        *,
+        agent_id: Optional[UUID] = None,
+    ) -> MemoryTreeResponse:
+        rows = MemoryService.list(
+            db, organization_id, agent_id=agent_id, include_org_scope=True
+        )
+        by_kind: Dict[str, Dict[str, List[MemoryResponse]]] = defaultdict(lambda: defaultdict(list))
+        for row in rows:
+            topic = (row.topic or "general").strip() or "general"
+            by_kind[row.kind or "note"][topic].append(row)
+
+        roots: List[MemoryTreeNode] = []
+        for kind in ("topic", "note", "journal", "team"):
+            topics = by_kind.get(kind) or {}
+            if not topics:
+                continue
+            kind_children: List[MemoryTreeNode] = []
+            for topic, entries in sorted(topics.items()):
+                path = f"MEMORY/{kind}/{topic}"
+                kind_children.append(
+                    MemoryTreeNode(
+                        id=f"folder:{kind}:{topic}",
+                        label=topic,
+                        kind="folder",
+                        path=path,
+                        children=[
+                            MemoryTreeNode(
+                                id=str(entry.id),
+                                label=entry.title,
+                                kind="entry",
+                                path=f"{path}/{entry.id}",
+                                entry_id=entry.id,
+                            )
+                            for entry in entries
+                        ],
+                    )
+                )
+            roots.append(
+                MemoryTreeNode(
+                    id=f"kind:{kind}",
+                    label=kind,
+                    kind="folder",
+                    path=f"MEMORY/{kind}",
+                    children=kind_children,
+                )
+            )
+        return MemoryTreeResponse(roots=roots, entry_count=len(rows))
 
     #---------------------------------
     # Runtime helpers (hosted equivalent of reading MEMORY.md)
@@ -178,7 +316,7 @@ class MemoryService:
         topic: Optional[str] = None,
         kind: str = "note",
     ) -> MemoryResponse:
-        kind = kind if kind in ("note", "topic", "journal") else "note"
+        kind = kind if kind in ("note", "topic", "journal", "team") else "note"
         return MemoryService.create(
             db,
             organization_id,
@@ -303,4 +441,18 @@ class MemoryService:
             created_by=row.created_by,
             created_at=row.created_at,
             updated_at=row.updated_at,
+        )
+
+    @staticmethod
+    def _to_revision(row: MemoryRevision) -> MemoryRevisionResponse:
+        return MemoryRevisionResponse(
+            id=row.id,
+            organization_id=row.organization_id,
+            entry_id=row.entry_id,
+            title=row.title,
+            content=row.content,
+            topic=row.topic,
+            kind=row.kind or "note",
+            revised_by=row.revised_by,
+            created_at=row.created_at,
         )

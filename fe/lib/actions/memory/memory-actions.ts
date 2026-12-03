@@ -40,6 +40,26 @@ export async function runUpkeep<T = any>(data: Record<string, unknown>): Promise
   return apiCaller.post<T>(`${BASE_URL}/upkeep`, data, WRITE_AUTH)
 }
 
+export async function getMemoryTree<T = any>(agentId?: string): Promise<ApiResponse<T>> {
+  const query = agentId ? `?agentId=${encodeURIComponent(agentId)}` : ""
+  return apiCaller.get<T>(`${BASE_URL}/tree${query}`, READ_AUTH)
+}
+
+export async function listRevisions<T = any>(entryId: string): Promise<ApiResponse<T[]>> {
+  return apiCaller.get<T[]>(`${BASE_URL}/${entryId}/revisions`, READ_AUTH)
+}
+
+export async function revertRevision<T = any>(
+  entryId: string,
+  revisionId: number
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(
+    `${BASE_URL}/${entryId}/revisions/${revisionId}/revert`,
+    {},
+    WRITE_AUTH
+  )
+}
+
 export async function createItem<T = any>(data: Record<string, unknown>): Promise<ApiResponse<T>> {
   return apiCaller.post<T>(COLLECTION_URL, data, WRITE_AUTH)
 }

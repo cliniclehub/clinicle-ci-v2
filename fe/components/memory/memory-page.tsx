@@ -25,6 +25,7 @@ import {
   appendJournal,
   createItem,
   deleteItem,
+  getMemoryTree,
   listItems,
   listTopics,
   runUpkeep,
@@ -247,15 +248,31 @@ export function MemoryPage() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Memory</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Hosted memory (the MEMORY.md equivalent): organization notes, per-agent scope, topics and a daily journal, stored in PostgreSQL.
+            Hosted memory (MEMORY.md tree + topics): org/agent/team notes, journal, tidy/upkeep, and revision revert.
           </p>
         </div>
-        {canWrite ? (
-          <Button onClick={openCreate}>
-            <Plus className="mr-2 h-4 w-4" />
-            New entry
-          </Button>
-        ) : null}
+        <div className="flex gap-2">
+          {canWrite ? (
+            <Button
+              variant="outline"
+              onClick={() =>
+                void getMemoryTree().then((res) => {
+                  if (handleApiErrorResponse(res, "Failed to load tree")) return
+                  const count = (res.data as { entryCount?: number } | undefined)?.entryCount ?? 0
+                  toast.message(`Memory tree · ${count} entries`)
+                })
+              }
+            >
+              Show tree
+            </Button>
+          ) : null}
+          {canWrite ? (
+            <Button onClick={openCreate}>
+              <Plus className="mr-2 h-4 w-4" />
+              New entry
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-end gap-3">
@@ -287,6 +304,7 @@ export function MemoryPage() {
               <SelectItem value="note">Notes</SelectItem>
               <SelectItem value="topic">Topics</SelectItem>
               <SelectItem value="journal">Journal</SelectItem>
+              <SelectItem value="team">Team</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -478,6 +496,7 @@ export function MemoryPage() {
                     <SelectItem value="note">Note</SelectItem>
                     <SelectItem value="topic">Topic summary</SelectItem>
                     <SelectItem value="journal">Journal</SelectItem>
+                    <SelectItem value="team">Team memory</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

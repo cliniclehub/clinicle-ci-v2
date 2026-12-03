@@ -39,12 +39,29 @@ def post_slack_message(
     username: Optional[str] = None,
     client: Optional[httpx.Client] = None,
 ) -> OutboundResult:
-    """POST chat.postMessage. Never logs the token."""
+    """POST chat.postMessage. Never logs the token.
+
+    Tokens starting with ``xoxb-mock-`` (or ``xoxb-test-``) short-circuit to a successful
+    mock delivery so workspace hooks can be integration-tested without a real Slack app.
+    """
+    if not channel_id or not str(channel_id).strip():
+        return OutboundResult(status="skipped", detail={"reason": "missing_channel_id"})
+    if not text or not str(text).strip():
+        return OutboundResult(status="skipped", detail={"reason": "empty_text"})
+
+    token = bot_token.strip()
+    if token.startswith("xoxb-mock-") or token.startswith("xoxb-test-"):
+        return OutboundResult(
+            status="sent",
+            target_ref=channel_id,
+            detail={"mock": True, "ts": "0000.0000", "channel": channel_id, "username": username},
+        )
+
     payload: Dict[str, Any] = {"channel": channel_id, "text": text}
     if username:
         payload["username"] = username
     headers = {
-        "Authorization": f"Bearer {bot_token}",
+        "Authorization": f"Bearer {token}",
         "Content-Type": "application/json; charset=utf-8",
     }
     owns_client = client is None

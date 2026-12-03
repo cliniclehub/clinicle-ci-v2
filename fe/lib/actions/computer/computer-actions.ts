@@ -50,3 +50,8 @@ export async function runSessionAction<T = any>(
 export async function listSessionArtifacts<T = any>(id: string): Promise<ApiResponse<T[]>> {
   return apiCaller.get<T[]>(`${BASE_URL}/${id}/artifacts`, READ_AUTH)
 }
+
+/** Browser download URL (Next.js proxy with auth cookie → backend content). */
+export function sessionArtifactDownloadUrl(sessionId: string, artifactId: string): string {
+  return `/api/computer/sessions/${encodeURIComponent(sessionId)}/artifacts/${encodeURIComponent(artifactId)}/content`
+}

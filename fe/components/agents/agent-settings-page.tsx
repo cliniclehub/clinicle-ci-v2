@@ -26,7 +26,13 @@ import {
   listSkills,
   unassignAgentSkill,
 } from "@/lib/actions/skills/skills-actions"
-import { listKnowledgeBases } from "@/lib/actions/knowledge-base/knowledge-base-actions"
+import {
+  listKnowledgeBases,
+  listKnowledgeDocuments,
+  searchKnowledgeBase,
+  syncDataRoom,
+} from "@/lib/actions/knowledge-base/knowledge-base-actions"
+import { getMemoryTree, runUpkeep } from "@/lib/actions/memory/memory-actions"
 import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_AGENTS_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
@@ -150,6 +156,12 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
   const [approvedSkills, setApprovedSkills] = useState<SkillRow[]>([])
   const [agentSkills, setAgentSkills] = useState<AgentSkillRow[]>([])
   const [skillPick, setSkillPick] = useState<string>("")
+  const [kbDocs, setKbDocs] = useState<Array<{ id: string; title: string; filename: string }>>([])
+  const [kbAsk, setKbAsk] = useState("")
+  const [kbHits, setKbHits] = useState<Array<{ documentTitle: string; content: string; score: number }>>([])
+  const [memoryTree, setMemoryTree] = useState<{ roots?: Array<{ label: string; children?: Array<{ label: string; children?: Array<{ label: string }> }> }>; entryCount?: number } | null>(null)
+  const [memoryBusy, setMemoryBusy] = useState(false)
+  const [dataRoomBusy, setDataRoomBusy] = useState(false)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -213,6 +225,14 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
           dataRoomApiKeyRef: dataRoom.apiKeyRef ?? "",
           dataRoomFolder: dataRoom.folder ?? "",
           dataRoomSyncPdfs: dataRoom.syncPdfs !== false,
+          dataRoomKnowledgeBaseId: dataRoom.knowledgeBaseId ?? data.knowledgeBaseId ?? "",
+          voiceTtsProvider: (access.voice as Record<string, unknown> | undefined)?.ttsProvider ?? "platform",
+          voiceSttProvider: (access.voice as Record<string, unknown> | undefined)?.sttProvider ?? "platform",
+          voiceId: (access.voice as Record<string, unknown> | undefined)?.voiceId ?? "",
+          voiceReplyMode: (access.voice as Record<string, unknown> | undefined)?.replyMode ?? "off",
+          voiceSpeakReplies: Boolean((access.voice as Record<string, unknown> | undefined)?.speakReplies),
+          voiceSpeakAlerts: Boolean((access.voice as Record<string, unknown> | undefined)?.speakAlerts),
+          voiceLanguage: (access.voice as Record<string, unknown> | undefined)?.language ?? "en",
           chiefEnabled: Boolean(chief.enabled),
           chiefReviewRoutines: Boolean(chief.reviewRoutineRuns),
           chiefMaxDelegations: Number(chief.maxDelegationsPerTurn ?? 3),
@@ -263,6 +283,29 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
     if (!agent) return
     void loadExtras()
   }, [agent, loadExtras])
+
+  useEffect(() => {
+    const kbId = String(form.knowledgeBaseId || "")
+    if (!kbId || section !== "knowledge") return
+    void listKnowledgeDocuments(kbId).then((res) => {
+      if (res.status === "success" && Array.isArray(res.data)) {
+        setKbDocs(
+          res.data.map((d: { id: string; title: string; filename: string }) => ({
+            id: String(d.id),
+            title: String(d.title),
+            filename: String(d.filename),
+          }))
+        )
+      }
+    })
+  }, [form.knowledgeBaseId, section])
+
+  useEffect(() => {
+    if (section !== "memory") return
+    void getMemoryTree<{ roots: Array<{ label: string; children?: Array<{ label: string; children?: Array<{ label: string }> }> }>; entryCount: number }>(agentId).then((res) => {
+      if (res.status === "success") setMemoryTree(res.data || null)
+    })
+  }, [section, agentId])
 
   const setField = useCallback((key: string, value: unknown) => {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -445,6 +488,59 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
         return (
           <div className="space-y-4">
             <Toggle label="Memory enabled" description="Persist and read long-term memory entries." checked={Boolean(form.memoryEnabled)} disabled={!canWrite} onChange={(v) => setField("memoryEnabled", v)} />
+            <div className="rounded-md border p-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-medium">MEMORY.md-style tree</p>
+                {canWrite ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={memoryBusy}
+                    onClick={() => {
+                      setMemoryBusy(true)
+                      void runUpkeep({ agentId, dryRun: false })
+                        .then((res) => {
+                          if (handleApiErrorResponse(res, "Tidy failed")) return
+                          toast.success("Memory tidy finished")
+                          return getMemoryTree(agentId)
+                        })
+                        .then((res) => {
+                          if (res && res.status === "success") setMemoryTree(res.data || null)
+                        })
+                        .finally(() => setMemoryBusy(false))
+                    }}
+                  >
+                    {memoryBusy ? <Loader2 className="mr-2 h-3 w-3 animate-spin" /> : null}
+                    Tidy now
+                  </Button>
+                ) : null}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {memoryTree?.entryCount ?? 0} entries for this agent (+ org scope).
+              </p>
+              <ul className="text-sm space-y-1 max-h-56 overflow-y-auto">
+                {(memoryTree?.roots || []).map((root) => (
+                  <li key={root.label}>
+                    <span className="font-medium">{root.label}</span>
+                    <ul className="ml-3 text-muted-foreground">
+                      {(root.children || []).slice(0, 8).map((folder) => (
+                        <li key={folder.label}>
+                          {folder.label}
+                          <ul className="ml-3">
+                            {(folder.children || []).slice(0, 5).map((entry) => (
+                              <li key={entry.label}>· {entry.label}</li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+                {!memoryTree?.roots?.length ? (
+                  <li className="text-muted-foreground">No memory folders yet.</li>
+                ) : null}
+              </ul>
+            </div>
             <Button variant="outline" asChild>
               <Link href="/memory">Open memory workspace</Link>
             </Button>
@@ -463,22 +559,116 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
             <Field label="Folder">
               <Input value={String(form.dataRoomFolder ?? "")} disabled={!canWrite} onChange={(e) => setField("dataRoomFolder", e.target.value)} />
             </Field>
-            <Toggle label="Sync PDFs" description="" checked={Boolean(form.dataRoomSyncPdfs)} disabled={!canWrite} onChange={(v) => setField("dataRoomSyncPdfs", v)} />
+            <Field label="Target knowledge base">
+              <Select
+                value={String(form.dataRoomKnowledgeBaseId || form.knowledgeBaseId || "none")}
+                disabled={!canWrite}
+                onValueChange={(v) => setField("dataRoomKnowledgeBaseId", v === "none" ? "" : v)}
+              >
+                <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  {kbs.map((kb) => (
+                    <SelectItem key={kb.id} value={kb.id}>{kb.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Toggle label="Sync PDFs" description="Include extracted PDF stubs when provider fetch is stubbed." checked={Boolean(form.dataRoomSyncPdfs)} disabled={!canWrite} onChange={(v) => setField("dataRoomSyncPdfs", v)} />
+            {canWrite ? (
+              <Button
+                variant="outline"
+                disabled={dataRoomBusy || !String(form.dataRoomKnowledgeBaseId || form.knowledgeBaseId || "")}
+                onClick={() => {
+                  const kbId = String(form.dataRoomKnowledgeBaseId || form.knowledgeBaseId || "")
+                  if (!kbId) {
+                    toast.error("Pick a target knowledge base")
+                    return
+                  }
+                  setDataRoomBusy(true)
+                  void syncDataRoom(kbId, {
+                    folder: String(form.dataRoomFolder || "inbox"),
+                    syncPdfs: Boolean(form.dataRoomSyncPdfs),
+                    dryRun: false,
+                  })
+                    .then((res) => {
+                      if (handleApiErrorResponse(res, "Data Room sync failed")) return
+                      const created = (res.data as { created?: number } | undefined)?.created ?? 0
+                      toast.success(`Synced ${created} document(s) (provider fetch stubbed)`)
+                    })
+                    .finally(() => setDataRoomBusy(false))
+                }}
+              >
+                {dataRoomBusy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                Sync now
+              </Button>
+            ) : null}
           </div>
         )
       case "knowledge":
         return (
-          <Field label="Default knowledge base">
-            <Select value={String(form.knowledgeBaseId || "none")} disabled={!canWrite} onValueChange={(v) => setField("knowledgeBaseId", v === "none" ? "" : v)}>
-              <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="none">None</SelectItem>
-                {kbs.map((kb) => (
-                  <SelectItem key={kb.id} value={kb.id}>{kb.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+          <div className="space-y-4">
+            <Field label="Default knowledge base">
+              <Select value={String(form.knowledgeBaseId || "none")} disabled={!canWrite} onValueChange={(v) => setField("knowledgeBaseId", v === "none" ? "" : v)}>
+                <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  {kbs.map((kb) => (
+                    <SelectItem key={kb.id} value={kb.id}>{kb.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            {form.knowledgeBaseId ? (
+              <>
+                <div className="rounded-md border p-3 space-y-2">
+                  <p className="text-sm font-medium">Documents in scope ({kbDocs.length})</p>
+                  <ul className="text-sm text-muted-foreground max-h-40 overflow-y-auto space-y-1">
+                    {kbDocs.length === 0 ? (
+                      <li>No documents yet.</li>
+                    ) : (
+                      kbDocs.slice(0, 20).map((doc) => (
+                        <li key={doc.id}>{doc.title} <span className="font-mono text-xs">({doc.filename})</span></li>
+                      ))
+                    )}
+                  </ul>
+                </div>
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="Ask / search this knowledge base"
+                    value={kbAsk}
+                    onChange={(e) => setKbAsk(e.target.value)}
+                  />
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      const kbId = String(form.knowledgeBaseId || "")
+                      if (!kbId || !kbAsk.trim()) return
+                      void searchKnowledgeBase(kbId, kbAsk.trim(), 5, "hybrid").then((res) => {
+                        if (handleApiErrorResponse(res, "Search failed")) return
+                        setKbHits(((res.data as { hits?: Array<{ documentTitle: string; content: string; score: number }> } | undefined)?.hits) || [])
+                      })
+                    }}
+                  >
+                    Search
+                  </Button>
+                </div>
+                {kbHits.length > 0 ? (
+                  <ul className="text-sm space-y-2 rounded-md border p-3">
+                    {kbHits.map((hit, idx) => (
+                      <li key={`${hit.documentTitle}-${idx}`}>
+                        <div className="font-medium">{hit.documentTitle} · {hit.score}</div>
+                        <p className="text-muted-foreground line-clamp-3">{hit.content}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            ) : null}
+            <Button variant="outline" asChild>
+              <Link href="/knowledge-base">Open knowledge base</Link>
+            </Button>
+          </div>
         )
       case "library":
         return (
@@ -607,7 +797,47 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
         )
       case "voice":
         return (
-          <Toggle label="Voice enabled" description="Allow voice replies and notes." checked={Boolean(form.voiceEnabled)} disabled={!canWrite} onChange={(v) => setField("voiceEnabled", v)} />
+          <div className="space-y-4">
+            <Toggle label="Voice enabled" description="Allow voice replies and notes (hosted config; no OS audio capture)." checked={Boolean(form.voiceEnabled)} disabled={!canWrite} onChange={(v) => setField("voiceEnabled", v)} />
+            <Field label="TTS provider">
+              <Select value={String(form.voiceTtsProvider || "platform")} disabled={!canWrite} onValueChange={(v) => setField("voiceTtsProvider", v)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {["platform", "openai", "elevenlabs", "local"].map((p) => (
+                    <SelectItem key={p} value={p}>{p}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field label="STT provider">
+              <Select value={String(form.voiceSttProvider || "platform")} disabled={!canWrite} onValueChange={(v) => setField("voiceSttProvider", v)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {["platform", "openai", "elevenlabs", "local"].map((p) => (
+                    <SelectItem key={p} value={p}>{p}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field label="Voice id">
+              <Input value={String(form.voiceId ?? "")} disabled={!canWrite} onChange={(e) => setField("voiceId", e.target.value)} />
+            </Field>
+            <Field label="Reply mode">
+              <Select value={String(form.voiceReplyMode || "off")} disabled={!canWrite} onValueChange={(v) => setField("voiceReplyMode", v)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {["off", "push_to_talk", "auto_reply", "notes_only"].map((m) => (
+                    <SelectItem key={m} value={m}>{m}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field label="Language">
+              <Input value={String(form.voiceLanguage ?? "en")} disabled={!canWrite} onChange={(e) => setField("voiceLanguage", e.target.value)} />
+            </Field>
+            <Toggle label="Speak replies" description="" checked={Boolean(form.voiceSpeakReplies)} disabled={!canWrite} onChange={(v) => setField("voiceSpeakReplies", v)} />
+            <Toggle label="Speak alerts" description="" checked={Boolean(form.voiceSpeakAlerts)} disabled={!canWrite} onChange={(v) => setField("voiceSpeakAlerts", v)} />
+          </div>
         )
       case "visibility":
         return (
@@ -669,11 +899,18 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
     }
   }, [
     agent,
+    agentId,
     agentSkills,
     approvedSkills,
     canWrite,
+    dataRoomBusy,
     form,
+    kbAsk,
+    kbDocs,
+    kbHits,
     kbs,
+    memoryBusy,
+    memoryTree,
     preview,
     revisions,
     section,
@@ -769,6 +1006,7 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
           apiKeyRef: String(form.dataRoomApiKeyRef || "").trim() || null,
           folder: String(form.dataRoomFolder || "").trim() || null,
           syncPdfs: Boolean(form.dataRoomSyncPdfs),
+          knowledgeBaseId: form.dataRoomKnowledgeBaseId || form.knowledgeBaseId || null,
         },
         chiefOfStaff: {
           enabled: Boolean(form.chiefEnabled),
@@ -780,6 +1018,16 @@ export function AgentSettingsPage({ agentId }: { agentId: string }) {
         accessConfig: {
           ...(agent?.accessConfig || {}),
           ...(Object.keys(turnBudget).length ? { turnBudget } : {}),
+          voice: {
+            enabled: Boolean(form.voiceEnabled),
+            ttsProvider: form.voiceTtsProvider || "platform",
+            sttProvider: form.voiceSttProvider || "platform",
+            voiceId: String(form.voiceId || "").trim() || null,
+            replyMode: form.voiceReplyMode || "off",
+            speakReplies: Boolean(form.voiceSpeakReplies),
+            speakAlerts: Boolean(form.voiceSpeakAlerts),
+            language: String(form.voiceLanguage || "en"),
+          },
           toolPolicy: {
             allow: parseCsv(String(form.allowCsv || "")),
             deny: parseCsv(String(form.denyCsv || "")),

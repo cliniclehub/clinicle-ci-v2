@@ -4,9 +4,12 @@ export const KNOWLEDGE_CONTENT_TYPES = [
   "text/plain",
   "text/markdown",
   "text/csv",
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "text/extracted",
 ] as const
 
-export const MAX_KNOWLEDGE_DOCUMENT_BYTES = 128 * 1024
+export const MAX_KNOWLEDGE_DOCUMENT_BYTES = 256 * 1024
 
 export const KnowledgeBaseCreateSchema = z.object({
   name: z.string().trim().min(1).max(255),

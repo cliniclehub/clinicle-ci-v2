@@ -18,13 +18,14 @@ import {
   createItem,
   deleteItem,
   listItems,
+  syncReviewApprovals,
   updateItem,
 } from "@/lib/actions/review-queue/review-queue-actions"
 import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_INTELLIGENCE_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
 import { createClientLogger } from "@/lib/utils/logger-client"
-import { Check, Loader2, Pencil, Plus, Trash2, X } from "lucide-react"
+import { Check, Loader2, Pencil, Plus, RefreshCw, Trash2, X } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -61,6 +62,24 @@ export function ReviewQueuePage() {
   const [summary, setSummary] = useState("")
   const [agentId, setAgentId] = useState("")
   const [decidingId, setDecidingId] = useState<string | null>(null)
+  const [syncing, setSyncing] = useState(false)
+
+  async function onSyncApprovals() {
+    setSyncing(true)
+    try {
+      const response = await syncReviewApprovals<{ created: number; scanned: number }>()
+      if (handleApiErrorResponse(response, "Failed to sync approvals")) return
+      toast.success(
+        `Synced approvals (created ${response.data?.created ?? 0} of ${response.data?.scanned ?? 0})`
+      )
+      await refresh()
+    } catch (error) {
+      logger.forMethod("onSyncApprovals").error("failed", error as Error)
+      toast.error("Failed to sync approvals")
+    } finally {
+      setSyncing(false)
+    }
+  }
 
   function openCreate() {
     setEditingId(null)
@@ -142,15 +161,27 @@ export function ReviewQueuePage() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Review queue</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Approval queue items for agent proposals.
+            Manual review items plus synced pending tool approvals.
           </p>
         </div>
-        {canWrite ? (
-          <Button onClick={openCreate}>
-            <Plus className="mr-2 h-4 w-4" />
-            New item
-          </Button>
-        ) : null}
+        <div className="flex items-center gap-2">
+          {canWrite ? (
+            <Button variant="outline" onClick={() => void onSyncApprovals()} disabled={syncing}>
+              {syncing ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <RefreshCw className="mr-2 h-4 w-4" />
+              )}
+              Sync approvals
+            </Button>
+          ) : null}
+          {canWrite ? (
+            <Button onClick={openCreate}>
+              <Plus className="mr-2 h-4 w-4" />
+              New item
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       {loading ? (

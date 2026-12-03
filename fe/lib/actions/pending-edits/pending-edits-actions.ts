@@ -25,3 +25,7 @@ export async function updateItem<T = any>(id: string, data: Record<string, unkno
 export async function deleteItem(id: string): Promise<ApiResponse<null>> {
   return apiCaller.delete<null>(`${BASE_URL}/${id}`, WRITE_AUTH)
 }
+
+export async function applyItem<T = any>(id: string): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/${id}/apply`, {}, WRITE_AUTH)
+}

@@ -109,15 +109,39 @@ export async function deleteKnowledgeDocument(
 export async function searchKnowledgeBase(
   knowledgeBaseId: string,
   query: string,
-  limit: number = 20
+  limit: number = 20,
+  mode: string = "lexical"
 ): Promise<ApiResponse<KnowledgeSearchResponse>> {
   const params = new URLSearchParams({
     q: query,
     limit: String(limit),
+    mode,
   })
   return apiCaller.get<KnowledgeSearchResponse>(
     `${BASE_URL}/${knowledgeBaseId}/search?${params.toString()}`,
     KB_READ_AUTH
+  )
+}
+
+export async function reindexKnowledgeDocument(
+  knowledgeBaseId: string,
+  documentId: string
+): Promise<ApiResponse<KnowledgeDocument>> {
+  return apiCaller.post<KnowledgeDocument>(
+    `${BASE_URL}/${knowledgeBaseId}/documents/${documentId}/reindex`,
+    {},
+    KB_WRITE_AUTH
+  )
+}
+
+export async function syncDataRoom(
+  knowledgeBaseId: string,
+  data: Record<string, unknown>
+): Promise<ApiResponse<any>> {
+  return apiCaller.post<any>(
+    `${BASE_URL}/${knowledgeBaseId}/data-room/sync`,
+    data,
+    KB_WRITE_AUTH
   )
 }
 

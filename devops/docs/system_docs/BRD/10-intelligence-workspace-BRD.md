@@ -35,6 +35,7 @@ Clinicle Intelligence on the two-process platform with **full functional parity*
 ### Out of scope (non-goals)
 
 - Shipping or depending on the legacy Node AI server or Vite/Electron shells in production
+- Full local OS computer-use (Electron + cua-driver); hosted mode provides session control + evidence only
 - PHI-certified de-identification (best-effort remains until separately certified)
 - Bit-for-bit copy of Vite styling (shadcn/Next with field/IA parity)
 

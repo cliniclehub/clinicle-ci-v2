@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from uuid import UUID
 
 from sqlalchemy.exc import IntegrityError
@@ -18,6 +18,8 @@ from app.v1.automation.schema import (
 )
 
 class_logger = get_logger(__name__)
+
+KNOWN_ACTION_TYPES = frozenset({"record_run", "agent_turn", "workflow_run", "webhook_ping"})
 
 
 def _parse_simple_interval(cron_expression: str) -> timedelta:
@@ -62,6 +64,7 @@ class AutomationService:
         db: Session, organization_id: UUID, user_id: UUID, payload: AutomationScheduleCreate
     ) -> AutomationScheduleResponse:
         interval = _parse_simple_interval(payload.cron_expression)
+        AutomationService._validate_action(payload.action_type, payload.action_payload or {})
         now = datetime.now(timezone.utc)
         row = AutomationSchedule(
             organization_id=organization_id,
@@ -112,6 +115,7 @@ class AutomationService:
             value = getattr(payload, field)
             if value is not None:
                 setattr(row, field, value)
+        AutomationService._validate_action(row.action_type, row.action_payload or {})
         if row.is_enabled and row.next_run_at is None:
             row.next_run_at = datetime.now(timezone.utc) + _parse_simple_interval(row.cron_expression)
         if not row.is_enabled:
@@ -148,6 +152,15 @@ class AutomationService:
         return [AutomationService._to_run(row) for row in rows]
 
     @staticmethod
+    def run_now(
+        db: Session, organization_id: UUID, schedule_id: UUID
+    ) -> AutomationRunResponse:
+        schedule = AutomationService._get_or_404(db, organization_id, schedule_id)
+        return AutomationService._execute_schedule(
+            db, schedule, datetime.now(timezone.utc), advance_next=False
+        )
+
+    @staticmethod
     def run_due_schedules(db: Session, *, now: Optional[datetime] = None) -> dict:
         method_logger = class_logger.get_method_logger("run_due_schedules")
         current = now or datetime.now(timezone.utc)
@@ -165,7 +178,7 @@ class AutomationService:
         errors = 0
         for schedule in due:
             try:
-                AutomationService._execute_schedule(db, schedule, current)
+                AutomationService._execute_schedule(db, schedule, current, advance_next=True)
                 processed += 1
             except Exception as exc:  # noqa: BLE001 — cron must continue across orgs
                 errors += 1
@@ -178,22 +191,168 @@ class AutomationService:
         return {"processed": processed, "errors": errors, "checked": len(due)}
 
     @staticmethod
-    def _execute_schedule(db: Session, schedule: AutomationSchedule, current: datetime) -> None:
+    def _execute_schedule(
+        db: Session,
+        schedule: AutomationSchedule,
+        current: datetime,
+        *,
+        advance_next: bool,
+    ) -> AutomationRunResponse:
+        started = current
+        status = "completed"
+        error_message: Optional[str] = None
+        summary: Dict[str, Any] = {
+            "action_type": schedule.action_type,
+            "action_payload": schedule.action_payload or {},
+        }
+        try:
+            result = AutomationService._dispatch_action(db, schedule)
+            summary["result"] = result
+            if result.get("status") == "failed":
+                status = "failed"
+                error_message = str(result.get("error") or "action failed")
+        except Exception as exc:  # noqa: BLE001 — record failure on the run row
+            status = "failed"
+            error_message = str(exc)
+            summary["result"] = {"status": "failed", "error": error_message}
+
+        finished = datetime.now(timezone.utc)
         run = AutomationRun(
             schedule_id=schedule.id,
             organization_id=schedule.organization_id,
-            status="completed",
-            summary={
-                "action_type": schedule.action_type,
-                "action_payload": schedule.action_payload or {},
-            },
-            started_at=current,
-            finished_at=current,
+            status=status,
+            summary=summary,
+            error_message=error_message,
+            started_at=started,
+            finished_at=finished,
         )
         db.add(run)
-        schedule.last_run_at = current
-        schedule.next_run_at = current + _parse_simple_interval(schedule.cron_expression)
+        schedule.last_run_at = finished
+        if advance_next:
+            schedule.next_run_at = finished + _parse_simple_interval(schedule.cron_expression)
         db.commit()
+        db.refresh(run)
+        return AutomationService._to_run(run)
+
+    @staticmethod
+    def _dispatch_action(db: Session, schedule: AutomationSchedule) -> Dict[str, Any]:
+        action = (schedule.action_type or "record_run").strip()
+        payload = schedule.action_payload or {}
+
+        if action == "record_run":
+            return {"status": "completed", "note": "recorded"}
+
+        if action == "agent_turn":
+            return AutomationService._run_agent_turn(db, schedule, payload)
+
+        if action == "workflow_run":
+            return AutomationService._run_workflow(db, schedule, payload)
+
+        if action == "webhook_ping":
+            url = str(payload.get("url") or "").strip()
+            if not url:
+                raise BadRequestError("webhook_ping requires action_payload.url")
+            # Hosted: record intent only (no outbound HTTP from cron without SSRF policy).
+            return {
+                "status": "completed",
+                "note": "webhook_ping recorded (outbound delivery deferred to channels/settings)",
+                "url": url[:500],
+            }
+
+        return {
+            "status": "completed",
+            "note": f"unknown action_type '{action}' recorded without side effects",
+        }
+
+    @staticmethod
+    def _run_agent_turn(
+        db: Session, schedule: AutomationSchedule, payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        from app.intelligence_runtime.turn_engine import TurnEngine
+        from app.v1.agents.model import Agent
+
+        agent_raw = payload.get("agent_id") or payload.get("agentId")
+        if not agent_raw:
+            raise BadRequestError("agent_turn requires action_payload.agent_id")
+        try:
+            agent_id = UUID(str(agent_raw))
+        except (TypeError, ValueError) as exc:
+            raise BadRequestError("action_payload.agent_id must be a UUID") from exc
+
+        agent = (
+            db.query(Agent)
+            .filter(Agent.id == agent_id, Agent.organization_id == schedule.organization_id)
+            .first()
+        )
+        if not agent:
+            raise NotFoundError("Agent not found for schedule action")
+
+        prompt = str(
+            payload.get("prompt")
+            or payload.get("message")
+            or f"Scheduled automation run: {schedule.name}"
+        ).strip()
+        if not prompt:
+            raise BadRequestError("agent_turn prompt cannot be empty")
+
+        user_id = schedule.created_by
+        if not user_id:
+            raise BadRequestError("Schedule has no created_by user to own the agent turn")
+
+        turn = TurnEngine.run(
+            db,
+            organization_id=schedule.organization_id,
+            user_id=user_id,
+            user_text=prompt,
+            agent_id=agent_id,
+            knowledge_base_id=agent.knowledge_base_id,
+            stream=False,
+        )
+        assistant = getattr(turn, "assistant_text", None) or ""
+        return {
+            "status": "completed",
+            "agent_id": str(agent_id),
+            "assistant_preview": assistant[:800],
+            "approval_required": bool(getattr(turn, "approval_required", False)),
+            "steps": int(getattr(turn, "steps", 0) or 0),
+            "provider": getattr(turn, "provider", None),
+        }
+
+    @staticmethod
+    def _run_workflow(
+        db: Session, schedule: AutomationSchedule, payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        from app.v1.workflows.services import WorkflowService
+
+        workflow_raw = payload.get("workflow_id") or payload.get("workflowId")
+        if not workflow_raw:
+            raise BadRequestError("workflow_run requires action_payload.workflow_id")
+        try:
+            workflow_id = UUID(str(workflow_raw))
+        except (TypeError, ValueError) as exc:
+            raise BadRequestError("action_payload.workflow_id must be a UUID") from exc
+
+        run = WorkflowService.run(db, schedule.organization_id, workflow_id)
+        return {
+            "status": run.status,
+            "workflow_id": str(workflow_id),
+            "run_id": run.id,
+            "result": run.result,
+        }
+
+    @staticmethod
+    def _validate_action(action_type: str, payload: Dict[str, Any]) -> None:
+        action = (action_type or "").strip()
+        if not action:
+            raise BadRequestError("action_type is required")
+        if action == "agent_turn" and not (payload.get("agent_id") or payload.get("agentId")):
+            raise BadRequestError("agent_turn requires action_payload.agent_id")
+        if action == "workflow_run" and not (
+            payload.get("workflow_id") or payload.get("workflowId")
+        ):
+            raise BadRequestError("workflow_run requires action_payload.workflow_id")
+        if action == "webhook_ping" and not str(payload.get("url") or "").strip():
+            raise BadRequestError("webhook_ping requires action_payload.url")
 
     @staticmethod
     def _get_or_404(db: Session, organization_id: UUID, schedule_id: UUID) -> AutomationSchedule:

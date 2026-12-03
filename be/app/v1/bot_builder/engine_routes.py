@@ -23,8 +23,10 @@ from app.v1.bot_builder.bot_services import (
 )
 from app.v1.bot_builder.engine_schema import (
     ConnectorCreate,
+    ConnectorQueryRequest,
     ConnectorUpdate,
     DraftSave,
+    LiveSnapshotRequest,
     MappingSetCreate,
     MappingSetUpdate,
     NoteBody,
@@ -39,6 +41,7 @@ from app.v1.bot_builder.engine_schema import (
     TemplateCreate,
     TemplateUpdate,
     ToolCreate,
+    ToolExecuteRequest,
     ToolUpdate,
 )
 from app.v1.bot_builder.sql_services import CatalogService, ConnectorService, MappingService
@@ -175,6 +178,32 @@ async def delete_connector(connector_id: UUID, current_user: UserTokenInfo = Dep
     return success_response(data=None, message=SuccessMessages.DELETED)
 
 
+@engine_router.post("/sql/connectors/{connector_id}/test")
+def test_connector(connector_id: UUID, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
+    org = _write(current_user)
+    data = ConnectorService.test_connection(db, org, current_user.id, connector_id)
+    return success_response(data=_dump(data), message=SuccessMessages.OPERATION_COMPLETED)
+
+
+@engine_router.post("/sql/connectors/{connector_id}/introspect")
+def introspect_connector(connector_id: UUID, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
+    org = _write(current_user)
+    objects = ConnectorService.introspect(db, org, current_user.id, connector_id)
+    return success_response(data={"objects": objects, "objectCount": len(objects)}, message=SuccessMessages.OPERATION_COMPLETED)
+
+
+@engine_router.post("/sql/connectors/{connector_id}/query")
+def query_connector(
+    connector_id: UUID,
+    payload: ConnectorQueryRequest,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    org = _write(current_user)
+    data = ConnectorService.execute_query(db, org, current_user.id, connector_id, payload)
+    return success_response(data=_dump(data), message=SuccessMessages.OPERATION_COMPLETED)
+
+
 #********************************************************************************
 # SQL mapping sets
 #********************************************************************************
@@ -246,6 +275,13 @@ async def list_snapshots(
 async def create_snapshot(payload: SnapshotCreate, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
     org = _write(current_user)
     return success_response(data=_dump(CatalogService.create_snapshot(db, org, current_user.id, payload)), message=SuccessMessages.CREATED)
+
+
+@engine_router.post("/catalog/snapshots/live")
+def create_live_snapshot(payload: LiveSnapshotRequest, current_user: UserTokenInfo = Depends(get_current_user), db: Session = Depends(get_db)):
+    org = _write(current_user)
+    data = CatalogService.create_live_snapshot(db, org, current_user.id, payload.connector_id)
+    return success_response(data=_dump(data), message=SuccessMessages.CREATED)
 
 
 @engine_router.get("/catalog/proposals")
@@ -341,6 +377,18 @@ async def delete_tool(tool_id: UUID, current_user: UserTokenInfo = Depends(get_c
     org = _write(current_user)
     ToolService.delete(db, org, current_user.id, tool_id)
     return success_response(data=None, message=SuccessMessages.DELETED)
+
+
+@engine_router.post("/tools/{tool_id}/execute")
+def execute_tool(
+    tool_id: UUID,
+    payload: ToolExecuteRequest,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    org = _write(current_user)
+    data = ToolService.execute(db, org, current_user.id, tool_id, payload)
+    return success_response(data=_dump(data), message=SuccessMessages.OPERATION_COMPLETED)
 
 
 #********************************************************************************

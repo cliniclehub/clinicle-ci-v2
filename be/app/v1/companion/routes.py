@@ -9,7 +9,7 @@ from app.common.auth_helper import UserTokenInfo, assert_permission, get_current
 from app.common.business_exceptions import NotFoundError
 from app.common.database_pool import get_db
 from app.v1.auth.permissions import ORG_INTELLIGENCE_READ, ORG_INTELLIGENCE_WRITE
-from app.v1.companion.schema import DeviceUpdate, PairingCreate, PairRequest
+from app.v1.companion.schema import CommandAckRequest, CommandCreate, DeviceUpdate, PairingCreate, PairRequest
 from app.v1.companion.services import CompanionService, check_pair_rate_limit
 
 router = APIRouter(prefix="/companion", tags=["Companion"])
@@ -66,6 +66,30 @@ async def delete_device(device_id: UUID, current_user: UserTokenInfo = Depends(g
     return success_response(data=None, message=SuccessMessages.DELETED)
 
 
+@router.post("/devices/{device_id}/commands")
+async def enqueue_command(
+    device_id: UUID,
+    payload: CommandCreate,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_WRITE)
+    data = CompanionService.enqueue_command(db, _org(current_user), current_user.id, device_id, payload)
+    return success_response(data=data.model_dump(by_alias=True, mode="json"), message=SuccessMessages.CREATED)
+
+
+@router.get("/devices/{device_id}/commands")
+async def list_commands(
+    device_id: UUID,
+    status: Optional[str] = None,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_INTELLIGENCE_READ)
+    rows = CompanionService.list_commands(db, _org(current_user), device_id, status=status)
+    return success_response(data=[r.model_dump(by_alias=True, mode="json") for r in rows], message=SuccessMessages.LISTED)
+
+
 #********************************************************************************
 # Device routes (one-time code / device bearer token; no user JWT)
 #********************************************************************************
@@ -82,3 +106,21 @@ async def heartbeat(authorization: Optional[str] = Header(default=None), db: Ses
     device = CompanionService.authenticate_device(db, authorization)
     data = CompanionService.heartbeat(db, device)
     return success_response(data=data.model_dump(by_alias=True, mode="json"), message=SuccessMessages.OPERATION_COMPLETED)
+
+
+@router.get("/commands")
+async def poll_commands(authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
+    device = CompanionService.authenticate_device(db, authorization)
+    rows = CompanionService.poll_commands(db, device)
+    return success_response(data=[r.model_dump(by_alias=True, mode="json") for r in rows], message=SuccessMessages.LISTED)
+
+
+@router.post("/commands/ack")
+async def ack_commands(
+    payload: CommandAckRequest,
+    authorization: Optional[str] = Header(default=None),
+    db: Session = Depends(get_db),
+):
+    device = CompanionService.authenticate_device(db, authorization)
+    count = CompanionService.ack_commands(db, device, payload.command_ids)
+    return success_response(data={"acked": count}, message=SuccessMessages.OPERATION_COMPLETED)

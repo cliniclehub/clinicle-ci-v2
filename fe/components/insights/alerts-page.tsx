@@ -25,6 +25,8 @@ import { Textarea } from "@/components/ui/textarea"
 import {
   createAlert,
   deleteAlert,
+  evaluateAlerts,
+  listAlertFirings,
   listAlerts,
   updateAlert,
 } from "@/lib/actions/insights/insights-actions"
@@ -32,7 +34,7 @@ import { useRoles } from "@/lib/contexts/role-context"
 import { ORG_INSIGHTS_WRITE, hasPermission } from "@/lib/types/permission-schema"
 import { handleApiErrorResponse } from "@/lib/utils/api-error-handler"
 import { createClientLogger } from "@/lib/utils/logger-client"
-import { Loader2, Pencil, Plus, Trash2 } from "lucide-react"
+import { Loader2, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -60,6 +62,18 @@ type AlertRow = {
   thresholdValue: number
   comparison: string
   isEnabled: boolean
+  lastFiredAt?: string | null
+  lastMetricValue?: number | null
+  fireCount?: number
+}
+
+type FiringRow = {
+  id: number
+  metricKey: string
+  metricValue: number
+  thresholdValue: number
+  comparison: string
+  createdAt: string
 }
 
 function comparisonSymbol(value: string): string {
@@ -82,6 +96,38 @@ export function AlertsPage() {
   const [thresholdText, setThresholdText] = useState("100")
   const [comparison, setComparison] = useState("gte")
   const [enabled, setEnabled] = useState(true)
+  const [evaluating, setEvaluating] = useState(false)
+  const [firings, setFirings] = useState<FiringRow[]>([])
+  const [firingsLoading, setFiringsLoading] = useState(false)
+
+  async function onEvaluate() {
+    setEvaluating(true)
+    try {
+      const response = await evaluateAlerts<{ checked: number; fired: number }>()
+      if (handleApiErrorResponse(response, "Failed to evaluate alerts")) return
+      toast.success(
+        `Checked ${response.data?.checked ?? 0}; fired ${response.data?.fired ?? 0}`
+      )
+      await refresh()
+      await loadFirings()
+    } catch (error) {
+      logger.forMethod("onEvaluate").error("failed", error as Error)
+      toast.error("Failed to evaluate alerts")
+    } finally {
+      setEvaluating(false)
+    }
+  }
+
+  async function loadFirings() {
+    setFiringsLoading(true)
+    try {
+      const response = await listAlertFirings<FiringRow>()
+      if (handleApiErrorResponse(response, "Failed to load firings")) return
+      if (response.status === "success") setFirings(response.data || [])
+    } finally {
+      setFiringsLoading(false)
+    }
+  }
 
   function openCreate() {
     setEditingId(null)
@@ -172,13 +218,48 @@ export function AlertsPage() {
             Alert rules over intelligence usage metrics.
           </p>
         </div>
-        {canWrite ? (
-          <Button onClick={openCreate}>
-            <Plus className="mr-2 h-4 w-4" />
-            New alert
+        <div className="flex items-center gap-2">
+          {canWrite ? (
+            <Button variant="outline" onClick={() => void onEvaluate()} disabled={evaluating}>
+              {evaluating ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <RefreshCw className="mr-2 h-4 w-4" />
+              )}
+              Evaluate now
+            </Button>
+          ) : null}
+          <Button variant="outline" onClick={() => void loadFirings()} disabled={firingsLoading}>
+            {firingsLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            Firings
           </Button>
-        ) : null}
+          {canWrite ? (
+            <Button onClick={openCreate}>
+              <Plus className="mr-2 h-4 w-4" />
+              New alert
+            </Button>
+          ) : null}
+        </div>
       </div>
+
+      {firings.length ? (
+        <div className="rounded-md border p-4">
+          <div className="text-sm font-medium mb-2">Recent firings</div>
+          <ul className="divide-y text-sm">
+            {firings.slice(0, 10).map((firing) => (
+              <li key={firing.id} className="flex justify-between gap-4 py-2">
+                <span>
+                  {firing.metricKey} {firing.metricValue} {firing.comparison}{" "}
+                  {firing.thresholdValue}
+                </span>
+                <span className="text-muted-foreground">
+                  {new Date(firing.createdAt).toLocaleString()}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {loading ? (
         <div className="flex items-center gap-2 text-muted-foreground">

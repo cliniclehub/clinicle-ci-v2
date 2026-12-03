@@ -25,3 +25,31 @@ export async function updateItem<T = any>(id: string, data: Record<string, unkno
 export async function deleteItem(id: string): Promise<ApiResponse<null>> {
   return apiCaller.delete<null>(`${BASE_URL}/${id}`, WRITE_AUTH)
 }
+
+export async function saveMeetingNotes<T = any>(
+  id: string,
+  data: Record<string, unknown>
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/${id}/notes`, data, WRITE_AUTH)
+}
+
+export async function joinMeeting<T = any>(
+  id: string,
+  data: Record<string, unknown> = { mode: "stub" }
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/${id}/join`, data, WRITE_AUTH)
+}
+
+export async function transcribeMeeting<T = any>(
+  id: string,
+  data: Record<string, unknown> = {}
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/${id}/transcribe`, data, WRITE_AUTH)
+}
+
+export async function addMeetingCard<T = any>(
+  id: string,
+  data: Record<string, unknown>
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/${id}/cards`, data, WRITE_AUTH)
+}

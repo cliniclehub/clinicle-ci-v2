@@ -11,10 +11,12 @@ from app.common.business_exceptions import NotFoundError
 from app.common.database_pool import get_db
 from app.v1.auth.permissions import ORG_KNOWLEDGE_BASE_READ, ORG_KNOWLEDGE_BASE_WRITE
 from app.v1.knowledge_base.schema import (
+    DataRoomSyncRequest,
     KnowledgeAskRequest,
     KnowledgeBaseCreate,
     KnowledgeBaseUpdate,
     KnowledgeDocumentCreate,
+    KnowledgeDocumentUpdate,
 )
 from app.v1.knowledge_base.services import KnowledgeBaseService
 
@@ -160,6 +162,41 @@ async def get_document(
     )
 
 
+@router.patch("/{knowledge_base_id}/documents/{document_id}")
+async def update_document(
+    knowledge_base_id: UUID,
+    document_id: UUID,
+    payload: KnowledgeDocumentUpdate,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_KNOWLEDGE_BASE_WRITE)
+    org_id = _require_org_id(current_user)
+    data = KnowledgeBaseService.update_document(
+        db, org_id, current_user.id, knowledge_base_id, document_id, payload
+    )
+    return success_response(
+        data=data.model_dump(by_alias=True),
+        message=SuccessMessages.UPDATED,
+    )
+
+
+@router.post("/{knowledge_base_id}/documents/{document_id}/reindex")
+async def reindex_document(
+    knowledge_base_id: UUID,
+    document_id: UUID,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_KNOWLEDGE_BASE_WRITE)
+    org_id = _require_org_id(current_user)
+    data = KnowledgeBaseService.reindex_document(db, org_id, knowledge_base_id, document_id)
+    return success_response(
+        data=data.model_dump(by_alias=True),
+        message=SuccessMessages.OPERATION_COMPLETED,
+    )
+
+
 @router.delete("/{knowledge_base_id}/documents/{document_id}")
 async def delete_document(
     knowledge_base_id: UUID,
@@ -200,17 +237,36 @@ async def ask_knowledge_base(
 @router.get("/{knowledge_base_id}/search")
 async def search_knowledge_base(
     knowledge_base_id: UUID,
-    q: str = Query(..., min_length=1, description="Lexical search query"),
+    q: str = Query(..., min_length=1, description="Search query"),
     limit: Optional[int] = Query(20, ge=1, le=20),
+    mode: Optional[str] = Query("lexical", description="lexical | hybrid | semantic"),
     current_user: UserTokenInfo = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     assert_permission(current_user, ORG_KNOWLEDGE_BASE_READ)
     org_id = _require_org_id(current_user)
     data = KnowledgeBaseService.search(
-        db, org_id, knowledge_base_id, q, limit=limit or 20
+        db, org_id, knowledge_base_id, q, limit=limit or 20, mode=mode or "lexical"
     )
     return success_response(
         data=data.model_dump(by_alias=True),
         message=SuccessMessages.LISTED,
+    )
+
+
+@router.post("/{knowledge_base_id}/data-room/sync")
+async def sync_data_room(
+    knowledge_base_id: UUID,
+    payload: DataRoomSyncRequest,
+    current_user: UserTokenInfo = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    assert_permission(current_user, ORG_KNOWLEDGE_BASE_WRITE)
+    org_id = _require_org_id(current_user)
+    data = KnowledgeBaseService.sync_data_room(
+        db, org_id, current_user.id, knowledge_base_id, payload
+    )
+    return success_response(
+        data=data.model_dump(by_alias=True, mode="json"),
+        message=SuccessMessages.OPERATION_COMPLETED,
     )

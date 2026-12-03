@@ -2,15 +2,16 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Type, TypeVar
+from typing import Any, Dict, Optional, Type, TypeVar
 from uuid import UUID
 
+import httpx
 from pydantic import ValidationError as PydanticValidationError
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.common.app_logger import get_logger
-from app.common.business_exceptions import ValidationError
+from app.common.business_exceptions import BadRequestError, ValidationError
 from app.v1.intelligence_insights.model import IntelligenceUsageEvent
 from app.v1.intelligence_settings.model import IntelligenceSettings
 from app.v1.intelligence_settings.schema import (
@@ -244,3 +245,72 @@ class IntelligenceSettingsService:
             alert_threshold_pct=hooks.alert_threshold_pct,
             track_usage=hooks.track_usage,
         )
+
+    @staticmethod
+    def deliver_usage_webhook(
+        db: Session,
+        organization_id: UUID,
+        *,
+        dry_run: bool = False,
+        client: Optional[httpx.Client] = None,
+    ) -> Dict[str, Any]:
+        """POST the current usage summary to the configured usage webhook URL (vault secret optional)."""
+        row = IntelligenceSettingsService._get_row(db, organization_id)
+        hooks = normalize_section(UsageHooks, getattr(row, "usage_hooks", None) if row else None)
+        if not hooks.webhook_url:
+            raise BadRequestError("No usage webhook URL is configured in Intelligence Settings")
+        if not hooks.track_usage:
+            raise BadRequestError("Usage tracking is disabled; enable it before delivering the webhook")
+
+        # Lazy import: providers → settings_resolution → this module.
+        from app.intelligence_runtime.providers import resolve_secret
+
+        summary = IntelligenceSettingsService.usage_summary(db, organization_id)
+        vault = normalize_section(VaultConfig, getattr(row, "vault", None) if row else None)
+        secret = resolve_secret(
+            {"secrets": [s.model_dump(mode="json") for s in vault.secrets]},
+            hooks.webhook_secret_ref,
+        ) if hooks.webhook_secret_ref else None
+        if hooks.webhook_secret_ref and not secret:
+            raise BadRequestError(
+                f"Usage webhook secret '{hooks.webhook_secret_ref}' could not be resolved from the vault"
+            )
+
+        body = {
+            "organizationId": str(organization_id),
+            "deliveredAt": datetime.now(timezone.utc).isoformat(),
+            "usage": summary.model_dump(by_alias=True, mode="json"),
+            "monthlyBudgetUsd": hooks.monthly_budget_usd,
+            "alertThresholdPct": hooks.alert_threshold_pct,
+        }
+        if dry_run:
+            return {"status": "dry_run", "url": hooks.webhook_url, "body": body}
+
+        headers = {"Content-Type": "application/json", "User-Agent": "Clinicle-Intelligence-Usage/1.0"}
+        if secret:
+            headers["X-Webhook-Secret"] = secret
+
+        owns = client is None
+        http = client or httpx.Client(timeout=20.0)
+        try:
+            response = http.post(hooks.webhook_url, headers=headers, json=body)
+            status = "sent" if response.status_code < 400 else "failed"
+            class_logger.get_method_logger("deliver_usage_webhook").info(
+                "Usage webhook delivery",
+                extra={"organization_id": str(organization_id), "status": status, "http": response.status_code},
+            )
+            return {
+                "status": status,
+                "httpStatus": response.status_code,
+                "url": hooks.webhook_url,
+                "totalEvents": summary.total_events,
+            }
+        except httpx.HTTPError as exc:
+            class_logger.get_method_logger("deliver_usage_webhook").warning(
+                "Usage webhook delivery failed",
+                extra={"error": type(exc).__name__},
+            )
+            return {"status": "failed", "error": type(exc).__name__, "url": hooks.webhook_url}
+        finally:
+            if owns:
+                http.close()

@@ -81,6 +81,18 @@ export async function deleteSqlConnector(id: string): Promise<ApiResponse<null>>
   return apiCaller.delete<null>(`${BASE_URL}/sql/connectors/${id}`, WRITE_AUTH)
 }
 
+export async function testSqlConnector<T = any>(id: string): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/sql/connectors/${id}/test`, {}, WRITE_AUTH)
+}
+
+export async function introspectSqlConnector<T = any>(id: string): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/sql/connectors/${id}/introspect`, {}, WRITE_AUTH)
+}
+
+export async function querySqlConnector<T = any>(id: string, data: Record<string, unknown>): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/sql/connectors/${id}/query`, data, WRITE_AUTH)
+}
+
 export async function listMappingSets<T = any>(params?: { connectorId?: string; status?: string; includeHistory?: boolean }): Promise<ApiResponse<T[]>> {
   return apiCaller.get<T[]>(withQuery(`${BASE_URL}/sql/mapping-sets`, params), READ_AUTH)
 }
@@ -113,6 +125,10 @@ export async function listCatalogSnapshots<T = any>(connectorId?: string): Promi
 
 export async function createCatalogSnapshot<T = any>(data: Record<string, unknown>): Promise<ApiResponse<T>> {
   return apiCaller.post<T>(`${BASE_URL}/catalog/snapshots`, data, WRITE_AUTH)
+}
+
+export async function createLiveCatalogSnapshot<T = any>(connectorId: string): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/catalog/snapshots/live`, { connectorId }, WRITE_AUTH)
 }
 
 export async function listCatalogProposals<T = any>(params?: { status?: string; snapshotId?: string; connectorId?: string }): Promise<ApiResponse<T[]>> {
@@ -165,6 +181,13 @@ export async function updateBuilderTool<T = any>(id: string, data: Record<string
 
 export async function deleteBuilderTool(id: string): Promise<ApiResponse<null>> {
   return apiCaller.delete<null>(`${BASE_URL}/tools/${id}`, WRITE_AUTH)
+}
+
+export async function executeBuilderTool<T = any>(
+  id: string,
+  data: Record<string, unknown>
+): Promise<ApiResponse<T>> {
+  return apiCaller.post<T>(`${BASE_URL}/tools/${id}/execute`, data, WRITE_AUTH)
 }
 //#endregion
 

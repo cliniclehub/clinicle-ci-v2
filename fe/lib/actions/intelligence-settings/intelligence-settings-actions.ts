@@ -33,3 +33,10 @@ export async function exportIntelligenceSettings<T = any>(): Promise<ApiResponse
 export async function importIntelligenceSettings<T = any>(data: Record<string, unknown>): Promise<ApiResponse<T>> {
   return apiCaller.post<T>(`${BASE_URL}/import`, data, WRITE_AUTH)
 }
+
+export async function deliverUsageWebhook<T = any>(dryRun = false): Promise<ApiResponse<T>> {
+  const path = dryRun
+    ? `${BASE_URL}/usage-hooks/deliver?dryRun=true`
+    : `${BASE_URL}/usage-hooks/deliver`
+  return apiCaller.post<T>(path, {}, WRITE_AUTH)
+}

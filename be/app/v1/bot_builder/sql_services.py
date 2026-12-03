@@ -20,9 +20,13 @@ from app.common.business_exceptions import (
     NotFoundError,
 )
 from app.v1.bot_builder.audit_service import BuilderAuditService, BuilderRunService
+from app.intelligence_runtime.providers import _settings_sections, resolve_secret
 from app.v1.bot_builder.engine_schema import (
     ConnectorCreate,
+    ConnectorQueryRequest,
+    ConnectorQueryResponse,
     ConnectorResponse,
+    ConnectorTestResponse,
     ConnectorUpdate,
     MappingApprovalResponse,
     MappingSetCreate,
@@ -32,6 +36,12 @@ from app.v1.bot_builder.engine_schema import (
     ProposalResponse,
     SnapshotCreate,
     SnapshotResponse,
+)
+from app.v1.bot_builder.mssql_driver import (
+    SqlTarget,
+    assert_read_only_sql,
+    discovered_to_catalog_objects,
+    get_driver,
 )
 from app.v1.bot_builder.model import (
     BotBuilderCatalogProposal,
@@ -199,6 +209,139 @@ class ConnectorService:
         BuilderAuditService.record(db, organization_id, actor_id, "sql.connector.delete", "sql_connector", row.id)
         db.delete(row)
         db.commit()
+
+    @staticmethod
+    def resolve_target(db: Session, organization_id: UUID, connector: BotBuilderSqlConnector) -> SqlTarget:
+        """Build a SqlTarget from the connector + vault credential_ref (tenant-scoped)."""
+        if connector.status == "disabled":
+            raise BadRequestError("This SQL connection is turned off")
+        if not connector.credential_ref:
+            raise BadRequestError("This SQL connection has no credential reference in the vault")
+        sections = _settings_sections(db, organization_id)
+        password = resolve_secret(sections.get("vault") or {}, connector.credential_ref)
+        if not password:
+            raise BadRequestError(
+                f"Vault secret '{connector.credential_ref}' could not be resolved. "
+                "Add an env-sourced secret in Intelligence Settings → Vault."
+            )
+        return SqlTarget(
+            host=connector.host,
+            port=int(connector.port or 1433),
+            database=connector.database_name,
+            username=connector.username,
+            password=password,
+            encrypt=bool(connector.encrypt),
+            trust_server_certificate=bool(connector.trust_server_certificate),
+            max_rows=int(connector.max_rows or 500),
+            timeout_ms=int(connector.timeout_ms or 30_000),
+        )
+
+    @staticmethod
+    def approved_object_names(db: Session, organization_id: UUID, connector_id: UUID) -> List[str]:
+        names: List[str] = []
+        rows = (
+            db.query(BotBuilderSqlMappingSet)
+            .filter(
+                BotBuilderSqlMappingSet.organization_id == organization_id,
+                BotBuilderSqlMappingSet.connector_id == connector_id,
+                BotBuilderSqlMappingSet.status == "approved",
+            )
+            .all()
+        )
+        for row in rows:
+            names.extend(mapping_object_names(row.definition or {}))
+        # Unique, stable order
+        return sorted({n for n in names if n})
+
+    @staticmethod
+    def test_connection(
+        db: Session, organization_id: UUID, actor_id: UUID, connector_id: UUID
+    ) -> ConnectorTestResponse:
+        started = time.monotonic()
+        connector = ConnectorService.get_row(db, organization_id, connector_id)
+        target = ConnectorService.resolve_target(db, organization_id, connector)
+        driver = get_driver()
+        approved = ConnectorService.approved_object_names(db, organization_id, connector.id)
+        try:
+            version = driver.test(target, target.timeout_ms).get("serverVersion")
+            checks = [
+                {"id": c.id, "status": c.status, "detail": c.detail}
+                for c in driver.validate(target, target.timeout_ms, approved)
+            ]
+            ok = all(c["status"] in ("pass", "warn", "skip") for c in checks) and not any(
+                c["status"] == "fail" for c in checks
+            )
+            BuilderAuditService.record(
+                db, organization_id, actor_id, "sql.connector.test", "sql_connector", connector.id,
+                detail={"ok": ok, "serverVersion": version},
+            )
+            BuilderRunService.record(
+                db, organization_id, actor_id, "sql_connector_test", "sql_connector", connector.id,
+                summary={"ok": ok, "serverVersion": version},
+                duration_ms=int((time.monotonic() - started) * 1000),
+            )
+            db.commit()
+            return ConnectorTestResponse(server_version=version, checks=checks, ok=ok)
+        except Exception as exc:  # noqa: BLE001
+            BuilderAuditService.record(
+                db, organization_id, actor_id, "sql.connector.test", "sql_connector", connector.id,
+                outcome="error", detail={"error": str(exc)[:300]}, commit=True,
+            )
+            if isinstance(exc, BadRequestError):
+                raise
+            raise BadRequestError(f"SQL connection test failed: {exc}") from exc
+
+    @staticmethod
+    def introspect(db: Session, organization_id: UUID, actor_id: UUID, connector_id: UUID) -> List[Dict[str, Any]]:
+        started = time.monotonic()
+        connector = ConnectorService.get_row(db, organization_id, connector_id)
+        target = ConnectorService.resolve_target(db, organization_id, connector)
+        objects = get_driver().discover(target, target.timeout_ms)
+        catalog = discovered_to_catalog_objects(objects)
+        BuilderAuditService.record(
+            db, organization_id, actor_id, "sql.connector.introspect", "sql_connector", connector.id,
+            detail={"objects": len(catalog)},
+        )
+        BuilderRunService.record(
+            db, organization_id, actor_id, "sql_introspect", "sql_connector", connector.id,
+            summary={"objects": len(catalog)},
+            duration_ms=int((time.monotonic() - started) * 1000),
+        )
+        db.commit()
+        return catalog
+
+    @staticmethod
+    def execute_query(
+        db: Session,
+        organization_id: UUID,
+        actor_id: UUID,
+        connector_id: UUID,
+        payload: ConnectorQueryRequest,
+    ) -> ConnectorQueryResponse:
+        started = time.monotonic()
+        connector = ConnectorService.get_row(db, organization_id, connector_id)
+        target = ConnectorService.resolve_target(db, organization_id, connector)
+        sql = assert_read_only_sql(payload.sql)
+        max_rows = payload.max_rows or target.max_rows
+        result = get_driver().query(
+            target, sql, payload.parameters or {}, max_rows=max_rows, timeout_ms=target.timeout_ms
+        )
+        BuilderAuditService.record(
+            db, organization_id, actor_id, "sql.connector.query", "sql_connector", connector.id,
+            detail={"rows": len(result.rows), "truncated": result.truncated},
+        )
+        BuilderRunService.record(
+            db, organization_id, actor_id, "sql_query", "sql_connector", connector.id,
+            summary={"rows": len(result.rows), "truncated": result.truncated},
+            duration_ms=int((time.monotonic() - started) * 1000),
+        )
+        db.commit()
+        return ConnectorQueryResponse(
+            columns=result.columns,
+            rows=result.rows,
+            truncated=result.truncated,
+            row_count=len(result.rows),
+        )
 
 
 class BotBuilderMappingGuard:
@@ -499,6 +642,23 @@ class CatalogService:
     @staticmethod
     def _proposal(row: BotBuilderCatalogProposal) -> ProposalResponse:
         return ProposalResponse.model_validate(row)
+
+    @staticmethod
+    def create_live_snapshot(db: Session, organization_id: UUID, actor_id: UUID, connector_id: UUID) -> SnapshotResponse:
+        """Introspect SQL Server over the live driver and store a catalog snapshot."""
+        from app.v1.bot_builder.engine_schema import CatalogObject
+
+        objects = ConnectorService.introspect(db, organization_id, actor_id, connector_id)
+        usable = [o for o in objects if o.get("columns")]
+        if not usable:
+            raise BadRequestError("Live introspection returned no tables or views for this login")
+        if len(usable) > 300:
+            usable = usable[:300]
+        payload = SnapshotCreate(
+            connector_id=connector_id,
+            objects=[CatalogObject.model_validate(o) for o in usable],
+        )
+        return CatalogService.create_snapshot(db, organization_id, actor_id, payload)
 
     @staticmethod
     def create_snapshot(db: Session, organization_id: UUID, actor_id: UUID, payload: SnapshotCreate) -> SnapshotResponse:
