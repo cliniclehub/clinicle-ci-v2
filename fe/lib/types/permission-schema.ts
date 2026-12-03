@@ -13,6 +13,22 @@ export const ORG_CONFIGURATIONS_MANAGE = "org.configurations.manage"
 export const ORG_MEDIA_MANAGE = "org.media.manage"
 export const ORG_EMAIL_MANAGE = "org.email.manage"
 export const ORG_NOTIFICATIONS_MANAGE = "org.notifications.manage"
+export const ORG_KNOWLEDGE_BASE_READ = "org.knowledge_base.read"
+export const ORG_KNOWLEDGE_BASE_WRITE = "org.knowledge_base.write"
+export const ORG_DATA_PROTECTION_READ = "org.data_protection.read"
+export const ORG_DATA_PROTECTION_WRITE = "org.data_protection.write"
+export const ORG_AGENTS_READ = "org.agents.read"
+export const ORG_AGENTS_WRITE = "org.agents.write"
+export const ORG_AUTOMATION_READ = "org.automation.read"
+export const ORG_AUTOMATION_WRITE = "org.automation.write"
+export const ORG_INSIGHTS_READ = "org.insights.read"
+export const ORG_INSIGHTS_WRITE = "org.insights.write"
+export const ORG_CONVERSATIONS_READ = "org.conversations.read"
+export const ORG_CONVERSATIONS_WRITE = "org.conversations.write"
+export const ORG_WORKFLOWS_READ = "org.workflows.read"
+export const ORG_WORKFLOWS_WRITE = "org.workflows.write"
+export const ORG_INTELLIGENCE_READ = "org.intelligence.read"
+export const ORG_INTELLIGENCE_WRITE = "org.intelligence.write"
 
 export const ORG_PERMISSION_CATALOG = [
   {
@@ -42,6 +58,70 @@ export const ORG_PERMISSION_CATALOG = [
   {
     key: ORG_NOTIFICATIONS_MANAGE,
     label: "Manage notifications",
+  },
+  {
+    key: ORG_KNOWLEDGE_BASE_READ,
+    label: "View knowledge bases",
+  },
+  {
+    key: ORG_KNOWLEDGE_BASE_WRITE,
+    label: "Manage knowledge bases",
+  },
+  {
+    key: ORG_DATA_PROTECTION_READ,
+    label: "View data protection",
+  },
+  {
+    key: ORG_DATA_PROTECTION_WRITE,
+    label: "Manage data protection",
+  },
+  {
+    key: ORG_AGENTS_READ,
+    label: "View agents",
+  },
+  {
+    key: ORG_AGENTS_WRITE,
+    label: "Manage agents",
+  },
+  {
+    key: ORG_AUTOMATION_READ,
+    label: "View automation",
+  },
+  {
+    key: ORG_AUTOMATION_WRITE,
+    label: "Manage automation",
+  },
+  {
+    key: ORG_INSIGHTS_READ,
+    label: "View intelligence insights",
+  },
+  {
+    key: ORG_INSIGHTS_WRITE,
+    label: "Manage intelligence insights",
+  },
+  {
+    key: ORG_CONVERSATIONS_READ,
+    label: "View conversations",
+  },
+  {
+    key: ORG_CONVERSATIONS_WRITE,
+    label: "Manage conversations",
+  },
+  {
+    key: ORG_WORKFLOWS_READ,
+    label: "View workflows",
+  },
+  {
+    key: ORG_WORKFLOWS_WRITE,
+    label: "Manage workflows",
+  },
+  {
+    key: ORG_INTELLIGENCE_READ,
+    label: "View intelligence workspace",
+  },
+  {
+    key: ORG_INTELLIGENCE_WRITE,
+    label: "Manage intelligence workspace",
   },
 ] as const
 

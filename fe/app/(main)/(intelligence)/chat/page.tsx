@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { ChatPage } from "@/components/conversations/chat-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Chat" />
+  return <ChatPage />
 }

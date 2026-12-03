@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { ReviewQueuePage } from "@/components/review-queue/review-queue-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Review Queue" />
+  return <ReviewQueuePage />
 }

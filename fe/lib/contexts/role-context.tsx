@@ -9,7 +9,7 @@ import {
   normalizeRole,
 } from "@/lib/utils/role-hierarchy"
 import { createClientLogger } from "@/lib/utils/logger-client"
-import React, { createContext, useContext, useEffect, useState } from "react"
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 
 const roleLogger = createClientLogger("RoleProvider")
 
@@ -40,10 +40,10 @@ export const RoleProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeRole, setActiveRole] = useState<RoleId | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
-  const handleSetActiveRole = (role: RoleId) => {
+  const handleSetActiveRole = useCallback((role: RoleId) => {
     setActiveRole(role)
     localStorage.setItem("activeRole", role)
-  }
+  }, [])
 
   useEffect(() => {
     if (authLoading) {
@@ -82,15 +82,20 @@ export const RoleProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [isAuthenticated, authLoading, user])
 
-  const contextValue: RoleContextType = {
-    roles,
-    activeRole,
-    setActiveRole: handleSetActiveRole,
-    hasManagementRoles: hasManagementRoles(roles) || permissions.some((p) => p.startsWith("org.") || p.startsWith("platform.")),
-    managementRoles: getManagementRoles(roles),
-    permissions,
-    isLoading,
-  }
+  const contextValue = useMemo<RoleContextType>(
+    () => ({
+      roles,
+      activeRole,
+      setActiveRole: handleSetActiveRole,
+      hasManagementRoles:
+        hasManagementRoles(roles) ||
+        permissions.some((p) => p.startsWith("org.") || p.startsWith("platform.")),
+      managementRoles: getManagementRoles(roles),
+      permissions,
+      isLoading,
+    }),
+    [roles, activeRole, handleSetActiveRole, permissions, isLoading]
+  )
 
   return (
     <RoleContext.Provider value={contextValue}>

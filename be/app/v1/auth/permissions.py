@@ -25,6 +25,22 @@ ORG_CONFIGURATIONS_MANAGE = "org.configurations.manage"
 ORG_MEDIA_MANAGE = "org.media.manage"
 ORG_EMAIL_MANAGE = "org.email.manage"
 ORG_NOTIFICATIONS_MANAGE = "org.notifications.manage"
+ORG_KNOWLEDGE_BASE_READ = "org.knowledge_base.read"
+ORG_KNOWLEDGE_BASE_WRITE = "org.knowledge_base.write"
+ORG_DATA_PROTECTION_READ = "org.data_protection.read"
+ORG_DATA_PROTECTION_WRITE = "org.data_protection.write"
+ORG_AGENTS_READ = "org.agents.read"
+ORG_AGENTS_WRITE = "org.agents.write"
+ORG_AUTOMATION_READ = "org.automation.read"
+ORG_AUTOMATION_WRITE = "org.automation.write"
+ORG_INSIGHTS_READ = "org.insights.read"
+ORG_INSIGHTS_WRITE = "org.insights.write"
+ORG_CONVERSATIONS_READ = "org.conversations.read"
+ORG_CONVERSATIONS_WRITE = "org.conversations.write"
+ORG_WORKFLOWS_READ = "org.workflows.read"
+ORG_WORKFLOWS_WRITE = "org.workflows.write"
+ORG_INTELLIGENCE_READ = "org.intelligence.read"
+ORG_INTELLIGENCE_WRITE = "org.intelligence.write"
 
 PermissionDef = Tuple[str, str, str, str]  # key, label, description, scope
 
@@ -99,6 +115,102 @@ PERMISSION_CATALOG: Tuple[PermissionDef, ...] = (
         ORG_NOTIFICATIONS_MANAGE,
         "Manage notifications",
         "Organization notification settings and activity",
+        "org",
+    ),
+    (
+        ORG_KNOWLEDGE_BASE_READ,
+        "View knowledge bases",
+        "List and search organization knowledge bases and documents",
+        "org",
+    ),
+    (
+        ORG_KNOWLEDGE_BASE_WRITE,
+        "Manage knowledge bases",
+        "Create, update, and delete knowledge bases and documents",
+        "org",
+    ),
+    (
+        ORG_DATA_PROTECTION_READ,
+        "View data protection",
+        "View organization data-protection policy and audit events",
+        "org",
+    ),
+    (
+        ORG_DATA_PROTECTION_WRITE,
+        "Manage data protection",
+        "Update organization data-protection policy",
+        "org",
+    ),
+    (
+        ORG_AGENTS_READ,
+        "View agents",
+        "List and view organization intelligence agents",
+        "org",
+    ),
+    (
+        ORG_AGENTS_WRITE,
+        "Manage agents",
+        "Create, update, and delete organization intelligence agents",
+        "org",
+    ),
+    (
+        ORG_AUTOMATION_READ,
+        "View automation",
+        "List and view automation schedules and runs",
+        "org",
+    ),
+    (
+        ORG_AUTOMATION_WRITE,
+        "Manage automation",
+        "Create, update, and delete automation schedules",
+        "org",
+    ),
+    (
+        ORG_INSIGHTS_READ,
+        "View intelligence insights",
+        "View usage analytics, alerts, and traces",
+        "org",
+    ),
+    (
+        ORG_INSIGHTS_WRITE,
+        "Manage intelligence insights",
+        "Manage alert rules and record usage events",
+        "org",
+    ),
+    (
+        ORG_CONVERSATIONS_READ,
+        "View conversations",
+        "List and view intelligence conversations",
+        "org",
+    ),
+    (
+        ORG_CONVERSATIONS_WRITE,
+        "Manage conversations",
+        "Create conversations and post messages",
+        "org",
+    ),
+    (
+        ORG_WORKFLOWS_READ,
+        "View workflows",
+        "List and view intelligence workflows",
+        "org",
+    ),
+    (
+        ORG_WORKFLOWS_WRITE,
+        "Manage workflows",
+        "Create, update, and run intelligence workflows",
+        "org",
+    ),
+    (
+        ORG_INTELLIGENCE_READ,
+        "View intelligence workspace",
+        "View memory, teams, org graph, meetings, tasks, reviews, and system status",
+        "org",
+    ),
+    (
+        ORG_INTELLIGENCE_WRITE,
+        "Manage intelligence workspace",
+        "Manage memory, teams, org graph, meetings, tasks, reviews, and worktrees",
         "org",
     ),
 )

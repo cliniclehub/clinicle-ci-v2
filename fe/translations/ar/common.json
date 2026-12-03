@@ -33,9 +33,15 @@
   "menuAgents": "الوكلاء",
   "menuWorkflows": "سير العمل",
   "menuKnowledgeBase": "قاعدة المعرفة",
+  "menuDataProtection": "حماية البيانات",
   "menuMemory": "الذاكرة",
+  "menuSkills": "المهارات",
   "menuAlerts": "التنبيهات",
   "menuAnalytics": "التحليلات",
   "menuSystem": "النظام",
-  "menuLogs": "السجلات"
+  "menuLogs": "السجلات",
+  "menuBotBuilder": "منشئ البوتات",
+  "menuIntelligenceSettings": "إعدادات الذكاء",
+  "menuComputer": "الحاسوب",
+  "menuCompanion": "التطبيق المرافق"
 }

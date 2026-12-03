@@ -197,12 +197,14 @@ async def test_loop_job_and_scheduled_wrappers(monkeypatch):
     await scheduler.process_notification_dispatch_scheduled()
     await scheduler.process_notification_reconcile_scheduled()
     await scheduler.process_cron_history_cleanup_scheduled()
+    await scheduler.process_automation_schedules_scheduled()
     assert [s[0] for s in seen] == [
         "email-queue",
         "auth-cleanup",
         "notification-dispatch",
         "notification-reconcile",
         "cron-history-cleanup",
+        "automation-schedules",
     ]
 
 
@@ -217,4 +219,5 @@ def test_start_schedulers_creates_tasks(monkeypatch):
 
     monkeypatch.setattr(scheduler.asyncio, "create_task", _create_task)
     scheduler.start_schedulers()
-    assert len(created) == 5
+    # email, auth, notification dispatch/reconcile, cron history, automation schedules
+    assert len(created) == 6

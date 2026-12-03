@@ -9,6 +9,7 @@ AUTH_CLEANUP_INTERVAL_SECONDS = 3600
 NOTIFICATION_DISPATCH_INTERVAL_SECONDS = 300
 NOTIFICATION_RECONCILE_INTERVAL_SECONDS = 86400
 CRON_HISTORY_CLEANUP_INTERVAL_SECONDS = 86400
+AUTOMATION_SCHEDULES_INTERVAL_SECONDS = 60
 
 DISPATCH_TICK_SECONDS = 300
 
@@ -37,6 +38,11 @@ CRON_JOB_DEFINITIONS: dict[str, dict[str, Any]] = {
         "display_name": "Cron history cleanup",
         "description": "Deletes completed cron run history older than the configured retention window.",
         "default_interval_seconds": CRON_HISTORY_CLEANUP_INTERVAL_SECONDS,
+    },
+    "automation-schedules": {
+        "display_name": "Automation schedules",
+        "description": "Runs due organization automation schedules and records run history.",
+        "default_interval_seconds": AUTOMATION_SCHEDULES_INTERVAL_SECONDS,
     },
 }
 
@@ -67,5 +73,8 @@ def job_had_work(job_name: str, summary: dict[str, Any]) -> bool:
 
     if job_name == "cron-history-cleanup":
         return (summary.get("deleted_count") or 0) > 0
+
+    if job_name == "automation-schedules":
+        return (summary.get("processed") or 0) > 0 or (summary.get("errors") or 0) > 0
 
     return True

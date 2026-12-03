@@ -12,6 +12,7 @@ from app.v1.notifications.services import NotificationDispatchService
 from app.v1.organizations.model import Organization
 from app.v1.cron_jobs.constants import (
     AUTH_CLEANUP_INTERVAL_SECONDS,
+    AUTOMATION_SCHEDULES_INTERVAL_SECONDS,
     CRON_HISTORY_CLEANUP_INTERVAL_SECONDS,
     EMAIL_QUEUE_INTERVAL_SECONDS,
     NOTIFICATION_DISPATCH_INTERVAL_SECONDS,
@@ -114,6 +115,19 @@ async def run_cron_history_cleanup_once() -> dict[str, Any]:
         db.close()
 
 
+async def run_automation_schedules_once() -> dict[str, Any]:
+    from app.v1.automation.services import AutomationService
+
+    method_logger = logger.get_method_logger("run_automation_schedules_once")
+    db = next(get_db())
+    try:
+        summary = AutomationService.run_due_schedules(db)
+        method_logger.info("Automation schedules tick complete", extra=summary)
+        return summary
+    finally:
+        db.close()
+
+
 async def _loop_job(job_name: str, interval_seconds: int, initial_delay: int = 0):
     from app.cron.registry import register_default_jobs
     from app.cron.runner import execute_job
@@ -154,6 +168,14 @@ async def process_cron_history_cleanup_scheduled():
     )
 
 
+async def process_automation_schedules_scheduled():
+    await _loop_job(
+        "automation-schedules",
+        AUTOMATION_SCHEDULES_INTERVAL_SECONDS,
+        initial_delay=60,
+    )
+
+
 def start_schedulers():
     logger.info("Starting background schedulers...", extra={"service_name": SERVICE_NAME})
     asyncio.create_task(process_email_queue_scheduled())
@@ -161,4 +183,5 @@ def start_schedulers():
     asyncio.create_task(process_notification_dispatch_scheduled())
     asyncio.create_task(process_notification_reconcile_scheduled())
     asyncio.create_task(process_cron_history_cleanup_scheduled())
+    asyncio.create_task(process_automation_schedules_scheduled())
     logger.info("All schedulers started successfully")

@@ -70,6 +70,12 @@ describe("middleware route coverage", () => {
     expect(middlewareRequiresAuth("/organization-users")).toBe(true)
   })
 
+  it("allows hosted companion setup without auth while keeping staff /companion protected", () => {
+    expect(isPublicMiddlewareRoute("/companion/setup")).toBe(true)
+    expect(middlewareRequiresAuth("/companion/setup")).toBe(false)
+    expect(middlewareRequiresAuth("/companion")).toBe(true)
+  })
+
   it("does not treat /chat-with-us as the intelligence /chat route", () => {
     expect(middlewareRequiresAuth("/chat")).toBe(true)
     expect(middlewareRequiresAuth("/chat-with-us")).toBe(true)

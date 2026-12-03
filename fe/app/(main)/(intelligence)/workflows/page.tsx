@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { WorkflowsPage } from "@/components/workflows/workflows-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Workflows" />
+  return <WorkflowsPage />
 }

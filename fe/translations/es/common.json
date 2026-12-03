@@ -33,9 +33,15 @@
   "menuAgents": "Agentes",
   "menuWorkflows": "Flujos de trabajo",
   "menuKnowledgeBase": "Base de conocimiento",
+  "menuDataProtection": "Protección de datos",
   "menuMemory": "Memoria",
+  "menuSkills": "Habilidades",
   "menuAlerts": "Alertas",
   "menuAnalytics": "Analítica",
   "menuSystem": "Sistema",
-  "menuLogs": "Registros"
+  "menuLogs": "Registros",
+  "menuBotBuilder": "Constructor de bots",
+  "menuIntelligenceSettings": "Configuración de inteligencia",
+  "menuComputer": "Computadora",
+  "menuCompanion": "Compañero móvil"
 }

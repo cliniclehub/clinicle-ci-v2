@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Apply numbered SQL migrations under devops/db-migrations/ (local + Render).
 # Tracks applied files in <APP_SCHEMA>.schema_migrations so re-runs are skipped.
+# SQL files must qualify tables with __APP_SCHEMA__ (replaced at apply time with
+# APP_SCHEMA / DB_SCHEMA / LOCAL_APP_SCHEMA; local default is ci, Render may use app).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -68,6 +70,11 @@ Flags:
   --deploy           Legacy flag (no-op for deploy coupling; deploy no longer runs migrations)
 
 Migrations are separate from make deploy-* — use make migrate-dev / migrate-test / migrate-prd.
+
+Schema:
+  SQL files use the placeholder __APP_SCHEMA__ (e.g. __APP_SCHEMA__.organizations).
+  At apply time it is replaced with APP_SCHEMA (default: DB_SCHEMA / LOCAL_APP_SCHEMA / ci).
+  Align APP_SCHEMA with the app's DB_SCHEMA so ORM models and tables match.
 EOF
 }
 
@@ -263,6 +270,9 @@ run_psql() {
     if ! docker exec "${db_container}" pg_isready -U "$db_user" -d "$db_name" >/dev/null 2>&1; then
       die "Local Postgres not ready for ${db_name} in ${db_container}. Run: make start-db"
     fi
+    # NOTE: docker exec -i attaches caller stdin. Callers that iterate lines with
+    # `while read` must read from another FD (e.g. <&3 ... 3<<<"$files") so -i
+    # does not consume remaining migration paths / targets.
     docker exec -i "${db_container}" psql -U "$db_user" -d "$db_name" -v ON_ERROR_STOP=1 "$@"
   else
     command -v psql >/dev/null 2>&1 || die "psql not found. Install: brew install libpq && brew link --force libpq"
@@ -371,8 +381,14 @@ apply_one_file() {
     return 0
   fi
 
-  log "Applying ${version} → $(target_label "$target")"
-  run_psql < "$sql_path"
+  log "Applying ${version} → $(target_label "$target") (schema=${APP_SCHEMA})"
+  # Substitute schema placeholder so one SQL file works for local (ci) and Render (app).
+  # Wrap in a transaction so a mid-file failure does not leave a half-applied migration.
+  {
+    echo "BEGIN;"
+    sed "s/__APP_SCHEMA__/${APP_SCHEMA}/g" "$sql_path"
+    echo "COMMIT;"
+  } | run_psql
   record_applied "$version" "$checksum"
   log "OK ${version} on $(target_label "$target")"
 }
@@ -400,7 +416,8 @@ migrate_target() {
       echo "  (none)"
       return 0
     fi
-    while IFS= read -r sql_path; do
+    # Read paths on FD 3 so docker exec -i inside applied_checksum cannot starve the loop.
+    while IFS= read -r sql_path <&3; do
       [[ -z "$sql_path" ]] && continue
       version="$(basename "$sql_path")"
       existing="$(applied_checksum "$version" || true)"
@@ -408,7 +425,7 @@ migrate_target() {
         echo "  - ${version}"
         count=$((count + 1))
       fi
-    done <<< "$sql_files"
+    done 3<<< "$sql_files"
     if [[ "$count" -eq 0 ]]; then
       echo "  (none — migration files already recorded)"
     fi
@@ -421,10 +438,11 @@ migrate_target() {
     return 0
   fi
 
-  while IFS= read -r sql_path; do
+  # Read paths on FD 3 so docker exec -i inside apply_one_file cannot starve the loop.
+  while IFS= read -r sql_path <&3; do
     [[ -z "$sql_path" ]] && continue
     apply_one_file "$target" "$sql_path"
-  done <<< "$sql_files"
+  done 3<<< "$sql_files"
 }
 
 prompt_target() {
@@ -512,10 +530,11 @@ else
   list_migrations
 fi
 
-while IFS= read -r one; do
+# Read targets on FD 3 so docker exec -i inside migrate_target cannot starve multi-target runs.
+while IFS= read -r one <&3; do
   [[ -z "$one" ]] && continue
   echo ""
   migrate_target "$one"
-done <<< "$targets"
+done 3<<< "$targets"
 
 log "Done."

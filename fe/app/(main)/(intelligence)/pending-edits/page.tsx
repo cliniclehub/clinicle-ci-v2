@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { PendingEditsPage } from "@/components/pending-edits/pending-edits-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Pending Edits" />
+  return <PendingEditsPage />
 }

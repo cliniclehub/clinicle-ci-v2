@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { AlertsPage } from "@/components/insights/alerts-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Alerts" />
+  return <AlertsPage />
 }

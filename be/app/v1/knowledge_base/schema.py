@@ -1,0 +1,143 @@
+from datetime import datetime
+from typing import List, Optional
+from uuid import UUID
+
+from pydantic import Field, field_validator
+
+from app.common.base_schema import CamelModel
+
+ALLOWED_CONTENT_TYPES = frozenset({"text/plain", "text/markdown", "text/csv"})
+MAX_DOCUMENT_BYTES = 128 * 1024
+
+
+class KnowledgeBaseCreate(CamelModel):
+    name: str = Field(..., min_length=1, max_length=255)
+    description: Optional[str] = Field(None, max_length=4000)
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("name cannot be empty")
+        return cleaned
+
+
+class KnowledgeBaseUpdate(CamelModel):
+    name: Optional[str] = Field(None, min_length=1, max_length=255)
+    description: Optional[str] = Field(None, max_length=4000)
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return value
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("name cannot be empty")
+        return cleaned
+
+
+class KnowledgeBaseResponse(CamelModel):
+    id: UUID
+    organization_id: UUID
+    name: str
+    description: Optional[str] = None
+    document_count: int = 0
+    created_by: Optional[UUID] = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class KnowledgeDocumentCreate(CamelModel):
+    title: str = Field(..., min_length=1, max_length=255)
+    filename: str = Field(..., min_length=1, max_length=255)
+    content_type: str = Field(..., min_length=1, max_length=64)
+    content_text: str = Field(..., min_length=1)
+
+    @field_validator("title", "filename")
+    @classmethod
+    def validate_required_text(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("value cannot be empty")
+        return cleaned
+
+    @field_validator("content_type")
+    @classmethod
+    def validate_content_type(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if cleaned not in ALLOWED_CONTENT_TYPES:
+            raise ValueError(
+                "content_type must be one of: text/plain, text/markdown, text/csv"
+            )
+        return cleaned
+
+    @field_validator("content_text")
+    @classmethod
+    def validate_content_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("content_text cannot be empty")
+        size = len(value.encode("utf-8"))
+        if size > MAX_DOCUMENT_BYTES:
+            raise ValueError(f"document exceeds {MAX_DOCUMENT_BYTES} bytes")
+        return value
+
+
+class KnowledgeDocumentResponse(CamelModel):
+    id: UUID
+    knowledge_base_id: UUID
+    organization_id: UUID
+    title: str
+    filename: str
+    content_type: str
+    size_bytes: int
+    content_text: Optional[str] = None
+    created_by: Optional[UUID] = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class KnowledgeSearchHit(CamelModel):
+    document_id: UUID
+    document_title: str
+    chunk_index: int
+    content: str
+    score: int
+
+
+class KnowledgeSearchResponse(CamelModel):
+    query: str
+    hits: List[KnowledgeSearchHit]
+
+
+class KnowledgeAskRequest(CamelModel):
+    question: str = Field(..., min_length=1, max_length=8000)
+    limit: Optional[int] = Field(5, ge=1, le=20)
+    model: Optional[str] = Field(None, max_length=128)
+
+    @field_validator("question")
+    @classmethod
+    def validate_question(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("question cannot be empty")
+        return cleaned
+
+
+class KnowledgeAskCitation(CamelModel):
+    document_id: UUID
+    document_title: str
+    chunk_index: int
+    content: str
+    score: int
+
+
+class KnowledgeAskResponse(CamelModel):
+    question: str
+    answer: str
+    citations: List[KnowledgeAskCitation]
+    provider: str
+    model: str
+    stubbed: bool
+    decision: str

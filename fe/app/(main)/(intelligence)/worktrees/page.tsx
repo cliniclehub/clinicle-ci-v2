@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { WorktreesPage } from "@/components/worktrees/worktrees-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Worktrees" />
+  return <WorktreesPage />
 }

@@ -1,32 +1,100 @@
 # Intelligence Workspace — Software Design Document
 
-Status: placeholder shell  
-Last updated: 2026-09-30  
+Status: full feature-parity migration (Python runtime + Next.js UI)  
+Last updated: 2026-12-03  
 Business requirements: [`10-intelligence-workspace-BRD.md`](../BRD/10-intelligence-workspace-BRD.md)  
-UI system tests: [`10-intelligence-workspace-ST-UI.md`](../ST-UI/10-intelligence-workspace-ST-UI.md)
+UI system tests: [`10-intelligence-workspace-ST-UI.md`](../ST-UI/10-intelligence-workspace-ST-UI.md)  
+API system tests: [`intelligence-ST-API.md`](../ST-API/intelligence-ST-API.md)  
+Parity matrix: [`.cursor/plans/intelligence-parity-matrix.md`](../../../../.cursor/plans/intelligence-parity-matrix.md)
 
 ## Architecture and boundaries
 
 ```text
-FE (intelligence) routes → IntelligencePlaceholderPage
-  → (future) /api/v1/<intelligence-services>
+FE intelligence routes (Next.js / shadcn)
+  → server actions (fe/lib/actions/*)
+  → HTTP /api/v1/*
+  → be/app/v1/<domain>/ + be/app/intelligence_runtime/
+  → PostgreSQL schema app only
 ```
 
-No backend package under `be/app/v1/` for intelligence yet.
+Two processes only: **FastAPI** and **Next.js**. No SQLite, DuckDB, Milvus, FE DB client, Node harness/sidecar, or Vite product mount.
+
+Legacy `__clinicle-intelligence-old/be/ai/server` is the behavioral specification for the Python runtime; it is not executed in this deployment.
+
+## Backend packages
+
+| Domain | Path | Notes |
+|---|---|---|
+| Knowledge base + ask | `be/app/v1/knowledge_base/` | `001_knowledge_base.sql` |
+| Data protection | `be/app/v1/data_protection/` | `002` + preview |
+| Agents | `be/app/v1/agents/` | `002` + `003_agents_parity.sql` |
+| Intelligence runtime | `be/app/intelligence_runtime/` | turns, tools, SSE |
+| Automation | `be/app/v1/automation/` + cron | schedules + runs |
+| Insights | `be/app/v1/intelligence_insights/` | analytics, alerts, traces |
+| Conversations | `be/app/v1/conversations/` | store + runtime hook; room mode, participant routing/queue, pins, find (`011_rooms_channels.sql`) |
+| Channels | `be/app/v1/channels/` | Slack/webhook outbound hooks; vault secret refs only; delivery audit |
+| Workflows | `be/app/v1/workflows/` | definition + Python runs |
+| Memory / teams / graph / meetings / tasks / review / edits / worktrees / system | respective `be/app/v1/*` | |
+| Bot builder | `be/app/v1/bot_builder/` | typed engines (`005_bot_builder_engines.sql`): SQL connectors (vault credential refs only), versioned mapping sets with approve/retire and second-approver for finance/restricted tiers, catalog snapshots/proposals, semantic definitions, tool registry (SSRF-guarded webhooks), bot capability configs (draft/validate/publish/rollback with optimistic `baseVersion`, 10 capabilities, builder policy publish/review/hidden), templates, teams summary, runs, scrubbed audit; legacy `/` artifacts retained; FE `fe/components/bot-builder/` tabs |
+| Intelligence settings | `be/app/v1/intelligence_settings/` | typed sections: providers, engines, bot defaults/limits, desktops profiles, vault secret refs (no raw values), usage hooks; catalog, usage summary, export/import; cross-reference validation; consumed at turn time by `intelligence_runtime/settings_resolution.py` (org engine/model/budget defaults; agent overrides win) |
+| Companion | `be/app/v1/companion/` | hosted device pairing: staff creates 10-min one-time code (hash stored), public `POST /pair` issues device token (hash stored, `ccd_` prefix), `/heartbeat` returns org config summary; per-IP throttle; `008_settings_companion.sql`; FE staff `/companion` + public device page `/companion/setup` |
+| Computer | `be/app/v1/computer/` | browser/computer sessions |
+
+Model provider: `knowledge_base/model_provider.py` (shared stub / OpenAI-compatible).
+
+## Permissions
+
+`org.knowledge_base.*`, `org.data_protection.*`, `org.agents.*`, `org.automation.*`,
+`org.insights.*`, `org.conversations.*`, `org.workflows.*`, `org.intelligence.*`
+mirrored in `fe/lib/types/permission-schema.ts`.
+
+## Frontend
+
+Intelligence routes under `fe/app/(main)/(intelligence)/` with components in `fe/components/*`.
+Agent settings use a multi-section detail page (legacy Bot Settings IA). Middleware gates use domain permissions.
+`/intelligence-settings` is a tabbed structured page (`fe/components/intelligence-settings/`: AI & engines, Bot defaults, Desktops, Vault, Usage, Transfer). `/companion` (`fe/components/companion/`) manages paired devices. `/companion/setup` is a public hosted pairing page (no mdns) where a device enters the code and calls `POST /api/v1/companion/pair`.
+
+### Unit tests (P3 Bot Builder)
+
+- `test_unit_be/tests/v1/bot_builder/test_capabilities.py` — capability contract, policy defaults/issues, validation against references, config hash.
+- `test_unit_be/tests/v1/bot_builder/test_sql_definitions.py` — mapping parsing/issues, column inference, snapshot fingerprint, semantic definitions.
+- `test_unit_be/tests/v1/bot_builder/test_engines_integration.py` — DB-backed lifecycle (approve/retire, second approver, tenant isolation, secrets never returned, publish/rollback/conflict, policy revision).
+
+### Unit tests (P6)
+
+- `test_unit_be/tests/v1/intelligence_settings/test_settings_service.py` — validation, legacy normalization, cross-refs, vault resolution without value exposure, export.
+- `test_unit_be/tests/v1/companion/test_companion_service.py` — code hashing, pair/expiry, device auth, revoke/regenerate, throttle.
+- `test_unit_be/tests/intelligence_runtime/test_settings_resolution.py` — org engine/model/budget defaults vs agent overrides.
+- `test_unit_fe/tests/utils/intelligence-settings-types.test.ts` — client helpers/validation.
+
+### Bot Settings depth, skills, memory, computer (P1 / P2 / P4)
+
+- **Agents** (`009_agents_settings_depth.sql`): typed JSONB sections validated in `agents/settings_schema.py` (computer "works on", MCP servers, connector grants, tool scope, outbound policy, chief of staff, avatar, Slack, data room). Only vault *references* are accepted — raw-secret prefixes are rejected. Every update writes an `agent_revisions` row (before/after of changed fields) powering history, undo (`before`) and rollback (`after`). `prompt-preview` renders what the model sees (no model call); `usage` aggregates usage events per agent.
+- **Skills / memory** (`006_skills_memory.sql`): `skills` (+ `agent_skills`) are hosted equivalents of skill folders with a staged enable: a skill is live only when `status = approved` **and** assigned+enabled for the agent. Static review flags block credentials and warn on prompt-injection/destructive commands. Memory supports org/agent scope, topics and a journal; `agent_context` injects soul, scoped memory and live skills into the system prompt (`prompt.py`), and `skill_list`/`skill_read`/`memory_*` tools expose them to the loop.
+- **Computer / browser** (`007_computer_runtime.sql`): `intelligence_runtime/browser/` runs Playwright on one dedicated thread. Policy: feature flag `INTELLIGENCE_BROWSER_ENABLED` (default off), SSRF guard (private/link-local blocked unless `INTELLIGENCE_BROWSER_ALLOW_PRIVATE`), per-request route interception, domain allow-list from the Desktops profile (fail-closed when the profile is missing), per-session action budget, evidence artifacts capped at 2 MB, typed text never persisted. Install with `pip install -r be/requirements-browser.txt && playwright install chromium`.
+- **Model fallback**: `intelligence_runtime/providers.py` `FallbackProvider` walks `agent.model_fallback` (engine id or `providerId:model`) then org bot-default fallbacks when the primary degrades; API keys resolve via vault env references only.
+
+Unit tests: `tests/v1/agents/` (service + settings schema), `tests/v1/skills/`, `tests/v1/computer/`, `tests/intelligence_runtime/test_browser_policy.py`, `test_providers.py`.
 
 ## Requirement-to-component map
 
-| BRD ID | Components | Status |
-|---|---|---|
-| INT-01 | `fe/app/(main)/(intelligence)/*` | Placeholder implemented |
-| INT-02 | no BE calls from placeholders | Implemented |
+| BRD ID | Status |
+|---|---|
+| INT-01…INT-11 | Scaffold landed; deepening to parity |
+| INT-12…INT-14 | In progress (Python runtime, builder, computer) |
 
-## Known implementation gaps
+## Unit test plan
 
-- All domain behavior pending product/engineering delivery.
-
----
-
-## Unit test plan and coverage
-
-No backend unit suite. Optional FE smoke that placeholder titles render.
+| Area | Location |
+|---|---|
+| KB service (including ask citations) | `test_unit_be/tests/v1/knowledge_base/` |
+| Data protection | `test_unit_be/tests/v1/data_protection/` |
+| Agents | `test_unit_be/tests/v1/agents/` |
+| Intelligence runtime (P0: tool loop, budgets, approval modes/holds, resume, tools, SSE persistence) | `test_unit_be/tests/intelligence_runtime/` (`test_tool_loop.py`, `test_approval_policy.py`, `test_tools.py`, `test_tool_approval_service.py`, `test_conversation_stream.py`, `test_model_provider_tools.py`) |
+| Rooms / routing (P5) | `test_unit_be/tests/v1/conversations/test_room_routing.py` |
+| Channels / Slack outbound (P5) | `test_unit_be/tests/v1/channels/test_channel_outbound.py` |
+| Chat SSE client parser | `test_unit_fe/tests/utils/sse-client.test.ts` |
+| Chat markdown renderer | `test_unit_fe/tests/utils/chat-markdown.test.ts` |
+| Automation cron parse | `test_unit_be/tests/v1/automation/` |
+| Insights | `test_unit_be/tests/v1/intelligence_insights/` |
+| Permission catalog | `test_unit_be/tests/v1/auth/test_permissions_catalog.py` |

@@ -1,13 +1,29 @@
 /** Shared middleware route ACL prefixes and helpers (used by middleware + tests). */
 
 import {
+  ORG_AGENTS_READ,
+  ORG_AGENTS_WRITE,
+  ORG_AUTOMATION_READ,
+  ORG_AUTOMATION_WRITE,
   ORG_CONFIGURATIONS_MANAGE,
+  ORG_CONVERSATIONS_READ,
+  ORG_CONVERSATIONS_WRITE,
+  ORG_DATA_PROTECTION_READ,
+  ORG_DATA_PROTECTION_WRITE,
   ORG_EMAIL_MANAGE,
+  ORG_INSIGHTS_READ,
+  ORG_INSIGHTS_WRITE,
+  ORG_INTELLIGENCE_READ,
+  ORG_INTELLIGENCE_WRITE,
+  ORG_KNOWLEDGE_BASE_READ,
+  ORG_KNOWLEDGE_BASE_WRITE,
   ORG_MEDIA_MANAGE,
   ORG_NOTIFICATIONS_MANAGE,
   ORG_SETTINGS_MANAGE,
   ORG_USERS_READ,
   ORG_USERS_WRITE,
+  ORG_WORKFLOWS_READ,
+  ORG_WORKFLOWS_WRITE,
   PLATFORM_ORGANIZATIONS_READ,
   PLATFORM_SETTINGS_MANAGE,
   PLATFORM_USERS_READ,
@@ -26,6 +42,8 @@ export const PUBLIC_ROUTE_PREFIXES = [
   "/site-landing",
   "/unauthorized",
   "/contact",
+  // Hosted companion phone/setup pairing (device enters code; no staff JWT)
+  "/companion/setup",
 ] as const
 
 export const PROTECTED_ROUTE_PREFIXES = [
@@ -50,10 +68,16 @@ export const PROTECTED_ROUTE_PREFIXES = [
   "/review-queue",
   "/pending-edits",
   "/worktrees",
+  "/bot-builder",
+  "/intelligence-settings",
+  "/computer",
+  "/companion",
   "/agents",
   "/workflows",
   "/knowledge-base",
+  "/data-protection",
   "/memory",
+  "/skills",
   "/alerts",
   "/analytics",
   "/system",
@@ -115,25 +139,14 @@ const ORG_ADMIN_SURFACE_PERMISSIONS = [
   ORG_NOTIFICATIONS_MANAGE,
 ] as const
 
-/** Clinicle Intelligence UI placeholders — not covered by platform ST UI harness. */
+/** Legacy name kept for tests; intelligence routes are now live APIs. */
 export const INTELLIGENCE_PLACEHOLDER_PREFIXES = [
-  "/chat",
-  "/task-board",
-  "/teams",
-  "/org-graph",
-  "/meetings",
-  "/scheduled",
-  "/review-queue",
-  "/pending-edits",
-  "/worktrees",
-  "/agents",
-  "/workflows",
-  "/knowledge-base",
-  "/memory",
-  "/alerts",
-  "/analytics",
-  "/system",
   "/logs",
+] as const
+
+const INTELLIGENCE_WORKSPACE_PERMISSIONS = [
+  ORG_INTELLIGENCE_READ,
+  ORG_INTELLIGENCE_WRITE,
 ] as const
 
 /** Permission-first route gates (any listed permission grants access). */
@@ -152,6 +165,28 @@ export const MIDDLEWARE_PERMISSION_PREFIX_RULES: Record<string, readonly string[
   "/organization-email-manager": [ORG_EMAIL_MANAGE],
   "/organization-notifications": [ORG_NOTIFICATIONS_MANAGE],
   "/organization-roles": [ORG_USERS_WRITE],
+  "/knowledge-base": [ORG_KNOWLEDGE_BASE_READ, ORG_KNOWLEDGE_BASE_WRITE],
+  "/data-protection": [ORG_DATA_PROTECTION_READ, ORG_DATA_PROTECTION_WRITE],
+  "/agents": [ORG_AGENTS_READ, ORG_AGENTS_WRITE],
+  "/scheduled": [ORG_AUTOMATION_READ, ORG_AUTOMATION_WRITE],
+  "/analytics": [ORG_INSIGHTS_READ, ORG_INSIGHTS_WRITE],
+  "/alerts": [ORG_INSIGHTS_READ, ORG_INSIGHTS_WRITE],
+  "/chat": [ORG_CONVERSATIONS_READ, ORG_CONVERSATIONS_WRITE],
+  "/workflows": [ORG_WORKFLOWS_READ, ORG_WORKFLOWS_WRITE],
+  "/memory": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/skills": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/teams": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/org-graph": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/meetings": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/task-board": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/review-queue": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/pending-edits": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/worktrees": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/bot-builder": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/intelligence-settings": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/computer": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/companion": INTELLIGENCE_WORKSPACE_PERMISSIONS,
+  "/system": INTELLIGENCE_WORKSPACE_PERMISSIONS,
   "/management-dashboard": ORG_ADMIN_SURFACE_PERMISSIONS,
   "/dashboard-org-admin": ORG_ADMIN_SURFACE_PERMISSIONS,
   ...Object.fromEntries(

@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { ScheduledPage } from "@/components/automation/scheduled-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Scheduled" />
+  return <ScheduledPage />
 }

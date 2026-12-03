@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { OrgGraphPage } from "@/components/org-graph/org-graph-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Org Graph" />
+  return <OrgGraphPage />
 }

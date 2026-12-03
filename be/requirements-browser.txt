@@ -1,0 +1,4 @@
+# Optional: sandboxed browser tools / computer sessions (Wave P4).
+# After install: playwright install chromium
+# Enable with INTELLIGENCE_BROWSER_ENABLED=true and a browser desktop profile in Intelligence Settings.
+playwright>=1.45.0

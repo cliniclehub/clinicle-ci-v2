@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { MeetingsPage } from "@/components/meetings/meetings-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Meetings" />
+  return <MeetingsPage />
 }

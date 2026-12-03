@@ -12,7 +12,11 @@ import { useOrgWhiteLabelData } from "@/lib/hooks/use-org-white-label-data"
 import type { RoleId } from "@/lib/types/role-schema"
 import {
   ORG_CONFIGURATIONS_MANAGE,
+  ORG_DATA_PROTECTION_READ,
+  ORG_DATA_PROTECTION_WRITE,
   ORG_EMAIL_MANAGE,
+  ORG_KNOWLEDGE_BASE_READ,
+  ORG_KNOWLEDGE_BASE_WRITE,
   ORG_MEDIA_MANAGE,
   ORG_NOTIFICATIONS_MANAGE,
   ORG_SETTINGS_MANAGE,
@@ -37,6 +41,7 @@ import {
   ChevronUp,
   Clock,
   Code2,
+  Cpu,
   Flag,
   FolderTree,
   GitBranch,
@@ -51,7 +56,10 @@ import {
   Network,
   RefreshCw,
   Settings,
+  Shield,
   SlidersHorizontal,
+  Smartphone,
+  Wrench,
   SquareUser,
   Sun,
   Terminal,
@@ -318,7 +326,38 @@ const ORG_ADMIN_SURFACE_PERMISSIONS = [
   ORG_NOTIFICATIONS_MANAGE,
 ] as const
 
-function buildIntelligenceMenuItems(): MenuItem[] {
+function buildIntelligenceMenuItems(options?: {
+  includeKnowledgeBase?: boolean
+  includeDataProtection?: boolean
+}): MenuItem[] {
+  const includeKnowledgeBase = options?.includeKnowledgeBase ?? true
+  const includeDataProtection = options?.includeDataProtection ?? false
+  const knowledgeSubItems: MenuItem[] = []
+  if (includeKnowledgeBase) {
+    knowledgeSubItems.push({
+      titleKey: "common.menuKnowledgeBase",
+      href: "/knowledge-base",
+      icon: BookOpen,
+    })
+  }
+  if (includeDataProtection) {
+    knowledgeSubItems.push({
+      titleKey: "common.menuDataProtection",
+      href: "/data-protection",
+      icon: Shield,
+    })
+  }
+  knowledgeSubItems.push({
+    titleKey: "common.menuMemory",
+    href: "/memory",
+    icon: Brain,
+  })
+  knowledgeSubItems.push({
+    titleKey: "common.menuSkills",
+    href: "/skills",
+    icon: BookOpen,
+  })
+
   return [
     {
       titleKey: "common.navWorkspace",
@@ -347,15 +386,16 @@ function buildIntelligenceMenuItems(): MenuItem[] {
       subItems: [
         { titleKey: "common.menuAgents", href: "/agents", icon: Bot },
         { titleKey: "common.menuWorkflows", href: "/workflows", icon: Workflow },
+        { titleKey: "common.menuBotBuilder", href: "/bot-builder", icon: Wrench },
+        { titleKey: "common.menuComputer", href: "/computer", icon: Cpu },
+        { titleKey: "common.menuIntelligenceSettings", href: "/intelligence-settings", icon: SlidersHorizontal },
+        { titleKey: "common.menuCompanion", href: "/companion", icon: Smartphone },
       ],
     },
     {
       titleKey: "common.navKnowledge",
       icon: BookOpen,
-      subItems: [
-        { titleKey: "common.menuKnowledgeBase", href: "/knowledge-base", icon: BookOpen },
-        { titleKey: "common.menuMemory", href: "/memory", icon: Brain },
-      ],
+      subItems: knowledgeSubItems,
     },
     {
       titleKey: "common.navInsights",
@@ -377,6 +417,14 @@ function buildMenuItemsFromPermissions(permissions: string[]): MenuItem[] {
     PLATFORM_SETTINGS_MANAGE,
   ])
   const hasOrgAdminSurface = hasAnyPermission(permissions, ORG_ADMIN_SURFACE_PERMISSIONS)
+  const hasKnowledgeBaseAccess = hasAnyPermission(permissions, [
+    ORG_KNOWLEDGE_BASE_READ,
+    ORG_KNOWLEDGE_BASE_WRITE,
+  ])
+  const hasDataProtectionAccess = hasAnyPermission(permissions, [
+    ORG_DATA_PROTECTION_READ,
+    ORG_DATA_PROTECTION_WRITE,
+  ])
 
   if (hasPlatform) {
     items.push({
@@ -425,7 +473,12 @@ function buildMenuItemsFromPermissions(permissions: string[]): MenuItem[] {
       href: "/dashboard-org-admin",
       icon: LayoutDashboard,
     })
-    items.push(...buildIntelligenceMenuItems())
+    items.push(
+      ...buildIntelligenceMenuItems({
+        includeKnowledgeBase: hasKnowledgeBaseAccess,
+        includeDataProtection: hasDataProtectionAccess,
+      })
+    )
 
     if (hasPermission(permissions, ORG_USERS_READ)) {
       const userSubs: MenuItem[] = [
@@ -485,6 +538,26 @@ function buildMenuItemsFromPermissions(permissions: string[]): MenuItem[] {
       titleKey: "common.siteConfigurations",
       icon: Settings,
       subItems: adminSubs,
+    })
+    return items
+  }
+
+  if (hasKnowledgeBaseAccess) {
+    items.push({
+      titleKey: "common.dashboard",
+      href: "/dashboard",
+      icon: LayoutDashboard,
+    })
+    items.push({
+      titleKey: "common.navKnowledge",
+      icon: BookOpen,
+      subItems: [
+        {
+          titleKey: "common.menuKnowledgeBase",
+          href: "/knowledge-base",
+          icon: BookOpen,
+        },
+      ],
     })
     return items
   }

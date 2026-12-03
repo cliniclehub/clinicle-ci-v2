@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { MemoryPage } from "@/components/memory/memory-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Memory" />
+  return <MemoryPage />
 }

@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { KnowledgeBasePage } from "@/components/knowledge-base/knowledge-base-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="Knowledge Base" />
+  return <KnowledgeBasePage />
 }

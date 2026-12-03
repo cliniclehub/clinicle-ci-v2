@@ -33,9 +33,15 @@
   "menuAgents": "Agents",
   "menuWorkflows": "Workflows",
   "menuKnowledgeBase": "Knowledge Base",
+  "menuDataProtection": "Data Protection",
   "menuMemory": "Memory",
+  "menuSkills": "Skills",
   "menuAlerts": "Alerts",
   "menuAnalytics": "Analytics",
   "menuSystem": "System",
-  "menuLogs": "Logs"
+  "menuLogs": "Logs",
+  "menuBotBuilder": "Bot Builder",
+  "menuIntelligenceSettings": "Intelligence Settings",
+  "menuComputer": "Computer",
+  "menuCompanion": "Companion"
 }

@@ -1,5 +1,7 @@
-import { IntelligencePlaceholderPage } from "@/components/intelligence/placeholder-page"
+"use client"
+
+import { SystemStatusPage } from "@/components/system-status/system-status-page"
 
 export default function Page() {
-  return <IntelligencePlaceholderPage title="System" />
+  return <SystemStatusPage />
 }
